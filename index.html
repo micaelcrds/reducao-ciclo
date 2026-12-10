@@ -31,8 +31,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 12px 16px;
-      gap: 10px;
+      padding: 10px 14px;
+      gap: 8px;
     }
 
     /* HEADER */
@@ -43,24 +43,24 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 8px 14px;
       flex-shrink: 0;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .badge-title {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 11px;
       letter-spacing: 0.5px;
       white-space: nowrap;
     }
-    h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+    h1 { font-size: 14px; font-weight: 600; white-space: nowrap; }
     .meta-info {
       font-size: 11px;
       color: var(--text-muted);
@@ -68,7 +68,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 430px;
+      max-width: 460px;
     }
 
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -77,56 +77,70 @@
       background: linear-gradient(135deg, #0284c7, #0369a1);
       border: 1px solid #38bdf8;
       color: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       transition: 0.15s;
       white-space: nowrap;
     }
     .upload-btn:hover { filter: brightness(1.12); }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
 
     .control-group {
       display: flex;
       align-items: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      gap: 6px;
-      font-size: 12px;
+      border-radius: 7px;
+      padding: 3px 8px;
+      gap: 5px;
+      font-size: 11px;
     }
     .control-group label { color: var(--text-muted); font-weight: 500; white-space: nowrap; }
     .control-group input[type="number"] {
-      width: 54px;
+      width: 50px;
       background: var(--bg-app);
       border: 1px solid var(--border);
       color: var(--text-main);
       border-radius: 4px;
-      padding: 3px 5px;
+      padding: 2px 4px;
       font-weight: 700;
       text-align: center;
+      font-size: 11px;
     }
 
     .btn-group {
       display: flex;
       background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 2px;
     }
     .btn-tab {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 5px 9px;
+      padding: 4px 9px;
       font-size: 11px;
       font-weight: 600;
-      border-radius: 6px;
+      border-radius: 5px;
       cursor: pointer;
       transition: 0.15s;
       white-space: nowrap;
@@ -139,27 +153,58 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
     .kpi-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
+      border-radius: 9px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 21px; font-weight: 700; margin: 3px 0 2px; }
-    .kpi-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; }
+    .kpi-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* FILTER BAR FOR TECHNICIANS */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .filter-bar label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .filter-select, .search-input {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      outline: none;
+    }
+    .filter-select:focus, .search-input:focus {
+      border-color: var(--accent);
+    }
+    .search-input { flex: 1; min-width: 200px; }
 
     /* MAIN CONTENT SPLIT */
     .main-grid {
       display: grid;
-      grid-template-columns: 42% 58%;
-      gap: 12px;
+      grid-template-columns: 35% 65%;
+      gap: 10px;
       flex: 1;
       min-height: 0;
     }
@@ -168,7 +213,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -178,11 +223,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       flex-shrink: 0;
       gap: 8px;
     }
-    .panel-title { font-size: 13px; font-weight: 600; color: var(--text-main); }
+    .panel-title { font-size: 12px; font-weight: 600; color: var(--text-main); }
 
     .chart-box {
       position: relative;
@@ -192,46 +237,40 @@
     }
 
     /* TABLE */
-    .search-input {
-      background: var(--bg-app);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      width: 220px;
-    }
-
     .table-wrapper {
       flex: 1;
-      overflow-y: auto;
+      overflow: auto;
       border: 1px solid var(--border);
       border-radius: 8px;
     }
-    .table-wrapper::-webkit-scrollbar { width: 6px; }
+    .table-wrapper::-webkit-scrollbar { width: 6px; height: 6px; }
     .table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
     thead th {
       position: sticky;
       top: 0;
       background: var(--bg-card);
       color: var(--text-muted);
       text-align: left;
-      padding: 8px 10px;
+      padding: 7px 8px;
       font-weight: 600;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
       z-index: 2;
+      white-space: nowrap;
     }
     thead th:hover { color: var(--text-main); }
     tbody tr { border-bottom: 1px solid rgba(38, 50, 77, 0.5); }
     tbody tr:hover { background: var(--bg-hover); }
-    tbody td { padding: 7px 10px; white-space: nowrap; }
+    tbody td { padding: 6px 8px; white-space: nowrap; }
 
-    .td-prod {
-      max-width: 210px;
+    .td-sap { font-family: 'Consolas', 'Courier New', monospace; color: var(--accent); font-weight: 600; }
+    .td-molde { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; color: #e2e8f0; }
+    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
+    .td-desc {
+      max-width: 230px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -240,10 +279,10 @@
 
     .pill {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
     }
     .pill-danger { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
     .pill-ok     { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
@@ -281,17 +320,15 @@
 </head>
 <body>
 
-  <!-- Input oculto para seleção de arquivo -->
   <input type="file" id="fileInput" accept=".xls,.xlsx" style="display:none" onchange="handleFileSelect(event)">
 
-  <!-- Tela inicial de upload / Drag & Drop -->
   <div id="dropOverlay" class="drop-overlay" onclick="document.getElementById('fileInput').click()">
     <div class="drop-box" id="dropBox">
       <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
       <h2>Carregar Relatório R013 (.xls / .xlsx)</h2>
       <p>Clique aqui ou arraste o arquivo consolidado por máquina exportado do INJET para analisar a <strong>Eficiência de Ciclo</strong>.</p>
       <div style="margin-top: 18px;">
-        <span class="upload-btn">Selecionar Arquivo do Computador</span>
+        <span class="upload-btn" style="font-size:13px; padding:8px 16px;">Selecionar Arquivo do Computador</span>
       </div>
     </div>
   </div>
@@ -351,11 +388,30 @@
     </div>
   </section>
 
+  <!-- BARRA DE FILTROS PARA TÉCNICOS -->
+  <section class="filter-bar">
+    <label for="filterCliente">Cliente:</label>
+    <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()">
+      <option value="">Todos os Clientes</option>
+    </select>
+
+    <label for="filterMaquina">Máquina:</label>
+    <select id="filterMaquina" class="filter-select" onchange="aplicarFiltros()">
+      <option value="">Todas as Máquinas</option>
+    </select>
+
+    <label for="searchBox">Busca Rápida:</label>
+    <input type="text" id="searchBox" class="search-input" placeholder="Digite molde (ex: 110.199), código SAP (ex: 03.110...), descrição ou máquina..." onkeyup="aplicarFiltros()">
+
+    <button class="btn-secondary" onclick="limparFiltros()">Limpar Filtros</button>
+    <button class="btn-secondary" onclick="exportarCSV()" title="Baixar tabela filtrada em CSV/Excel">⬇ Exportar CSV</button>
+  </section>
+
   <main class="main-grid">
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title" id="chartTitle">Top 10 Maiores Eficiências &gt; 100% (Reais)</span>
-        <span style="font-size: 11px; color: var(--text-muted);">Meta: &lt; 100%</span>
+        <span style="font-size: 10px; color: var(--text-muted);">Meta: &lt; 100%</span>
       </div>
       <div class="chart-box">
         <canvas id="cicloChart"></canvas>
@@ -365,15 +421,17 @@
     <div class="panel">
       <div class="panel-header">
         <span class="panel-title" id="tableTitle">Detalhamento por Máquina / Molde</span>
-        <input type="text" id="searchBox" class="search-input" placeholder="Buscar máquina, molde ou produto..." onkeyup="aplicarFiltros()">
+        <span style="font-size: 10px; color: var(--text-muted);">Clique no cabeçalho para ordenar</span>
       </div>
       <div class="table-wrapper">
         <table>
           <thead>
             <tr>
               <th onclick="ordenarPor('maquina')">Máquina</th>
-              <th onclick="ordenarPor('molde')">Molde</th>
-              <th onclick="ordenarPor('produto')">Produto</th>
+              <th onclick="ordenarPor('moldeFormatado')">Molde</th>
+              <th onclick="ordenarPor('cliente')">Cliente</th>
+              <th onclick="ordenarPor('codigoSap')">Produto (SAP)</th>
+              <th onclick="ordenarPor('descricao')">Descrição</th>
               <th onclick="ordenarPor('cicloPadrao')">C. Padrão</th>
               <th onclick="ordenarPor('cicloLido')">C. Lido</th>
               <th onclick="ordenarPor('deltaSeg')">Delta (s)</th>
@@ -388,14 +446,149 @@
   </main>
 
   <script>
+    // BASE DE-PARA CLIENTES (BASE_MESTRE_REFUGO_INJET_2026)
+    const DE_PARA_CLIENTES = {
+      "000": "OBSOLETO / SEM MOLDE", "001": "TUTIPLAST", "002": "REFLECT", "003": "LA EMBALAGENS",
+      "004": "MASA", "005": "TANARIMAN", "006": "PAM", "007": "TAPAJÓS MEDICAMENTOS",
+      "008": "TEC TOY", "009": "MANUEL AUGUSTO PINTO", "010": "SEMP TCL", "011": "SAT BRAS",
+      "012": "UNIVERSAL FITNESS", "013": "SAMSUNG", "014": "UNIVERSAL COMPONENTES", "015": "HDL",
+      "016": "ORBINOVA", "017": "MASA", "018": "VISIONTEC", "019": "JOZIAS BARROS BABILONIA",
+      "020": "AMANOINJET", "021": "ELGIN", "022": "SPRIMATEC", "023": "SUMMA POLIMEROS",
+      "024": "BRASTRONIC", "025": "TERRA SOLUCOES INTEGRADAS", "026": "FABER-CASTELL",
+      "027": "STRUTURAL COMER CONSTRUÇÃO", "028": "GREE", "029": "MIMAKI", "030": "ENTEC MÁQUINAS",
+      "031": "SPRINGER CARRIER", "032": "TECPLAM", "033": "CHARLISTON A P", "034": "MTJ MAFRA FERRAMENTARIA",
+      "035": "CLIPTECH", "036": "PLATIT", "037": "KAPERNORTE PAPÉIS", "038": "UNIVERSAL ELECTRONICS",
+      "039": "BKF SOUZA", "040": "FERRAMENTARIA JN", "041": "CUNHA & CORREA", "042": "TECH IN PLASTICO",
+      "043": "LOPES NETO BENEFICIAMENTO", "044": "AMAZON JUNGLE CRUISE", "045": "SALCOMP",
+      "046": "ALFATEC", "047": "JAKSON RICARDO CAVALCANTI", "048": "GREE", "049": "ESPANTALHO PNEUS",
+      "050": "CIEAM", "051": "A S CARMO", "052": "AMAZON ETIQUETAS", "053": "EXATA CARGO MAO",
+      "054": "UNIDADE HOSPITALAR NOVO", "055": "2W ENERGIA", "056": "COLORE ESPECIALIZADOS PINTURA",
+      "057": "COMPONEL", "068": "TECHNICOLOR", "070": "LINK", "072": "NORTLUB RECICLAGEM ÓLEOS",
+      "075": "SALCOMP", "076": "LG", "079": "COELMATIC", "080": "DUO PLASTIC",
+      "081": "ENCAIXE PRIME COMER", "083": "GERTEC", "084": "BIC", "085": "CENTRO ATACADISTA BARAO",
+      "086": "STANLEY-ANGSTROM", "087": "ETERNAL TRATAMENTO RESIDUOS", "089": "MUSASHI",
+      "090": "CONTINENTAL", "091": "WEG", "092": "TRIAL", "093": "TEMPO ENERGIA",
+      "094": "WASION", "095": "VINORTE HOSPITALARES", "096": "CLIMAZON", "097": "INTELBRAS",
+      "098": "VISTEON", "099": "ELO ELETRONICA", "101": "ELECTROLUX", "102": "KOSTAL",
+      "103": "NIPPON SEIKI", "104": "FIXOMOLDE METALURGICA SET", "105": "HONDA LOCK",
+      "106": "TRANSIRE", "108": "JABIL", "110": "HONDA", "111": "SONY", "112": "3M",
+      "113": "SIEMENS", "114": "CERAS JOHNSON", "115": "TECHNOS", "116": "KMA",
+      "117": "SAGEMCOM", "118": "HITACHI", "119": "MOTO TRAXX", "120": "FLEX MÁQUINAS MOTORES",
+      "121": "WHIRLPOOL", "122": "GENIS", "123": "DAIKIN", "124": "ENVISION",
+      "125": "STECK", "126": "VENTISOL", "127": "DAFRA", "128": "ORIENT",
+      "129": "VANTIVA", "130": "HARMAN", "131": "TRANSIRE", "132": "DSA",
+      "133": "INVENTUS", "134": "BRUDDEN", "135": "BRUDDEN", "136": "HONDA COMPONENTES",
+      "137": "METALFINO", "138": "SAWEM", "139": "SONY", "140": "YAMAHA MOTOR",
+      "141": "YASUFUKU", "142": "SOLE", "143": "DENSO", "144": "FCC", "145": "SCORPIOS",
+      "146": "MC PLASTICOS", "147": "GERTEC", "148": "TEIJIN CHEMICALS PLASTIC",
+      "149": "YAMADA-LOM", "150": "ITALUX PNEUS ACUMULADORES", "151": "MERCO FITNESS",
+      "152": "CERAS JOHNSON", "153": "TRANSIRE", "154": "AVIAT CARGO EXPRESS",
+      "155": "TCL SEMP", "156": "FORMAPACK", "157": "ULTRAFARMA", "158": "ERIC ALVES MESQUITA",
+      "159": "GEICE CAVALCANTE SILVA", "160": "KOSTAL", "161": "SOLUTEC TRATAMENDO RESÍDUOS",
+      "162": "GERTEC", "163": "A S MACHINES", "164": "SIEMENS", "165": "UEA",
+      "166": "DEAL ENERGIA", "167": "SINDICATO MÉDICO AMAZONAS", "168": "FUNDO MUNICIPAL SAUDE",
+      "169": "GERTEC", "170": "MEDICALTEC REPRESENTAÇÃO", "171": "ASSOCIACAO PAIS MESTRES",
+      "172": "BANCO DA AMAZONIA", "173": "VS", "174": "R PIERONI &", "175": "OMAR HOSPITALARES",
+      "176": "SHENZHN JINSUNWAY MOULD", "177": "WHIRLPOOL", "178": "DURAPETS ACESSORIOS ANIMAIS",
+      "179": "MSF HOSPITALARES", "180": "TUTIPLAST", "181": "LOTUS SERVICE GRAVAÇÕES",
+      "182": "PORTAL PLASTICOS", "183": "AQUARIUS USINAGEM ESTAMPARIA", "200": "TUTIPLAST",
+      "201": "MASA", "202": "UBS REDENÇÃO", "203": "GRANDE MOINHO CEARENSE",
+      "204": "PMM PREFEITURA MUNICIPAL", "205": "TEC TOY", "206": "FORMAPLAST",
+      "207": "SAFIRA", "208": "BENDSTEEL", "209": "TARGUS", "210": "J COMPRI LIMA",
+      "211": "MCU", "212": "POSITIVO", "213": "EIRELLI", "214": "FOXCONN",
+      "215": "CLAUDIA GODOY", "216": "WHIRLPOOL", "217": "MB BARROSO SILVEIRA",
+      "218": "BOREALIS", "219": "ISONORTE ISOLAMENTO TERMO", "220": "INSTITUTO SOKA",
+      "221": "UNICOBA", "222": "BIOENERGIA BARRA", "223": "IMM MOLDES",
+      "224": "FIPLAST VAREJISTA EMBALAGENS", "225": "SENSE BICICLETAS", "226": "ENERGETICA",
+      "227": "PLUSPLAS PLASTICO MAQUINAS", "228": "NORPLAST", "229": "PST ELETRONICA",
+      "230": "TPV", "231": "TEC TOY", "232": "ROYAL MAX", "233": "VOLTZ",
+      "234": "JG RECUPERAÇÃO", "235": "ZAFANI", "236": "IGLISON LUIS SENA",
+      "237": "FRW POLÍMEROS", "238": "VISTEON", "239": "ELGIN", "240": "VISTEON",
+      "241": "CM TRANSPORTE", "242": "DUCATI", "243": "SECRETARIA ESTADO SAÚDE",
+      "245": "DENSAM", "246": "S.C. JOHNSON", "247": "SAGEMCOM", "248": "DUCATI",
+      "249": "DN PEREIRA RECICLAGEM", "250": "GIGA", "251": "MUSASHI", "252": "TRIAL",
+      "253": "ELETROPAULO METROPOLITANA ELETRICIDADE", "254": "A S CARMO", "255": "FIT",
+      "256": "KIPACK", "257": "POSITIVO", "258": "TECHFIVE GESTAO TELECOMUNICACOES",
+      "259": "INSTITUTO FEDERAL EDUCAÇÃO", "260": "B LOTTI MOVIMENTACAO", "261": "MITUTOYO",
+      "262": "DIGITRON", "263": "JAV COMERCIAL", "264": "BIANCA MARINHO SILVA",
+      "265": "TRIAL", "266": "ASSOCIACAO CULTURAL MOVIMENTO", "267": "AMAZON LIMPA VASSOURAS",
+      "268": "TRIAL", "269": "WEG", "270": "TIM", "271": "CERAS JOHNSON", "272": "POSITIVO",
+      "273": "PLASMACHINE MAQUINAS EQUIP", "274": "LUMICENTER", "275": "EMILIO IZZI",
+      "276": "SIGNIFY", "277": "GRIDSPERTISE", "278": "M&P MOLD &", "279": "RICARDO DALLA PRIA",
+      "280": "BASF", "281": "SAMSUNG", "282": "COPLAST", "283": "AMEC SERV TRATAMENTO",
+      "284": "CLAUDIO ANTONIO BARRELLA", "285": "POSITIVO", "286": "COMPOL",
+      "287": "ECOMIX MOAGEM TRATAMENTO", "288": "POSITIVO", "289": "SICHUAN XIANGCHENG INTELLIGENT",
+      "290": "INSTITUTO 2D", "291": "SÓ FITAS EMBALAGENS", "292": "MP",
+      "293": "ITP SYSTEMS CONECTORES", "294": "LOGIPLAS", "295": "ASSOCIACAO CULTURAL MOVIMENTO",
+      "296": "ELGIN", "297": "2AE AEREO RODOVIARIO", "298": "CULLIGAN LATAM",
+      "300": "TUTIPLAST", "301": "HONDA TRADING", "302": "DARK COLOR",
+      "303": "ALFAPRINT DERPAC GRAFICA", "304": "CASA OLEIRO MANAUS", "305": "PETR AM SOLUÇÕES",
+      "306": "PST ELETRONICA", "307": "CAL-COMP", "308": "CMEI MADRE ANA",
+      "309": "ZOBELE BULGARIA EOOD", "310": "POSITIVO", "311": "AF CONSTRUTORA",
+      "312": "VENTTOS", "313": "BENCAO TRANSPORTES CONSERVACAO", "314": "AJ METAIS",
+      "315": "PRIMOTECNICA MECANICA ELETRICIDADE", "316": "ASSOCIACAO CULTURAL ESPORTIVA",
+      "317": "RECICLAM RESIDUOS", "318": "INSTITUTO PESQUISA FERTILIDADE",
+      "319": "LEANDRO PATRÍCIO LIMA", "320": "PRADOLUX", "321": "NANSEN",
+      "322": "M M ALMEIDA", "323": "BAJAJ", "324": "POSITIVO", "325": "M3A COMPOSTOS",
+      "326": "RADACH NÃO TECIDOS", "327": "JABIL", "328": "MOVILE METALPLASTICA",
+      "329": "AMAZON MOTION", "330": "ASAYAMA", "331": "CAL-COMP",
+      "332": "BATISTA FERRAMENTARIA", "333": "IME INSTITUTO METROPOLITANO", "334": "FUCAPI",
+      "335": "GRUPO MULTI", "336": "TUPA", "337": "LIVOLTEK", "338": "SPRINGER CARRIER",
+      "339": "IGREJA PRESBITERIANA MANAUS", "340": "STECK", "341": "JABIL",
+      "342": "SN ENGENHARIA INDUSTRIAIS", "343": "AREA MISSIONARIA SAO", "344": "ELCOA",
+      "345": "ASSOCIAÇÃO DESENVOLVIMENTO AMBIENTAL", "346": "EVER ELETRIC", "347": "SAFIRA",
+      "348": "ENGIE", "349": "3M", "350": "M COLLI", "351": "SIGNIFY",
+      "352": "EFATA CONSTRUÇÃO CIVIL", "353": "CARIBE RECICLAGEM RESÍDUOS",
+      "354": "NILTON LINS", "355": "SENAI", "356": "UFAM", "357": "SIGNIFY",
+      "358": "AXIA ENERGIA", "359": "FARÓIS VINCO", "360": "SPRINGER CARRIER",
+      "361": "ESMAT JR", "362": "OXIMAG MAGNETICOS", "363": "NATURA",
+      "364": "FAI FUNDAÇÃO APOIO", "365": "ANTON PAAR", "366": "ANTON PAAR",
+      "367": "DR HERFELD GMBH", "368": "TRIAL", "369": "WENDELL COSTA SOUZA",
+      "370": "TABATHA FERNANDA LOPES", "371": "KAIFA", "372": "IFAM",
+      "373": "MOURA COSTA ALIMENTÍCIOS", "374": "VALVE ALLIANCE", "375": "TR CERATO CERATO",
+      "376": "SANTIPLAST", "377": "LABELO PUCRS", "400": "TUTIPLAST", "437": "AVANPLAS",
+      "439": "COLORTECH", "450": "MULTIPLAS", "452": "TECH STEEL SERVILOS",
+      "455": "CONTINENTAL", "456": "JG RODRIGUES", "457": "SG NUNES",
+      "458": "AFEAM AGÊNCIA FOMENTOS", "459": "CASA IDOSO SÃO", "478": "STAR SEIKI",
+      "481": "LJ GUERRA", "485": "JASOT MAQ EQUIP", "488": "TUTIPLAST",
+      "490": "CLIMAZON", "497": "S C EMPREEND", "500": "TUTIPLAST", "501": "VISTEON",
+      "502": "VISTEON", "503": "GRID PROJETOS", "507": "INTELBRAS", "515": "3R",
+      "532": "ELECTROLUX", "542": "TSONG CHERNG MAQ", "544": "ELO SISTEMAS",
+      "551": "VISTEON", "560": "INTELBRAS", "561": "INKCUPS NOW CORP",
+      "563": "MULTI UNIAO USINAGEM", "570": "KOSTAL", "582": "JOSE OLIVEIRA LEITÃO",
+      "583": "TLS USINAGEM FERRAMENTARIA", "587": "ATTUALE", "588": "TRIAL",
+      "589": "SYNTEX", "591": "AMERICA SERVICE SOLUC", "593": "TRIAL",
+      "599": "LITE-ON", "600": "MOLDTOOL FERRAMENTARIA", "601": "TELLESCOM",
+      "602": "SINDICATO TRABALHADORES SAÚDE", "603": "DEFENSORIA PÚBLICA ESTADO",
+      "604": "VIDEOLAR", "605": "SECRETARIA SAÚDE ESTADO", "606": "FAPEAM",
+      "607": "TEC-PLAST", "612": "TRIAL", "613": "TECHMOLDE FERRAMENTARIA",
+      "614": "MSC COMPONENTES", "615": "YUDO", "616": "ALS", "624": "RDA NEWS",
+      "641": "JABIL", "650": "R A", "651": "LONYPLASTS", "654": "VISTEON",
+      "667": "SONY", "675": "MARIA AUGUSTINHA GROLIMUND", "678": "KRONOS",
+      "683": "RA METAL", "685": "RBT RECICLAGEM", "692": "LG", "695": "ZAMRI",
+      "698": "DKPLAST", "721": "COMETAIS", "754": "IFER",
+      "758": "INSTITUICAO ADVENTISTA EDUCACAO", "783": "R R SUPRIM", "786": "SECULUS",
+      "787": "HIKE GARAGE RESTAURAÇÕES", "796": "WAPMETAL", "812": "PP RECUPERAÇÃO MAT",
+      "813": "AM PLAST", "817": "HITACHI", "822": "ELO SISTEMAS", "824": "KOMLOG",
+      "833": "TRONY", "838": "MAYKOON CRISTIAN SILVA", "839": "ACE SCHMERSAL",
+      "846": "MONDIAL", "847": "MANAUS TURBO SERVIÇO", "852": "SPRINGER CARRIER",
+      "858": "ORBINOVA", "860": "MKS SILVA", "862": "PIONEER YORKEY",
+      "870": "SANTOS MORAES MOLD", "879": "J TOLEDO", "881": "ANDRADE VIANA",
+      "883": "CS ANDRADE", "886": "S.C. JOHNSON", "901": "ASTRO TOYS",
+      "903": "CERAS JOHNSON", "908": "METALNOBRE FERRAMENTARIA", "910": "BRASITECH",
+      "911": "MAGNUM", "915": "CAL-COMP", "916": "CAL-COMP", "938": "MENSHEN",
+      "939": "SHANGHAI JOHNSON", "951": "JEAN APARECIDO FERREIRA",
+      "952": "LUIZ CARLOS GROLLA", "8154": "TASIL ED PEÇAS"
+    };
+
     let rawRecords = [];
+    let currentFiltered = [];
     let metaData = {};
     let modoAtual = 'ABOVE';
     let sortCol = 'eficCiclo';
     let sortAsc = false;
     let chartInstance = null;
 
-    // Suporte global a Drag & Drop na janela inteira
     window.addEventListener('dragover', e => {
       e.preventDefault();
       document.getElementById('dropBox').classList.add('dragover');
@@ -429,6 +622,8 @@
           rawRecords = resultado.registros;
           metaData = resultado.meta;
 
+          popularFiltrosSelect(rawRecords);
+
           document.getElementById('dropOverlay').style.display = 'none';
           document.getElementById('metaHeader').innerText =
             `${file.name} | Período: ${metaData.periodo || '-'} | Horário: ${metaData.horario || '-'} | ${metaData.geradoEm || ''}`;
@@ -443,6 +638,68 @@
         }
       };
       reader.readAsArrayBuffer(file);
+    }
+
+    /**
+     * Formata o código bruto do molde do INJET (ex: 1101990001 -> 110.199 | 761370023 -> 076.137 | 960110001 -> 096.011)
+     */
+    function formatarMoldeECliente(rawMolde, codigoSap) {
+      let digits = String(rawMolde || '').replace(/\D/g, '');
+      let molde6 = '';
+
+      if (digits.length >= 9) {
+        // Remove os últimos 4 dígitos da revisão/sequência (ex: 0001, 0023) e preenche 6 dígitos com zero à esquerda
+        const base = digits.slice(0, -4);
+        molde6 = base.padStart(6, '0').slice(-6);
+      } else if (digits.length > 0) {
+        molde6 = digits.padStart(6, '0').slice(-6);
+      } else {
+        return { moldeFormatado: '-', cliente: 'NÃO IDENTIFICADO' };
+      }
+
+      const moldeFormatado = `${molde6.slice(0, 3)}.${molde6.slice(3, 6)}`;
+      const prefixo3 = molde6.slice(0, 3);
+      let cliente = DE_PARA_CLIENTES[prefixo3];
+
+      // Fallback: tenta extrair o código de 3 dígitos do segundo bloco do SAP (ex: 04.692.076113...)
+      if (!cliente && codigoSap) {
+        const sapMatch = codigoSap.match(/^\d{2}\.(\d{3})\./);
+        if (sapMatch && DE_PARA_CLIENTES[sapMatch[1]]) {
+          cliente = DE_PARA_CLIENTES[sapMatch[1]];
+        }
+      }
+
+      return {
+        moldeFormatado: moldeFormatado,
+        cliente: cliente || `COD. ${prefixo3}`
+      };
+    }
+
+    /**
+     * Separa Código SAP (XX.XXX.XXXXXX.XX-XX) e Descrição limpa
+     */
+    function extrairSapEDescricao(textoBruto, textoProximaLinha) {
+      // Procura padrão XX.XXX.XXXXXX.XX.XX ou XX.XXX.XXXXXX.XX-XX em qualquer posição da célula
+      const regexSap = /(\d{2}\.\d{3}\.\d{6}\.\d{2})[\.\-](\d{2})\s*(.*)/;
+      const match = textoBruto.match(regexSap);
+
+      if (!match) return null;
+
+      const codigoSap = `${match[1]}-${match[2]}`;
+      let desc = (match[3] || '').trim();
+
+      // Verifica se a linha seguinte na planilha é a continuação da descrição (não contém novo código SAP)
+      if (textoProximaLinha && !regexSap.test(textoProximaLinha)) {
+        const cont = textoProximaLinha.trim();
+        if (cont !== '' && !/^\d+$/.test(cont)) {
+          desc = (desc + ' ' + cont).trim();
+        }
+      }
+
+      return {
+        codigoSap: codigoSap,
+        descricao: desc || 'SEM DESCRIÇÃO'
+      };
     }
 
     function extrairRegistrosR013(rows) {
@@ -466,8 +723,9 @@
 
       const registros = [];
       let currMaq = '';
-      let currMolde = '';
-      let currProduto = '';
+      let currMoldeBruto = '';
+      let currSap = '';
+      let currDesc = '';
       let emTotais = false;
 
       for (let i = 9; i < rows.length; i++) {
@@ -488,25 +746,36 @@
 
         if (col0 !== '') {
           currMaq = normalizarCodigoMaquina(col0);
-          currMolde = '';
-          currProduto = '';
+          currMoldeBruto = '';
+          currSap = '';
+          currDesc = '';
         }
 
         const colMolde = String(r[8] || '').trim();
-        if (colMolde !== '') currMolde = colMolde;
+        if (colMolde !== '') currMoldeBruto = colMolde;
 
         const cp = parseSegundos(r[9]);
         const cl = parseSegundos(r[11]);
         const efic = parseNumero(r[12]);
 
+        // Lê coluna N e O (índices 13 e 14) da linha atual e da próxima linha (caso o texto tenha quebrado)
         const p1 = String(r[13] || '').trim();
         const p2 = String(r[14] || '').trim();
-        const prodLinha = (p1 + ' ' + p2).trim();
+        const prodLinhaAtual = (p1 + ' ' + p2).trim();
 
-        if (/^\d{2}\.\d{3}\./.test(prodLinha)) {
-          currProduto = prodLinha;
-        } else if (prodLinha !== '' && currProduto !== '' && !currProduto.includes(prodLinha)) {
-          currProduto = (currProduto + ' ' + prodLinha).trim();
+        let prodLinhaProx = '';
+        if (i + 1 < rows.length) {
+          const rNext = rows[i + 1];
+          // Só considera continuação se a próxima linha não tiver Ciclo Padrão nem Máquina
+          if (String(rNext[0] || '').trim() === '' && parseSegundos(rNext[9]) === 0) {
+            prodLinhaProx = (String(rNext[13] || '').trim() + ' ' + String(rNext[14] || '').trim()).trim();
+          }
+        }
+
+        const infoProd = extrairSapEDescricao(prodLinhaAtual, prodLinhaProx);
+        if (infoProd) {
+          currSap = infoProd.codigoSap;
+          currDesc = infoProd.descricao;
         }
 
         const pecasPrev = parseNumero(r[18]);
@@ -517,11 +786,15 @@
         if (currMaq !== '' && cp > 0 && cl > 0) {
           const deltaSeg = Number((cl - cp).toFixed(3));
           const eficCalc = efic > 0 ? efic : Number(((cp / cl) * 100).toFixed(2));
+          const { moldeFormatado, cliente } = formatarMoldeECliente(currMoldeBruto, currSap);
 
           registros.push({
             maquina: currMaq,
-            molde: currMolde || '-',
-            produto: currProduto || 'PRODUTO NÃO IDENTIFICADO',
+            moldeBruto: currMoldeBruto,
+            moldeFormatado: moldeFormatado,
+            cliente: cliente,
+            codigoSap: currSap || '-',
+            descricao: currDesc || 'SEM DESCRIÇÃO',
             cicloPadrao: cp,
             cicloLido: cl,
             deltaSeg: deltaSeg,
@@ -534,13 +807,34 @@
         }
       }
 
-      // Fallback caso o rodapé não tenha vindo preenchido
       if (meta.eficCicloGeral === 0 && registros.length > 0) {
         const somaEfic = registros.reduce((acc, item) => acc + item.eficCiclo, 0);
         meta.eficCicloGeral = Number((somaEfic / registros.length).toFixed(2));
       }
 
       return { meta, registros };
+    }
+
+    function popularFiltrosSelect(records) {
+      const selCliente = document.getElementById('filterCliente');
+      const selMaquina = document.getElementById('filterMaquina');
+
+      const clientes = [...new Set(records.map(r => r.cliente))].sort();
+      const maquinas = [...new Set(records.map(r => r.maquina))].sort();
+
+      selCliente.innerHTML = '<option value="">Todos os Clientes (' + clientes.length + ')</option>' +
+        clientes.map(c => `<option value="${c}">${c}</option>`).join('');
+
+      selMaquina.innerHTML = '<option value="">Todas as Máquinas (' + maquinas.length + ')</option>' +
+        maquinas.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function limparFiltros() {
+      document.getElementById('filterCliente').value = '';
+      document.getElementById('filterMaquina').value = '';
+      document.getElementById('searchBox').value = '';
+      document.getElementById('minPecas').value = 30;
+      aplicarFiltros();
     }
 
     function normalizarCodigoMaquina(maq) {
@@ -594,13 +888,15 @@
         sortAsc = !sortAsc;
       } else {
         sortCol = col;
-        sortAsc = (col === 'maquina' || col === 'molde' || col === 'produto');
+        sortAsc = ['maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col);
       }
       aplicarFiltros();
     }
 
     function aplicarFiltros() {
       const minPecas = parseInt(document.getElementById('minPecas').value, 10) || 0;
+      const clienteSel = document.getElementById('filterCliente').value;
+      const maquinaSel = document.getElementById('filterMaquina').value;
       const termo = document.getElementById('searchBox').value.toLowerCase().trim();
 
       const acimaReais = rawRecords.filter(r => r.eficCiclo > 100 && r.pecasProd >= minPecas);
@@ -615,26 +911,33 @@
       if (acimaReais.length > 0) {
         const top = [...acimaReais].sort((a, b) => b.eficCiclo - a.eficCiclo)[0];
         document.getElementById('kpiTopOfensor').innerText = `${top.eficCiclo.toFixed(2)}%`;
-        document.getElementById('kpiTopOfensorSub').innerText = `Máq ${top.maquina} | Molde ${top.molde} (${top.pecasProd.toLocaleString('pt-BR')} pçs)`;
+        document.getElementById('kpiTopOfensorSub').innerText =
+          `Máq ${top.maquina} | Molde ${top.moldeFormatado} (${top.cliente})`;
       } else {
         document.getElementById('kpiTopOfensor').innerText = 'OK';
         document.getElementById('kpiTopOfensorSub').innerText = 'Nenhum item acima de 100%';
       }
 
       let filtrados = rawRecords.filter(r => {
-        if (modoAtual === 'ABOVE') return r.eficCiclo > 100 && r.pecasProd >= minPecas;
-        if (modoAtual === 'BELOW') return r.eficCiclo <= 100 && r.pecasProd >= minPecas;
-        if (modoAtual === 'NOISE') return r.pecasProd < minPecas;
+        if (modoAtual === 'ABOVE' && !(r.eficCiclo > 100 && r.pecasProd >= minPecas)) return false;
+        if (modoAtual === 'BELOW' && !(r.eficCiclo <= 100 && r.pecasProd >= minPecas)) return false;
+        if (modoAtual === 'NOISE' && !(r.pecasProd < minPecas)) return false;
+
+        if (clienteSel && r.cliente !== clienteSel) return false;
+        if (maquinaSel && r.maquina !== maquinaSel) return false;
+
+        if (termo) {
+          const match =
+            r.maquina.toLowerCase().includes(termo) ||
+            r.moldeFormatado.toLowerCase().includes(termo) ||
+            r.moldeBruto.toLowerCase().includes(termo) ||
+            r.cliente.toLowerCase().includes(termo) ||
+            r.codigoSap.toLowerCase().includes(termo) ||
+            r.descricao.toLowerCase().includes(termo);
+          if (!match) return false;
+        }
         return true;
       });
-
-      if (termo) {
-        filtrados = filtrados.filter(r =>
-          r.maquina.toLowerCase().includes(termo) ||
-          r.molde.toLowerCase().includes(termo) ||
-          r.produto.toLowerCase().includes(termo)
-        );
-      }
 
       filtrados.sort((a, b) => {
         let vA = a[sortCol], vB = b[sortCol];
@@ -642,6 +945,7 @@
         return sortAsc ? vA - vB : vB - vA;
       });
 
+      currentFiltered = filtrados;
       renderizarTabela(filtrados, minPecas);
       renderizarGrafico(filtrados);
     }
@@ -661,8 +965,10 @@
         return `
           <tr>
             <td><strong>${r.maquina}</strong></td>
-            <td>${r.molde}</td>
-            <td class="td-prod" title="${r.produto}">${r.produto}</td>
+            <td class="td-molde">${r.moldeFormatado}</td>
+            <td class="td-cliente" title="${r.cliente}">${r.cliente}</td>
+            <td class="td-sap">${r.codigoSap}</td>
+            <td class="td-desc" title="${r.descricao}">${r.descricao}</td>
             <td>${r.cicloPadrao.toFixed(3)}s</td>
             <td>${r.cicloLido.toFixed(3)}s</td>
             <td style="color:${deltaColor}; font-weight:600;">${deltaPrefix}${r.deltaSeg.toFixed(3)}s</td>
@@ -675,7 +981,7 @@
 
     function renderizarGrafico(lista) {
       const top10 = lista.slice(0, 10);
-      const labels = top10.map(r => `${r.maquina} (${r.molde})`);
+      const labels = top10.map(r => `${r.maquina} | ${r.moldeFormatado} (${r.cliente.slice(0, 10)})`);
       const valores = top10.map(r => r.eficCiclo);
       const cores = top10.map(r => r.eficCiclo > 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)');
 
@@ -699,7 +1005,7 @@
             data: valores,
             backgroundColor: cores,
             borderRadius: 5,
-            barThickness: 22
+            barThickness: 20
           }]
         },
         options: {
@@ -713,9 +1019,11 @@
                 afterLabel: function(ctx) {
                   const item = top10[ctx.dataIndex];
                   return [
+                    `Cliente: ${item.cliente}`,
+                    `SAP: ${item.codigoSap}`,
+                    `Desc: ${item.descricao.substring(0, 36)}`,
                     `Padrão: ${item.cicloPadrao}s | Lido: ${item.cicloLido}s`,
-                    `Produzidas: ${item.pecasProd.toLocaleString('pt-BR')} pçs`,
-                    `Produto: ${item.produto.substring(0, 38)}...`
+                    `Produzidas: ${item.pecasProd.toLocaleString('pt-BR')} pçs`
                   ];
                 }
               }
@@ -728,11 +1036,38 @@
             },
             y: {
               grid: { display: false },
-              ticks: { color: '#f1f5f9', font: { size: 11, weight: '600' } }
+              ticks: { color: '#f1f5f9', font: { size: 10, weight: '600' } }
             }
           }
         }
       });
+    }
+
+    function exportarCSV() {
+      if (!currentFiltered.length) {
+        alert('Nenhum registro filtrado para exportar.');
+        return;
+      }
+      const headers = ['Maquina', 'Molde', 'Cliente', 'Produto_SAP', 'Descricao', 'Ciclo_Padrao_s', 'Ciclo_Lido_s', 'Delta_s', 'Efic_Ciclo_%', 'Pecas_Prod'];
+      const lines = currentFiltered.map(r => [
+        `"${r.maquina}"`,
+        `"${r.moldeFormatado}"`,
+        `"${r.cliente}"`,
+        `"${r.codigoSap}"`,
+        `"${r.descricao.replace(/"/g, '""')}"`,
+        r.cicloPadrao.toFixed(3).replace('.', ','),
+        r.cicloLido.toFixed(3).replace('.', ','),
+        r.deltaSeg.toFixed(3).replace('.', ','),
+        r.eficCiclo.toFixed(2).replace('.', ','),
+        r.pecasProd
+      ].join(';'));
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...lines].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Eficiencia_Ciclo_R013_${new Date().toISOString().slice(0,10)}.csv`;
+      link.click();
     }
   </script>
 </body>

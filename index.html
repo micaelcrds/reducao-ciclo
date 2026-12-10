@@ -643,7 +643,7 @@
         document.getElementById('loader').style.display = 'none';
 
         if (res && res.sucesso && !res.vazio && res.registros && res.registros.length > 0) {
-          rawRecords = res.registros;
+          rawRecords = res.registros.map(sanitizarRegistroSalvo);
           metaData = res.meta;
           renderizarEstadoCompleto(metaData.nomeArquivo || 'Base Salva', `Salvo em ${metaData.salvoEm || '-'}`);
         } else {
@@ -750,6 +750,33 @@
       aplicarFiltros();
     }
 
+    /**
+     * Garante que nenhum dado vindo da planilha perca o ponto ou vire data
+     */
+    function sanitizarRegistroSalvo(r) {
+      let maq = String(r.maquina || '').trim();
+      const dateMatch = maq.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+\d+\s+(\d{3,4})\s+/);
+      if (dateMatch) {
+        const meses = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06', Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
+        maq = `${dateMatch[2]}/${meses[dateMatch[1]] || '01'}`;
+      }
+
+      let digitsMolde = String(r.moldeFormatado || r.moldeBruto || '').replace(/\D/g, '');
+      let moldeFmt = r.moldeFormatado;
+      if (digitsMolde.length > 0) {
+        const m6 = digitsMolde.length >= 9
+          ? digitsMolde.slice(0, -4).padStart(6, '0').slice(-6)
+          : digitsMolde.padStart(6, '0').slice(-6);
+        moldeFmt = `${m6.slice(0, 3)}.${m6.slice(3, 6)}`;
+      }
+
+      return {
+        ...r,
+        maquina: normalizarCodigoMaquina(maq),
+        moldeFormatado: moldeFmt
+      };
+    }
+
     function formatarMoldeECliente(rawMolde, codigoSap) {
       let digits = String(rawMolde || '').replace(/\D/g, '');
       let molde6 = '';
@@ -798,7 +825,7 @@
 
       return {
         codigoSap: codigoSap,
-        descricao: desc || 'SEM DESCRIÇÃO'
+        descricao: desc || `ITEM ${codigoSap}`
       };
     }
 

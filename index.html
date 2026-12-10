@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutiplast | Eficiência de Ciclo (R013)</title>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -343,7 +344,7 @@
 
   <div id="loader" class="loader-overlay">
     <div class="spinner"></div>
-    <div style="font-size: 12px; color: var(--text-muted);">Carregando última base salva...</div>
+    <div style="font-size: 12px; color: var(--text-muted);">Sincronizando com o banco de dados...</div>
   </div>
 
   <div id="dropOverlay" class="drop-overlay" onclick="document.getElementById('fileInput').click()">
@@ -472,6 +473,11 @@
   </main>
 
   <script>
+    // =========================================================================
+    // COLE AQUI A URL /exec DA IMPLANTAÇÃO DO SEU GOOGLE APPS SCRIPT
+    // =========================================================================
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKaPDsh4el6aHkmBxzNmJiWGzxXDCssTjmnkNqo7hdWJ8Pt2SKmimJNtT4-jZ3r-4AJA/exec';
+
     const DE_PARA_CLIENTES = {
       "000": "OBSOLETO / SEM MOLDE", "001": "TUTIPLAST", "002": "REFLECT", "003": "LA EMBALAGENS",
       "004": "MASA", "005": "TANARIMAN", "006": "PAM", "007": "TAPAJÓS MEDICAMENTOS",
@@ -614,24 +620,40 @@
     let sortAsc = false;
     let chartInstance = null;
 
-    // Carrega automaticamente a última base salva no Google Sheets ao abrir a página
-    window.onload = function() {
-      google.script.run
-        .withSuccessHandler(res => {
-          document.getElementById('loader').style.display = 'none';
-          if (res && res.sucesso && !res.vazio && res.registros.length > 0) {
-            rawRecords = res.registros;
-            metaData = res.meta;
-            renderizarEstadoCompleto(metaData.nomeArquivo || 'Base Salva', `Salvo em ${metaData.salvoEm || '-'}`);
-          } else {
-            document.getElementById('dropOverlay').style.display = 'flex';
-          }
-        })
-        .withFailureHandler(() => {
-          document.getElementById('loader').style.display = 'none';
+    // Busca automaticamente a última base salva no Google Sheets via fetch()
+    window.onload = async function() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('dropOverlay').style.display = 'flex';
+        return;
+      }
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'GET',
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        const res = await response.json();
+        document.getElementById('loader').style.display = 'none';
+
+        if (res && res.sucesso && !res.vazio && res.registros && res.registros.length > 0) {
+          rawRecords = res.registros;
+          metaData = res.meta;
+          renderizarEstadoCompleto(metaData.nomeArquivo || 'Base Salva', `Salvo em ${metaData.salvoEm || '-'}`);
+        } else {
           document.getElementById('dropOverlay').style.display = 'flex';
-        })
-        .carregarBaseSalva();
+        }
+      } catch (err) {
+        console.warn('Falha ao buscar base remota:', err);
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('dropOverlay').style.display = 'flex';
+      }
     };
 
     window.addEventListener('dragover', e => {
@@ -656,7 +678,7 @@
 
     function processarArquivoLocal(file) {
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = async function(e) {
         try {
           const data = new Uint8Array(e.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
@@ -669,32 +691,38 @@
           metaData.nomeArquivo = file.name;
 
           document.getElementById('dropOverlay').style.display = 'none';
-          renderizarEstadoCompleto(file.name, 'Salvando na nuvem...');
+          renderizarEstadoCompleto(file.name, '');
 
-          // Persiste os dados no backend automaticamente
-          const badge = document.getElementById('syncBadge');
-          badge.style.display = 'inline-block';
-          badge.className = 'status-sync sync-saving';
-          badge.innerText = 'Salvando...';
+          // Envia para o Google Apps Script salvar na planilha
+          if (APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('COLE_AQUI')) {
+            const badge = document.getElementById('syncBadge');
+            badge.style.display = 'inline-block';
+            badge.className = 'status-sync sync-saving';
+            badge.innerText = 'Salvando...';
 
-          google.script.run
-            .withSuccessHandler(res => {
-              if (res && res.sucesso) {
+            try {
+              const resp = await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  nomeArquivo: file.name,
+                  meta: metaData,
+                  registros: rawRecords
+                })
+              });
+              const resJson = await resp.json();
+              if (resJson && resJson.sucesso) {
                 badge.className = 'status-sync sync-ok';
-                badge.innerText = `✓ Salvo (${res.salvoEm})`;
+                badge.innerText = `✓ Salvo (${resJson.salvoEm})`;
               } else {
                 badge.innerText = 'Erro ao salvar';
               }
-            })
-            .withFailureHandler(() => {
-              badge.innerText = 'Offline';
-            })
-            .salvarBaseCiclo({
-              nomeArquivo: file.name,
-              meta: metaData,
-              registros: rawRecords
-            });
-
+            } catch (postErr) {
+              console.error('Erro no POST:', postErr);
+              badge.innerText = 'Erro de conexão';
+            }
+          }
         } catch (err) {
           alert('Erro ao ler a planilha R013: ' + err.message);
         }
@@ -833,7 +861,6 @@
           continue;
         }
 
-        // Ignora cabeçalhos de página repetidos (como "OP: -", "PERÍODO:", etc.) sem perder currMaq
         if (isCabecalhoPagina(col0)) continue;
 
         if (col0 !== '') {

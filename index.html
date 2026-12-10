@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Tutiplast | Eficiência de Ciclo (R013)</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg-app: #0b0f19;
+      --bg-panel: #131a2a;
+      --bg-card: #192236;
+      --bg-hover: #212d47;
+      --border: #26324d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f43f5e;     /* Efic > 100% (Fora do padrão - acima da meta) */
+      --warning: #f59e0b;    /* Ruído de setup (< corte) */
+      --success: #10b981;    /* Dentro da meta (<= 100%) */
+      --slow: #a855f7;       /* Ciclo mais lento (< 92%) */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .badge-title {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .meta-info {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 430px;
+    }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .upload-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border: 1px solid #38bdf8;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .upload-btn:hover { filter: brightness(1.12); }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .control-group label { color: var(--text-muted); font-weight: 500; white-space: nowrap; }
+    .control-group input[type="number"] {
+      width: 54px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 4px;
+      padding: 3px 5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .btn-group {
+      display: flex;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .btn-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+    .btn-tab.active { background: var(--accent); color: #090d16; }
+    .btn-tab.active-danger { background: var(--danger); color: #fff; }
+    .btn-tab.active-warn { background: var(--warning); color: #090d16; }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 21px; font-weight: 700; margin: 3px 0 2px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* MAIN CONTENT SPLIT */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 42% 58%;
+      gap: 12px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .panel-title { font-size: 13px; font-weight: 600; color: var(--text-main); }
+
+    .chart-box {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    /* TABLE */
+    .search-input {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      width: 220px;
+    }
+
+    .table-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .table-wrapper::-webkit-scrollbar { width: 6px; }
+    .table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      z-index: 2;
+    }
+    thead th:hover { color: var(--text-main); }
+    tbody tr { border-bottom: 1px solid rgba(38, 50, 77, 0.5); }
+    tbody tr:hover { background: var(--bg-hover); }
+    tbody td { padding: 7px 10px; white-space: nowrap; }
+
+    .td-prod {
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .pill-danger { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
+    .pill-ok     { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .pill-slow   { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .pill-noise  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    /* DROPZONE INITIAL OVERLAY */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 20px;
+    }
+    .drop-box {
+      border: 2px dashed var(--accent);
+      background: var(--bg-panel);
+      border-radius: 16px;
+      padding: 44px 56px;
+      text-align: center;
+      max-width: 520px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .drop-box:hover, .drop-box.dragover {
+      background: var(--bg-card);
+      transform: scale(1.01);
+    }
+    .drop-box h2 { font-size: 18px; margin-bottom: 8px; }
+    .drop-box p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- Input oculto para seleção de arquivo -->
+  <input type="file" id="fileInput" accept=".xls,.xlsx" style="display:none" onchange="handleFileSelect(event)">
+
+  <!-- Tela inicial de upload / Drag & Drop -->
+  <div id="dropOverlay" class="drop-overlay" onclick="document.getElementById('fileInput').click()">
+    <div class="drop-box" id="dropBox">
+      <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
+      <h2>Carregar Relatório R013 (.xls / .xlsx)</h2>
+      <p>Clique aqui ou arraste o arquivo consolidado por máquina exportado do INJET para analisar a <strong>Eficiência de Ciclo</strong>.</p>
+      <div style="margin-top: 18px;">
+        <span class="upload-btn">Selecionar Arquivo do Computador</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="brand">
+      <span class="badge-title">ENGENHARIA DE PROCESSOS</span>
+      <div>
+        <h1>Eficiência de Ciclo — Consolidado R013</h1>
+        <div class="meta-info" id="metaHeader">Aguardando arquivo R013 (.xls)...</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">📂 Carregar .XLS</button>
+
+      <div class="control-group" title="Ignora lotes pequenos de início de OP ou ajuste rápido de FTI">
+        <label for="minPecas">Corte Mín.:</label>
+        <input type="number" id="minPecas" value="30" min="0" step="10" onchange="aplicarFiltros()">
+        <span style="color:var(--text-muted)">pçs</span>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-tab active-danger" id="tabAbove" onclick="setModo('ABOVE')">Acima de 100% (Foco)</button>
+        <button class="btn-tab" id="tabBelow" onclick="setModo('BELOW')">Abaixo de 100%</button>
+        <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">Ruído Setup (&lt; Corte)</button>
+        <button class="btn-tab" id="tabAll" onclick="setModo('ALL')">Todos</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">Efic. Ciclo Geral (R013)</span>
+      <span class="kpi-val" id="kpiGeral" style="color: var(--accent);">--%</span>
+      <span class="kpi-sub" id="kpiPond">Ponderada: --%</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Itens &gt; 100% (Reais)</span>
+      <span class="kpi-val" id="kpiAcimaReais" style="color: var(--danger);">0</span>
+      <span class="kpi-sub" id="kpiAcimaSub">Com volume &ge; corte</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Ruídos de Setup (&gt; 100%)</span>
+      <span class="kpi-val" id="kpiRuidos" style="color: var(--warning);">0</span>
+      <span class="kpi-sub">Ajustes rápidos &lt; corte</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Dentro da Meta (&le; 100%)</span>
+      <span class="kpi-val" id="kpiDentro" style="color: var(--success);">0</span>
+      <span class="kpi-sub">Ciclo Lido &ge; Padrão</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Maior Ofensor Real (&gt; 100%)</span>
+      <span class="kpi-val" id="kpiTopOfensor" style="color: var(--danger);">--</span>
+      <span class="kpi-sub" id="kpiTopOfensorSub">Máquina / Molde</span>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title" id="chartTitle">Top 10 Maiores Eficiências &gt; 100% (Reais)</span>
+        <span style="font-size: 11px; color: var(--text-muted);">Meta: &lt; 100%</span>
+      </div>
+      <div class="chart-box">
+        <canvas id="cicloChart"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title" id="tableTitle">Detalhamento por Máquina / Molde</span>
+        <input type="text" id="searchBox" class="search-input" placeholder="Buscar máquina, molde ou produto..." onkeyup="aplicarFiltros()">
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="ordenarPor('maquina')">Máquina</th>
+              <th onclick="ordenarPor('molde')">Molde</th>
+              <th onclick="ordenarPor('produto')">Produto</th>
+              <th onclick="ordenarPor('cicloPadrao')">C. Padrão</th>
+              <th onclick="ordenarPor('cicloLido')">C. Lido</th>
+              <th onclick="ordenarPor('deltaSeg')">Delta (s)</th>
+              <th onclick="ordenarPor('eficCiclo')">Efic. Ciclo</th>
+              <th onclick="ordenarPor('pecasProd')">Pçs Prod.</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let rawRecords = [];
+    let metaData = {};
+    let modoAtual = 'ABOVE';
+    let sortCol = 'eficCiclo';
+    let sortAsc = false;
+    let chartInstance = null;
+
+    // Suporte global a Drag & Drop na janela inteira
+    window.addEventListener('dragover', e => {
+      e.preventDefault();
+      document.getElementById('dropBox').classList.add('dragover');
+    });
+    window.addEventListener('dragleave', e => {
+      document.getElementById('dropBox').classList.remove('dragover');
+    });
+    window.addEventListener('drop', e => {
+      e.preventDefault();
+      document.getElementById('dropBox').classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processarArquivoLocal(e.dataTransfer.files[0]);
+      }
+    });
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) processarArquivoLocal(file);
+    }
+
+    function processarArquivoLocal(file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
+
+          const resultado = extrairRegistrosR013(rows);
+          rawRecords = resultado.registros;
+          metaData = resultado.meta;
+
+          document.getElementById('dropOverlay').style.display = 'none';
+          document.getElementById('metaHeader').innerText =
+            `${file.name} | Período: ${metaData.periodo || '-'} | Horário: ${metaData.horario || '-'} | ${metaData.geradoEm || ''}`;
+
+          document.getElementById('kpiGeral').innerText = `${metaData.eficCicloGeral.toFixed(2)}%`;
+          document.getElementById('kpiPond').innerText =
+            `Pond.: ${metaData.eficCicloPond.toFixed(2)}% | Padrão: ${metaData.cicloPadraoGeral}s vs Lido: ${metaData.cicloLidoGeral}s`;
+
+          aplicarFiltros();
+        } catch (err) {
+          alert('Erro ao ler a planilha R013: ' + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function extrairRegistrosR013(rows) {
+      let meta = {
+        periodo: '',
+        horario: '',
+        geradoEm: '',
+        eficCicloGeral: 0,
+        eficCicloPond: 0,
+        cicloPadraoGeral: 0,
+        cicloLidoGeral: 0
+      };
+
+      for (let i = 0; i < Math.min(8, rows.length); i++) {
+        const c0 = String(rows[i][0] || '').trim();
+        const c26 = String(rows[i][26] || '').trim();
+        if (c0.startsWith('PERÍODO:')) meta.periodo = c0.replace('PERÍODO:', '').trim();
+        if (c0.startsWith('HORÁRIO:')) meta.horario = c0.replace('HORÁRIO:', '').trim();
+        if (/\d{2}\/\d{2}\/\d{4}/.test(c26)) meta.geradoEm = c26;
+      }
+
+      const registros = [];
+      let currMaq = '';
+      let currMolde = '';
+      let currProduto = '';
+      let emTotais = false;
+
+      for (let i = 9; i < rows.length; i++) {
+        const r = rows[i];
+        const col0 = String(r[0] || '').trim();
+
+        if (col0 === 'TOTAIS:' || emTotais) {
+          emTotais = true;
+          const labelDir = String(r[13] || '').trim();
+          if (labelDir === 'Ciclo Padrão') meta.cicloPadraoGeral = parseSegundos(r[14]);
+          if (labelDir === 'Ciclo Lido') meta.cicloLidoGeral = parseSegundos(r[14]);
+          if (labelDir === 'Efi. Ciclo') meta.eficCicloGeral = normalizarPercentual(r[14]);
+          if (labelDir === 'Efi. Cic. Pond.') meta.eficCicloPond = normalizarPercentual(r[14]);
+          continue;
+        }
+
+        if (col0 === 'Máquina' || col0.startsWith('TUTIPLAST')) continue;
+
+        if (col0 !== '') {
+          currMaq = normalizarCodigoMaquina(col0);
+          currMolde = '';
+          currProduto = '';
+        }
+
+        const colMolde = String(r[8] || '').trim();
+        if (colMolde !== '') currMolde = colMolde;
+
+        const cp = parseSegundos(r[9]);
+        const cl = parseSegundos(r[11]);
+        const efic = parseNumero(r[12]);
+
+        const p1 = String(r[13] || '').trim();
+        const p2 = String(r[14] || '').trim();
+        const prodLinha = (p1 + ' ' + p2).trim();
+
+        if (/^\d{2}\.\d{3}\./.test(prodLinha)) {
+          currProduto = prodLinha;
+        } else if (prodLinha !== '' && currProduto !== '' && !currProduto.includes(prodLinha)) {
+          currProduto = (currProduto + ' ' + prodLinha).trim();
+        }
+
+        const pecasPrev = parseNumero(r[18]);
+        const pecasProd = parseNumero(r[20]);
+        const pecasRef = parseNumero(r[21]);
+        const oee = parseNumero(r[25]);
+
+        if (currMaq !== '' && cp > 0 && cl > 0) {
+          const deltaSeg = Number((cl - cp).toFixed(3));
+          const eficCalc = efic > 0 ? efic : Number(((cp / cl) * 100).toFixed(2));
+
+          registros.push({
+            maquina: currMaq,
+            molde: currMolde || '-',
+            produto: currProduto || 'PRODUTO NÃO IDENTIFICADO',
+            cicloPadrao: cp,
+            cicloLido: cl,
+            deltaSeg: deltaSeg,
+            eficCiclo: eficCalc,
+            pecasPrev: pecasPrev,
+            pecasProd: pecasProd,
+            pecasRef: pecasRef,
+            oee: oee
+          });
+        }
+      }
+
+      // Fallback caso o rodapé não tenha vindo preenchido
+      if (meta.eficCicloGeral === 0 && registros.length > 0) {
+        const somaEfic = registros.reduce((acc, item) => acc + item.eficCiclo, 0);
+        meta.eficCicloGeral = Number((somaEfic / registros.length).toFixed(2));
+      }
+
+      return { meta, registros };
+    }
+
+    function normalizarCodigoMaquina(maq) {
+      if (maq.includes('/')) return maq;
+      if (/^\d{5,6}$/.test(maq)) return maq.slice(0, -2) + '/' + maq.slice(-2);
+      return maq;
+    }
+
+    function parseSegundos(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      const s = String(val).replace(/s/gi, '').replace(',', '.').trim();
+      const n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function parseNumero(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      if (typeof val === 'number') return val;
+      const s = String(val).replace(/\./g, '').replace(',', '.').trim();
+      const n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function normalizarPercentual(val) {
+      const n = parseNumero(val);
+      return n > 0 && n < 10 ? Number((n * 100).toFixed(2)) : Number(n.toFixed(2));
+    }
+
+    function setModo(novoModo) {
+      modoAtual = novoModo;
+      document.querySelectorAll('.btn-tab').forEach(b => b.className = 'btn-tab');
+
+      if (novoModo === 'ABOVE') {
+        document.getElementById('tabAbove').classList.add('active-danger');
+        sortCol = 'eficCiclo'; sortAsc = false;
+      } else if (novoModo === 'BELOW') {
+        document.getElementById('tabBelow').classList.add('active');
+        sortCol = 'eficCiclo'; sortAsc = true;
+      } else if (novoModo === 'NOISE') {
+        document.getElementById('tabNoise').classList.add('active-warn');
+        sortCol = 'eficCiclo'; sortAsc = false;
+      } else {
+        document.getElementById('tabAll').classList.add('active');
+        sortCol = 'eficCiclo'; sortAsc = false;
+      }
+      aplicarFiltros();
+    }
+
+    function ordenarPor(col) {
+      if (sortCol === col) {
+        sortAsc = !sortAsc;
+      } else {
+        sortCol = col;
+        sortAsc = (col === 'maquina' || col === 'molde' || col === 'produto');
+      }
+      aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+      const minPecas = parseInt(document.getElementById('minPecas').value, 10) || 0;
+      const termo = document.getElementById('searchBox').value.toLowerCase().trim();
+
+      const acimaReais = rawRecords.filter(r => r.eficCiclo > 100 && r.pecasProd >= minPecas);
+      const ruidosSetup = rawRecords.filter(r => r.eficCiclo > 100 && r.pecasProd < minPecas);
+      const dentroMeta = rawRecords.filter(r => r.eficCiclo <= 100 && r.pecasProd >= minPecas);
+
+      document.getElementById('kpiAcimaReais').innerText = acimaReais.length;
+      document.getElementById('kpiAcimaSub').innerText = `Volume ≥ ${minPecas} peças`;
+      document.getElementById('kpiRuidos').innerText = ruidosSetup.length;
+      document.getElementById('kpiDentro').innerText = dentroMeta.length;
+
+      if (acimaReais.length > 0) {
+        const top = [...acimaReais].sort((a, b) => b.eficCiclo - a.eficCiclo)[0];
+        document.getElementById('kpiTopOfensor').innerText = `${top.eficCiclo.toFixed(2)}%`;
+        document.getElementById('kpiTopOfensorSub').innerText = `Máq ${top.maquina} | Molde ${top.molde} (${top.pecasProd.toLocaleString('pt-BR')} pçs)`;
+      } else {
+        document.getElementById('kpiTopOfensor').innerText = 'OK';
+        document.getElementById('kpiTopOfensorSub').innerText = 'Nenhum item acima de 100%';
+      }
+
+      let filtrados = rawRecords.filter(r => {
+        if (modoAtual === 'ABOVE') return r.eficCiclo > 100 && r.pecasProd >= minPecas;
+        if (modoAtual === 'BELOW') return r.eficCiclo <= 100 && r.pecasProd >= minPecas;
+        if (modoAtual === 'NOISE') return r.pecasProd < minPecas;
+        return true;
+      });
+
+      if (termo) {
+        filtrados = filtrados.filter(r =>
+          r.maquina.toLowerCase().includes(termo) ||
+          r.molde.toLowerCase().includes(termo) ||
+          r.produto.toLowerCase().includes(termo)
+        );
+      }
+
+      filtrados.sort((a, b) => {
+        let vA = a[sortCol], vB = b[sortCol];
+        if (typeof vA === 'string') return sortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+        return sortAsc ? vA - vB : vB - vA;
+      });
+
+      renderizarTabela(filtrados, minPecas);
+      renderizarGrafico(filtrados);
+    }
+
+    function renderizarTabela(lista, minPecas) {
+      document.getElementById('tableTitle').innerText = `Detalhamento (${lista.length} registros)`;
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = lista.map(r => {
+        let pillClass = 'pill-ok';
+        if (r.pecasProd < minPecas) pillClass = 'pill-noise';
+        else if (r.eficCiclo > 100) pillClass = 'pill-danger';
+        else if (r.eficCiclo < 92) pillClass = 'pill-slow';
+
+        const deltaColor = r.deltaSeg < 0 ? '#fb7185' : '#94a3b8';
+        const deltaPrefix = r.deltaSeg > 0 ? '+' : '';
+
+        return `
+          <tr>
+            <td><strong>${r.maquina}</strong></td>
+            <td>${r.molde}</td>
+            <td class="td-prod" title="${r.produto}">${r.produto}</td>
+            <td>${r.cicloPadrao.toFixed(3)}s</td>
+            <td>${r.cicloLido.toFixed(3)}s</td>
+            <td style="color:${deltaColor}; font-weight:600;">${deltaPrefix}${r.deltaSeg.toFixed(3)}s</td>
+            <td><span class="pill ${pillClass}">${r.eficCiclo.toFixed(2)}%</span></td>
+            <td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderizarGrafico(lista) {
+      const top10 = lista.slice(0, 10);
+      const labels = top10.map(r => `${r.maquina} (${r.molde})`);
+      const valores = top10.map(r => r.eficCiclo);
+      const cores = top10.map(r => r.eficCiclo > 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)');
+
+      const titulos = {
+        ABOVE: 'Top 10 Eficiências > 100% (Fora da Meta)',
+        BELOW: 'Top 10 Menores Eficiências <= 100% (Ciclo Lento)',
+        NOISE: 'Top 10 Ruídos de Setup (< Corte de Peças)',
+        ALL: 'Top 10 Registros Ordenados'
+      };
+      document.getElementById('chartTitle').innerText = titulos[modoAtual];
+
+      const ctx = document.getElementById('cicloChart').getContext('2d');
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Efic. Ciclo (%)',
+            data: valores,
+            backgroundColor: cores,
+            borderRadius: 5,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: function(ctx) {
+                  const item = top10[ctx.dataIndex];
+                  return [
+                    `Padrão: ${item.cicloPadrao}s | Lido: ${item.cicloLido}s`,
+                    `Produzidas: ${item.pecasProd.toLocaleString('pt-BR')} pçs`,
+                    `Produto: ${item.produto.substring(0, 38)}...`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(38, 50, 77, 0.6)' },
+              ticks: { color: '#94a3b8', callback: v => v + '%' }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#f1f5f9', font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

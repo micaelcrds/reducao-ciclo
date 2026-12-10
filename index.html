@@ -16,10 +16,9 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --danger: #f43f5e;
-      --warning: #f59e0b;
-      --success: #10b981;
-      --slow: #a855f7;
+      --danger: #f43f5e;     /* Abaixo de 100% (Ciclo Lento - Crítico) */
+      --success: #10b981;    /* Acima de 100% (Ciclo Rápido - Revisar FTI) */
+      --warning: #f59e0b;    /* Ruído de setup (< corte) */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
@@ -36,6 +35,62 @@
       gap: 8px;
     }
 
+    /* TELA DE LOGIN */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #162038 0%, #0b0f19 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      width: 380px;
+      max-width: 95vw;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+    .login-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+    .login-logo { height: 42px; object-fit: contain; }
+    .login-card h2 { font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .login-card p { font-size: 12px; color: var(--text-muted); }
+    .login-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .login-field label { color: var(--text-muted); font-weight: 600; }
+    .login-field input {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+    .login-field input:focus { border-color: var(--accent); }
+    .login-error {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fb7185;
+      font-size: 11px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+    }
+
     header {
       display: flex;
       justify-content: space-between;
@@ -49,12 +104,7 @@
     }
 
     .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .company-logo {
-      height: 34px;
-      max-width: 140px;
-      object-fit: contain;
-      border-radius: 4px;
-    }
+    .company-logo { height: 34px; max-width: 140px; object-fit: contain; border-radius: 4px; }
     .logo-fallback {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
@@ -74,7 +124,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 480px;
+      max-width: 460px;
     }
 
     .status-sync {
@@ -86,6 +136,16 @@
     }
     .sync-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
     .sync-saving { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    .role-badge {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .role-admin { background: rgba(56, 189, 248, 0.18); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
+    .role-viewer { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
 
     .nav-views {
       display: flex;
@@ -99,7 +159,7 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 11px;
       font-weight: 600;
       border-radius: 6px;
@@ -110,7 +170,7 @@
     .nav-btn:hover { color: var(--text-main); }
     .nav-btn.active { background: var(--accent); color: #090d16; }
 
-    .controls { display: flex; align-items: center; gap: 8px; }
+    .controls { display: flex; align-items: center; gap: 7px; }
 
     .upload-btn {
       background: linear-gradient(135deg, #0284c7, #0369a1);
@@ -154,7 +214,6 @@
     }
     .btn-action-mini:hover { background: var(--accent); color: #090d16; }
 
-    /* VIEW CONTAINERS */
     .view-section {
       display: none;
       flex-direction: column;
@@ -164,7 +223,6 @@
     }
     .view-section.active { display: flex; }
 
-    /* KPI GRID */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -184,7 +242,6 @@
     .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; }
     .kpi-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* FILTER BAR */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -230,9 +287,9 @@
     }
     .btn-tab.active { background: var(--accent); color: #090d16; }
     .btn-tab.active-danger { background: var(--danger); color: #fff; }
+    .btn-tab.active-success { background: var(--success); color: #090d16; }
     .btn-tab.active-warn { background: var(--warning); color: #090d16; }
 
-    /* MAIN CONTENT SPLIT */
     .main-grid {
       display: grid;
       grid-template-columns: 34% 66%;
@@ -312,10 +369,8 @@
     }
     .pill-danger { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
     .pill-ok     { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .pill-slow   { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
     .pill-noise  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    /* MODAL PLANO DE AÇÃO */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -349,7 +404,6 @@
     }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* DROP & LOADER OVERLAYS */
     .drop-overlay, .loader-overlay {
       position: fixed;
       inset: 0;
@@ -362,14 +416,13 @@
       padding: 20px;
       gap: 10px;
     }
-    .loader-overlay { display: flex; }
     .drop-box {
       border: 2px dashed var(--accent);
       background: var(--bg-panel);
       border-radius: 16px;
       padding: 44px 56px;
       text-align: center;
-      max-width: 520px;
+      max-width: 540px;
       cursor: pointer;
     }
     .spinner {
@@ -384,20 +437,45 @@
 </head>
 <body>
 
-  <input type="file" id="fileInput" accept=".xls,.xlsx" style="display:none" onchange="handleFileSelect(event)">
+  <!-- Input com suporte a MÚLTIPLOS arquivos (.xls / .xlsx) -->
+  <input type="file" id="fileInput" accept=".xls,.xlsx" multiple style="display:none" onchange="handleFileSelect(event)">
+
+  <!-- TELA DE AUTENTICAÇÃO -->
+  <div id="loginScreen" class="login-screen">
+    <form class="login-card" onsubmit="realizarLogin(event)">
+      <div class="login-header">
+        <img src="logo.png" alt="Tutiplast" class="login-logo" onerror="this.style.display='none'">
+        <h2>Eficiência de Ciclo (R013)</h2>
+        <p>Engenharia de Processos • Acesso Restrito</p>
+      </div>
+      <div id="loginError" class="login-error">Usuário ou senha inválidos.</div>
+      <div class="login-field">
+        <label for="loginUser">Usuário</label>
+        <input type="text" id="loginUser" placeholder="Digite seu usuário" required autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label for="loginPass">Senha</label>
+        <input type="password" id="loginPass" placeholder="Digite sua senha" required autocomplete="current-password">
+      </div>
+      <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-muted); cursor:pointer;">
+        <input type="checkbox" id="lembrarSessao" checked> Manter conectado neste navegador
+      </label>
+      <button type="submit" class="upload-btn" style="justify-content:center; padding:9px; font-size:13px;">Entrar no Sistema</button>
+    </form>
+  </div>
 
   <div id="loader" class="loader-overlay">
     <div class="spinner"></div>
-    <div style="font-size: 12px; color: var(--text-muted);">Sincronizando histórico semanal e planos de ação...</div>
+    <div id="loaderText" style="font-size: 12px; color: var(--text-muted);">Sincronizando histórico semanal...</div>
   </div>
 
-  <div id="dropOverlay" class="drop-overlay" onclick="document.getElementById('fileInput').click()">
+  <div id="dropOverlay" class="drop-overlay" onclick="if(userRole==='ADMIN') document.getElementById('fileInput').click()">
     <div class="drop-box" id="dropBox">
       <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
-      <h2>Carregar Relatório R013 (.xls / .xlsx)</h2>
-      <p>Clique aqui ou arraste o arquivo consolidado semanal exportado do INJET. Os dados serão acumulados semana a semana no histórico.</p>
-      <div style="margin-top: 18px;">
-        <span class="upload-btn" style="font-size:13px; padding:8px 16px;">Selecionar Arquivo do Computador</span>
+      <h2 id="dropTitle">Carregar Relatórios R013 (.xls / .xlsx)</h2>
+      <p id="dropDesc">Selecione ou arraste <strong>um ou vários arquivos semanais</strong> de uma só vez. Todos serão processados e acumulados no histórico.</p>
+      <div style="margin-top: 18px;" id="dropBtnArea">
+        <span class="upload-btn" style="font-size:13px; padding:8px 16px;">Selecionar Arquivos (.XLS)</span>
       </div>
     </div>
   </div>
@@ -441,7 +519,7 @@
       </div>
       <div class="form-row">
         <label>Ação de Melhoria / Ajuste Técnico</label>
-        <textarea id="paAcao" rows="2" placeholder="Ex: Otimizar tempo de resfriamento e atualizar FTI no SAP..."></textarea>
+        <textarea id="paAcao" rows="2" placeholder="Ex: Otimizar refrigeração/dosagem ou atualizar FTI no SAP..."></textarea>
       </div>
       <div class="form-grid-2">
         <div class="form-row">
@@ -475,7 +553,7 @@
       <span id="logoFallback" class="logo-fallback">TUTIPLAST</span>
       <div>
         <div style="display:flex; align-items:center;">
-          <h1>Eficiência de Ciclo — Consolidado R013</h1>
+          <h1>Eficiência de Ciclo — R013</h1>
           <span id="syncBadge" class="status-sync sync-ok" style="display:none;">Salvo</span>
         </div>
         <div class="meta-info" id="metaHeader">Verificando histórico salvo...</div>
@@ -494,7 +572,12 @@
         <label for="selectPeriodo">Semana:</label>
         <select id="selectPeriodo" class="filter-select" onchange="trocarPeriodoAtivo()" style="font-weight:700; color:var(--accent);"></select>
       </div>
-      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">📂 Importar Semana (.XLS)</button>
+
+      <!-- Visível apenas para ADMIN -->
+      <button id="btnImportarAdmin" class="upload-btn" onclick="document.getElementById('fileInput').click()">📂 Importar Semanas (.XLS)</button>
+
+      <span id="roleBadge" class="role-badge role-viewer">Visualizador</span>
+      <button class="btn-secondary" onclick="sairSessao()" title="Sair / Trocar Usuário">Sair</button>
     </div>
   </header>
 
@@ -509,31 +592,31 @@
         <span class="kpi-sub" id="kpiPond">Ponderada: --%</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Itens &gt; 100% (Reais)</span>
-        <span class="kpi-val" id="kpiAcimaReais" style="color: var(--danger);">0</span>
-        <span class="kpi-sub" id="kpiAcimaSub">Com volume &ge; corte</span>
+        <span class="kpi-label">Abaixo de 100% (Crítico)</span>
+        <span class="kpi-val" id="kpiAbaixoReais" style="color: var(--danger);">0</span>
+        <span class="kpi-sub" id="kpiAbaixoSub">Ciclo lido mais lento</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Ruídos de Setup (&gt; 100%)</span>
+        <span class="kpi-label">Acima de 100% (Atualizar FTI)</span>
+        <span class="kpi-val" id="kpiAcimaReais" style="color: var(--success);">0</span>
+        <span class="kpi-sub">Ciclo mais rápido que padrão</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Ruídos de Setup (&lt; Corte)</span>
         <span class="kpi-val" id="kpiRuidos" style="color: var(--warning);">0</span>
-        <span class="kpi-sub">Ajustes rápidos &lt; corte</span>
+        <span class="kpi-sub">Lotes pequenos ignorados</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">Dentro da Meta (&le; 100%)</span>
-        <span class="kpi-val" id="kpiDentro" style="color: var(--success);">0</span>
-        <span class="kpi-sub">Ciclo Lido &ge; Padrão</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Maior Ofensor Real (&gt; 100%)</span>
-        <span class="kpi-val" id="kpiTopOfensor" style="color: var(--danger);">--</span>
-        <span class="kpi-sub" id="kpiTopOfensorSub">Máquina / Molde</span>
+        <span class="kpi-label">Pior Ritmo Real (&lt; 100%)</span>
+        <span class="kpi-val" id="kpiPiorRitmo" style="color: var(--danger);">--</span>
+        <span class="kpi-sub" id="kpiPiorRitmoSub">Máquina / Molde</span>
       </div>
     </section>
 
     <section class="filter-bar">
       <div class="btn-group">
-        <button class="btn-tab active-danger" id="tabAbove" onclick="setModo('ABOVE')">Acima de 100% (Foco)</button>
-        <button class="btn-tab" id="tabBelow" onclick="setModo('BELOW')">Abaixo de 100%</button>
+        <button class="btn-tab active-danger" id="tabBelow" onclick="setModo('BELOW')">Abaixo de 100% (Crítico)</button>
+        <button class="btn-tab" id="tabAbove" onclick="setModo('ABOVE')">Acima de 100% (FTI)</button>
         <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">Ruído Setup (&lt; Corte)</button>
         <button class="btn-tab" id="tabAll" onclick="setModo('ALL')">Todos</button>
       </div>
@@ -560,8 +643,8 @@
     <main class="main-grid">
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title" id="chartTitle">Top 10 Eficiências &gt; 100% (Fora da Meta)</span>
-          <span style="font-size: 10px; color: var(--text-muted);">Meta: &lt; 100%</span>
+          <span class="panel-title" id="chartTitle">Top 10 Piores Eficiências &lt; 100% (Ciclo Lento)</span>
+          <span style="font-size: 10px; color: var(--text-muted);" id="chartSubMeta">Perda de capacidade</span>
         </div>
         <div class="chart-box">
           <canvas id="cicloChart"></canvas>
@@ -587,7 +670,7 @@
                 <th onclick="ordenarPor('deltaSeg')">Delta (s)</th>
                 <th onclick="ordenarPor('eficCiclo')">Efic. Ciclo</th>
                 <th onclick="ordenarPor('pecasProd')">Pçs Prod.</th>
-                <th>Ação</th>
+                <th class="col-admin-only">Ação</th>
               </tr>
             </thead>
             <tbody id="tableBody"></tbody>
@@ -605,7 +688,7 @@
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">Eficiência Média de Ciclo por Cliente (Semana Selecionada)</span>
-          <span style="font-size: 10px; color: var(--text-muted);">Volume &ge; corte</span>
+          <span style="font-size: 10px; color: var(--text-muted);">Vermelho &lt; 100% | Verde &ge; 100%</span>
         </div>
         <div class="chart-box">
           <canvas id="clienteChart"></canvas>
@@ -622,10 +705,10 @@
               <tr>
                 <th>Cliente</th>
                 <th>Moldes Ativos</th>
-                <th>Acima de 100%</th>
-                <th>Abaixo de 100%</th>
+                <th>Abaixo 100% (Lento)</th>
+                <th>Acima 100% (FTI)</th>
                 <th>Efic. Média</th>
-                <th>Maior Desvio</th>
+                <th>Pior Eficiência</th>
                 <th>Total Peças Prod.</th>
                 <th>Filtro</th>
               </tr>
@@ -702,7 +785,7 @@
           <option value="Concluído">Concluído</option>
         </select>
       </div>
-      <button class="upload-btn" onclick="abrirModalPlano()">+ Novo Plano de Ação</button>
+      <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano()">+ Novo Plano de Ação</button>
     </section>
 
     <div class="panel" style="flex:1;">
@@ -721,7 +804,7 @@
               <th>Responsável</th>
               <th>Prazo</th>
               <th>Status</th>
-              <th>Opções</th>
+              <th class="col-admin-only">Opções</th>
             </tr>
           </thead>
           <tbody id="planosTableBody"></tbody>
@@ -732,6 +815,12 @@
 
   <script>
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKaPDsh4el6aHkmBxzNmJiWGzxXDCssTjmnkNqo7hdWJ8Pt2SKmimJNtT4-jZ3r-4AJA/exec';
+
+    // CREDENCIAIS DE ACESSO (ADMIN E VISUALIZADOR)
+    const CREDENCIAIS = [
+      { user: 'admin',   pass: 'tutiplast@2026', role: 'ADMIN',  nome: 'Administrador' },
+      { user: 'tecnico', pass: 'tutiplast',      role: 'VIEWER', nome: 'Visualizador' }
+    ];
 
     const DE_PARA_CLIENTES = {
       "000": "OBSOLETO / SEM MOLDE", "001": "TUTIPLAST", "002": "REFLECT", "003": "LA EMBALAGENS",
@@ -867,23 +956,80 @@
       "952": "LUIZ CARLOS GROLLA", "8154": "TASIL ED PEÇAS"
     };
 
-    let allRecords = [];      // Todas as semanas acumuladas
-    let allPeriodos = [];     // Metadados de cada semana
-    let allPlanos = [];       // Planos de ação salvos
-    let activeRecords = [];   // Registros da semana selecionada no topo
+    let userRole = null; // 'ADMIN' | 'VIEWER'
+    let allRecords = [];
+    let allPeriodos = [];
+    let allPlanos = [];
+    let activeRecords = [];
     let currentFiltered = [];
     let periodoAtivo = '';
-    let modoAtual = 'ABOVE';
+    let modoAtual = 'BELOW'; // Padrão agora foca em Abaixo de 100% (Crítico - Vermelho)
     let sortCol = 'eficCiclo';
-    let sortAsc = false;
+    let sortAsc = true;
     let chartGeral = null;
     let chartCliente = null;
     let chartHistorico = null;
 
-    window.onload = async function() {
+    // Verifica sessão salva ao abrir
+    window.onload = function() {
+      const savedRole = localStorage.getItem('tutiplast_ciclo_role');
+      if (savedRole) {
+        aplicarPerfilUsuario(savedRole);
+        iniciarSincronizacao();
+      }
+    };
+
+    function realizarLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim().toLowerCase();
+      const p = document.getElementById('loginPass').value.trim();
+
+      const conta = CREDENCIAIS.find(c => c.user === u && c.pass === p);
+      if (!conta) {
+        document.getElementById('loginError').style.display = 'block';
+        return;
+      }
+
+      document.getElementById('loginError').style.display = 'none';
+      if (document.getElementById('lembrarSessao').checked) {
+        localStorage.setItem('tutiplast_ciclo_role', conta.role);
+      }
+      aplicarPerfilUsuario(conta.role);
+      iniciarSincronizacao();
+    }
+
+    function sairSessao() {
+      localStorage.removeItem('tutiplast_ciclo_role');
+      userRole = null;
+      document.getElementById('loginPass').value = '';
+      document.getElementById('loginScreen').style.display = 'flex';
+    }
+
+    function aplicarPerfilUsuario(role) {
+      userRole = role;
+      document.getElementById('loginScreen').style.display = 'none';
+
+      const isAdmin = role === 'ADMIN';
+      const badge = document.getElementById('roleBadge');
+      badge.className = 'role-badge ' + (isAdmin ? 'role-admin' : 'role-viewer');
+      badge.innerText = isAdmin ? 'Admin' : 'Visualizador';
+
+      // Oculta controles de escrita para Visualizador
+      document.getElementById('btnImportarAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btnNovoPlanoAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
+
+      document.querySelectorAll('.col-admin-only').forEach(el => {
+        el.style.display = isAdmin ? '' : 'none';
+      });
+    }
+
+    async function iniciarSincronizacao() {
+      document.getElementById('loader').style.display = 'flex';
+      document.getElementById('loaderText').innerText = 'Sincronizando histórico semanal e planos de ação...';
+
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
+        const timeoutId = setTimeout(() => controller.abort(), 8500);
 
         const response = await fetch(APPS_SCRIPT_URL, {
           method: 'GET',
@@ -902,18 +1048,28 @@
           atualizarSeletorPeriodos();
           renderizarTabelaPlanos();
         } else {
-          document.getElementById('dropOverlay').style.display = 'flex';
+          exibirTelaVazia();
         }
       } catch (err) {
         console.warn('Falha ao buscar histórico:', err);
         document.getElementById('loader').style.display = 'none';
-        document.getElementById('dropOverlay').style.display = 'flex';
+        exibirTelaVazia();
       }
-    };
+    }
 
+    function exibirTelaVazia() {
+      document.getElementById('dropOverlay').style.display = 'flex';
+      if (userRole !== 'ADMIN') {
+        document.getElementById('dropTitle').innerText = 'Nenhuma base semanal importada ainda';
+        document.getElementById('dropDesc').innerText = 'Aguarde o Administrador importar os relatórios semanais do INJET.';
+        document.getElementById('dropBtnArea').style.display = 'none';
+      }
+    }
+
+    // Drag & Drop (apenas Admin)
     window.addEventListener('dragover', e => {
       e.preventDefault();
-      document.getElementById('dropBox').classList.add('dragover');
+      if (userRole === 'ADMIN') document.getElementById('dropBox').classList.add('dragover');
     });
     window.addEventListener('dragleave', e => {
       document.getElementById('dropBox').classList.remove('dragover');
@@ -921,35 +1077,67 @@
     window.addEventListener('drop', e => {
       e.preventDefault();
       document.getElementById('dropBox').classList.remove('dragover');
-      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        processarArquivoLocal(e.dataTransfer.files[0]);
+      if (userRole === 'ADMIN' && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processarLoteArquivos(e.dataTransfer.files);
       }
     });
 
     function handleFileSelect(event) {
-      const file = event.target.files[0];
-      if (file) processarArquivoLocal(file);
+      if (userRole !== 'ADMIN') return;
+      const files = event.target.files;
+      if (files && files.length > 0) {
+        processarLoteArquivos(files);
+        event.target.value = ''; // Permite re-selecionar os mesmos arquivos depois
+      }
     }
 
-    function processarArquivoLocal(file) {
-      const reader = new FileReader();
-      reader.onload = async function(e) {
+    function lerArquivoComoArrayBuffer(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = () => reject(new Error('Falha ao ler ' + file.name));
+        reader.readAsArrayBuffer(file);
+      });
+    }
+
+    /**
+     * Processa múltiplos arquivos .xls/.xlsx em lote sem travar o navegador nem o Google Sheets
+     */
+    async function processarLoteArquivos(fileList) {
+      const arquivos = Array.from(fileList).filter(f => /\.(xls|xlsx)$/i.test(f.name));
+      if (arquivos.length === 0) {
+        alert('Selecione apenas arquivos .xls ou .xlsx exportados do INJET.');
+        return;
+      }
+
+      document.getElementById('dropOverlay').style.display = 'none';
+      document.getElementById('loader').style.display = 'flex';
+
+      const lotesParaEnviar = [];
+      let ultimoPeriodoProcessado = '';
+
+      for (let idx = 0; idx < arquivos.length; idx++) {
+        const file = arquivos[idx];
+        document.getElementById('loaderText').innerText =
+          `Lendo arquivo ${idx + 1} de ${arquivos.length}: ${file.name}...`;
+
         try {
-          const data = new Uint8Array(e.target.result);
+          const buffer = await lerArquivoComoArrayBuffer(file);
+          const data = new Uint8Array(buffer);
           const workbook = XLSX.read(data, { type: 'array' });
           const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
           const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
 
           const resultado = extrairRegistrosR013(rows);
           const meta = resultado.meta;
-          const periodo = meta.periodo || ('UPLOAD_' + new Date().toLocaleDateString('pt-BR'));
+          const periodo = meta.periodo || (`${file.name.replace(/\.(xls|xlsx)$/i, '')}`);
           meta.periodo = periodo;
           meta.nomeArquivo = file.name;
 
-          const novos = resultado.registros.map(r => ({ ...r, periodo: periodo }));
+          const registrosSemana = resultado.registros.map(r => ({ ...r, periodo: periodo }));
 
-          // Atualiza estado local (substitui se for o mesmo período, ou anexa semana nova)
-          allRecords = allRecords.filter(r => r.periodo !== periodo).concat(novos);
+          // Atualiza memória local
+          allRecords = allRecords.filter(r => r.periodo !== periodo).concat(registrosSemana);
           allPeriodos = allPeriodos.filter(p => p.periodo !== periodo).concat([{
             periodo: periodo,
             nomeArquivo: file.name,
@@ -962,42 +1150,52 @@
             cicloLidoGeral: meta.cicloLidoGeral
           }]);
 
-          document.getElementById('dropOverlay').style.display = 'none';
-          atualizarSeletorPeriodos(periodo);
+          lotesParaEnviar.push({
+            nomeArquivo: file.name,
+            meta: meta,
+            registros: registrosSemana
+          });
 
-          // Envia para o Google Apps Script acumular na planilha
-          const badge = document.getElementById('syncBadge');
-          badge.style.display = 'inline-block';
-          badge.className = 'status-sync sync-saving';
-          badge.innerText = 'Salvando semana...';
-
-          try {
-            const resp = await fetch(APPS_SCRIPT_URL, {
-              method: 'POST',
-              redirect: 'follow',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                tipo: 'UPLOAD_R013',
-                nomeArquivo: file.name,
-                meta: meta,
-                registros: novos
-              })
-            });
-            const resJson = await resp.json();
-            if (resJson && resJson.sucesso) {
-              badge.className = 'status-sync sync-ok';
-              badge.innerText = `✓ Salvo (${resJson.salvoEm}) • ${allPeriodos.length} sem.`;
-            } else {
-              badge.innerText = 'Erro ao salvar';
-            }
-          } catch (postErr) {
-            badge.innerText = 'Erro de conexão';
-          }
+          ultimoPeriodoProcessado = periodo;
         } catch (err) {
-          alert('Erro ao ler a planilha R013: ' + err.message);
+          console.error(`Erro no arquivo ${file.name}:`, err);
         }
-      };
-      reader.readAsArrayBuffer(file);
+      }
+
+      document.getElementById('loader').style.display = 'none';
+      if (lotesParaEnviar.length === 0) {
+        alert('Não foi possível extrair dados válidos dos arquivos selecionados.');
+        return;
+      }
+
+      atualizarSeletorPeriodos(ultimoPeriodoProcessado);
+
+      // Envia todo o lote em uma única chamada POST para o Google Sheets
+      const badge = document.getElementById('syncBadge');
+      badge.style.display = 'inline-block';
+      badge.className = 'status-sync sync-saving';
+      badge.innerText = `Salvando ${lotesParaEnviar.length} semana(s)...`;
+
+      try {
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            tipo: 'UPLOAD_LOTE_R013',
+            lotes: lotesParaEnviar
+          })
+        });
+        const resJson = await resp.json();
+        if (resJson && resJson.sucesso) {
+          badge.className = 'status-sync sync-ok';
+          badge.innerText = `✓ ${lotesParaEnviar.length} sem. salvas (${resJson.salvoEm})`;
+        } else {
+          badge.innerText = 'Erro ao salvar lote';
+        }
+      } catch (postErr) {
+        badge.innerText = 'Erro de conexão';
+      }
     }
 
     function atualizarSeletorPeriodos(periodoPreferido) {
@@ -1020,7 +1218,7 @@
 
       const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
       document.getElementById('metaHeader').innerText =
-        `Arquivo: ${metaSemana.nomeArquivo || '-'} | Horário: ${metaSemana.horario || '-'} | Semanas acumuladas: ${allPeriodos.length || 1}`;
+        `Arquivo: ${metaSemana.nomeArquivo || '-'} | Horário: ${metaSemana.horario || '-'} | Semanas no banco: ${allPeriodos.length || 1}`;
 
       if (metaSemana.salvoEm) {
         const badge = document.getElementById('syncBadge');
@@ -1296,10 +1494,20 @@
     function setModo(novoModo) {
       modoAtual = novoModo;
       document.querySelectorAll('.btn-tab').forEach(b => b.className = 'btn-tab');
-      if (novoModo === 'ABOVE') { document.getElementById('tabAbove').classList.add('active-danger'); sortCol = 'eficCiclo'; sortAsc = false; }
-      else if (novoModo === 'BELOW') { document.getElementById('tabBelow').classList.add('active'); sortCol = 'eficCiclo'; sortAsc = true; }
-      else if (novoModo === 'NOISE') { document.getElementById('tabNoise').classList.add('active-warn'); sortCol = 'eficCiclo'; sortAsc = false; }
-      else { document.getElementById('tabAll').classList.add('active'); sortCol = 'eficCiclo'; sortAsc = false; }
+
+      if (novoModo === 'BELOW') {
+        document.getElementById('tabBelow').classList.add('active-danger');
+        sortCol = 'eficCiclo'; sortAsc = true; // Piores (<100%) primeiro
+      } else if (novoModo === 'ABOVE') {
+        document.getElementById('tabAbove').classList.add('active-success');
+        sortCol = 'eficCiclo'; sortAsc = false; // Maiores (>100%) primeiro
+      } else if (novoModo === 'NOISE') {
+        document.getElementById('tabNoise').classList.add('active-warn');
+        sortCol = 'eficCiclo'; sortAsc = true;
+      } else {
+        document.getElementById('tabAll').classList.add('active');
+        sortCol = 'eficCiclo'; sortAsc = true;
+      }
       aplicarFiltros();
     }
 
@@ -1318,27 +1526,28 @@
       const maquinaSel = document.getElementById('filterMaquina').value;
       const termo = document.getElementById('searchBox').value.toLowerCase().trim();
 
-      const acimaReais = activeRecords.filter(r => r.eficCiclo > 100 && r.pecasProd >= minPecas);
-      const ruidosSetup = activeRecords.filter(r => r.eficCiclo > 100 && r.pecasProd < minPecas);
-      const dentroMeta = activeRecords.filter(r => r.eficCiclo <= 100 && r.pecasProd >= minPecas);
+      // ABAIXO DE 100% = CRÍTICO (VERMELHO) | ACIMA DE 100% = ATUALIZAR FTI (VERDE)
+      const abaixoReais = activeRecords.filter(r => r.eficCiclo < 100 && r.pecasProd >= minPecas);
+      const acimaReais  = activeRecords.filter(r => r.eficCiclo >= 100 && r.pecasProd >= minPecas);
+      const ruidosSetup = activeRecords.filter(r => r.pecasProd < minPecas);
 
+      document.getElementById('kpiAbaixoReais').innerText = abaixoReais.length;
+      document.getElementById('kpiAbaixoSub').innerText = `Volume ≥ ${minPecas} pçs (Lento)`;
       document.getElementById('kpiAcimaReais').innerText = acimaReais.length;
-      document.getElementById('kpiAcimaSub').innerText = `Volume ≥ ${minPecas} peças`;
       document.getElementById('kpiRuidos').innerText = ruidosSetup.length;
-      document.getElementById('kpiDentro').innerText = dentroMeta.length;
 
-      if (acimaReais.length > 0) {
-        const top = [...acimaReais].sort((a, b) => b.eficCiclo - a.eficCiclo)[0];
-        document.getElementById('kpiTopOfensor').innerText = `${top.eficCiclo.toFixed(2)}%`;
-        document.getElementById('kpiTopOfensorSub').innerText = `Máq ${top.maquina} | Molde ${top.moldeFormatado} (${top.cliente})`;
+      if (abaixoReais.length > 0) {
+        const pior = [...abaixoReais].sort((a, b) => a.eficCiclo - b.eficCiclo)[0];
+        document.getElementById('kpiPiorRitmo').innerText = `${pior.eficCiclo.toFixed(2)}%`;
+        document.getElementById('kpiPiorRitmoSub').innerText = `Máq ${pior.maquina} | Molde ${pior.moldeFormatado} (${pior.cliente})`;
       } else {
-        document.getElementById('kpiTopOfensor').innerText = 'OK';
-        document.getElementById('kpiTopOfensorSub').innerText = 'Nenhum item acima de 100%';
+        document.getElementById('kpiPiorRitmo').innerText = 'OK';
+        document.getElementById('kpiPiorRitmoSub').innerText = 'Nenhum item abaixo de 100%';
       }
 
       let filtrados = activeRecords.filter(r => {
-        if (modoAtual === 'ABOVE' && !(r.eficCiclo > 100 && r.pecasProd >= minPecas)) return false;
-        if (modoAtual === 'BELOW' && !(r.eficCiclo <= 100 && r.pecasProd >= minPecas)) return false;
+        if (modoAtual === 'BELOW' && !(r.eficCiclo < 100 && r.pecasProd >= minPecas)) return false;
+        if (modoAtual === 'ABOVE' && !(r.eficCiclo >= 100 && r.pecasProd >= minPecas)) return false;
         if (modoAtual === 'NOISE' && !(r.pecasProd < minPecas)) return false;
         if (clienteSel && r.cliente !== clienteSel) return false;
         if (maquinaSel && r.maquina !== maquinaSel) return false;
@@ -1368,14 +1577,16 @@
 
     function renderizarTabela(lista, minPecas) {
       document.getElementById('tableTitle').innerText = `Detalhamento (${lista.length} registros)`;
+      const isAdmin = userRole === 'ADMIN';
       const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = lista.map((r, idx) => {
-        let pillClass = 'pill-ok';
-        if (r.pecasProd < minPecas) pillClass = 'pill-noise';
-        else if (r.eficCiclo > 100) pillClass = 'pill-danger';
-        else if (r.eficCiclo < 92) pillClass = 'pill-slow';
 
-        const deltaColor = r.deltaSeg < 0 ? '#fb7185' : '#94a3b8';
+      tbody.innerHTML = lista.map((r, idx) => {
+        // CORES INVERTIDAS: < 100% = Vermelho (pill-danger) | >= 100% = Verde (pill-ok)
+        let pillClass = r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok';
+        if (r.pecasProd < minPecas) pillClass = 'pill-noise';
+
+        // Delta positivo (Lido > Padrão = mais lento = vermelho)
+        const deltaColor = r.deltaSeg > 0 ? '#fb7185' : '#34d399';
         const deltaPrefix = r.deltaSeg > 0 ? '+' : '';
 
         return `
@@ -1390,7 +1601,7 @@
             <td style="color:${deltaColor}; font-weight:600;">${deltaPrefix}${r.deltaSeg.toFixed(3)}s</td>
             <td><span class="pill ${pillClass}">${r.eficCiclo.toFixed(2)}%</span></td>
             <td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>
-            <td><button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ Ação</button></td>
+            <td style="display:${isAdmin ? '' : 'none'}"><button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ Ação</button></td>
           </tr>
         `;
       }).join('');
@@ -1400,15 +1611,24 @@
       const top10 = lista.slice(0, 10);
       const labels = top10.map(r => `${r.maquina} | ${r.moldeFormatado} (${r.cliente.slice(0, 10)})`);
       const valores = top10.map(r => r.eficCiclo);
-      const cores = top10.map(r => r.eficCiclo > 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)');
+
+      // Vermelho para < 100% (crítico), Verde para >= 100% (atualizar FTI)
+      const cores = top10.map(r => r.eficCiclo < 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)');
 
       const titulos = {
-        ABOVE: 'Top 10 Eficiências > 100% (Fora da Meta)',
-        BELOW: 'Top 10 Menores Eficiências <= 100% (Ciclo Lento)',
-        NOISE: 'Top 10 Ruídos de Setup (< Corte de Peças)',
+        BELOW: 'Top 10 Piores Eficiências < 100% (Ciclo Lento)',
+        ABOVE: 'Top 10 Maiores Eficiências >= 100% (Atualizar FTI)',
+        NOISE: 'Ruídos de Setup (< Corte de Peças)',
         ALL: 'Top 10 Registros Ordenados'
       };
+      const subs = {
+        BELOW: 'Crítico: Ciclo real acima do padrão',
+        ABOVE: 'Oportunidade: Revisar FTI no SAP',
+        NOISE: 'Baixo volume de produção',
+        ALL: 'Visão geral'
+      };
       document.getElementById('chartTitle').innerText = titulos[modoAtual];
+      document.getElementById('chartSubMeta').innerText = subs[modoAtual];
 
       const ctx = document.getElementById('cicloChart').getContext('2d');
       if (chartGeral) chartGeral.destroy();
@@ -1456,31 +1676,31 @@
 
       validos.forEach(r => {
         if (!grupos[r.cliente]) {
-          grupos[r.cliente] = { cliente: r.cliente, total: 0, acima: 0, abaixo: 0, somaEfic: 0, maxEfic: 0, pecas: 0 };
+          grupos[r.cliente] = { cliente: r.cliente, total: 0, abaixo: 0, acima: 0, somaEfic: 0, minEfic: 999, pecas: 0 };
         }
         const g = grupos[r.cliente];
         g.total++;
-        if (r.eficCiclo > 100) g.acima++;
-        else g.abaixo++;
+        if (r.eficCiclo < 100) g.abaixo++;
+        else g.acima++;
         g.somaEfic += r.eficCiclo;
-        if (r.eficCiclo > g.maxEfic) g.maxEfic = r.eficCiclo;
+        if (r.eficCiclo < g.minEfic) g.minEfic = r.eficCiclo;
         g.pecas += r.pecasProd;
       });
 
       const listaClientes = Object.values(grupos).map(g => ({
         ...g,
         mediaEfic: Number((g.somaEfic / g.total).toFixed(2))
-      })).sort((a, b) => b.acima - a.acima || b.mediaEfic - a.mediaEfic);
+      })).sort((a, b) => a.mediaEfic - b.mediaEfic);
 
       const tbody = document.getElementById('clienteTableBody');
       tbody.innerHTML = listaClientes.map(c => `
         <tr>
           <td><strong>${c.cliente}</strong></td>
           <td>${c.total}</td>
-          <td><span class="pill pill-danger">${c.acima}</span></td>
-          <td><span class="pill pill-ok">${c.abaixo}</span></td>
-          <td><strong>${c.mediaEfic.toFixed(2)}%</strong></td>
-          <td style="color:#fb7185; font-weight:600;">${c.maxEfic.toFixed(2)}%</td>
+          <td><span class="pill pill-danger">${c.abaixo}</span></td>
+          <td><span class="pill pill-ok">${c.acima}</span></td>
+          <td><strong style="color:${c.mediaEfic < 100 ? '#fb7185' : '#34d399'}">${c.mediaEfic.toFixed(2)}%</strong></td>
+          <td style="color:#fb7185; font-weight:600;">${c.minEfic.toFixed(2)}%</td>
           <td>${c.pecas.toLocaleString('pt-BR')}</td>
           <td><button class="btn-action-mini" onclick="filtrarClienteNaGeral('${c.cliente}')">Ver Itens</button></td>
         </tr>
@@ -1496,7 +1716,7 @@
           datasets: [{
             label: 'Efic. Média (%)',
             data: listaClientes.map(c => c.mediaEfic),
-            backgroundColor: listaClientes.map(c => c.mediaEfic > 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(56, 189, 248, 0.85)'),
+            backgroundColor: listaClientes.map(c => c.mediaEfic < 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)'),
             borderRadius: 5,
             barThickness: 22
           }]
@@ -1554,7 +1774,6 @@
       if (!chave) return;
       const [molde, sap] = chave.split('|');
 
-      // Agrupa por período (caso o mesmo molde tenha tido ajuste de ciclo na mesma semana, pega o registro de maior volume)
       const registrosItem = allRecords.filter(r => r.moldeFormatado === molde && r.codigoSap === sap);
       const porPeriodo = {};
       registrosItem.forEach(r => {
@@ -1573,8 +1792,8 @@
           <td>${r.maquina}</td>
           <td>${r.cicloPadrao.toFixed(3)}s</td>
           <td>${r.cicloLido.toFixed(3)}s</td>
-          <td style="color:${r.deltaSeg < 0 ? '#fb7185' : '#94a3b8'}; font-weight:600;">${r.deltaSeg > 0 ? '+' : ''}${r.deltaSeg.toFixed(3)}s</td>
-          <td><span class="pill ${r.eficCiclo > 100 ? 'pill-danger' : 'pill-ok'}">${r.eficCiclo.toFixed(2)}%</span></td>
+          <td style="color:${r.deltaSeg > 0 ? '#fb7185' : '#34d399'}; font-weight:600;">${r.deltaSeg > 0 ? '+' : ''}${r.deltaSeg.toFixed(3)}s</td>
+          <td><span class="pill ${r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok'}">${r.eficCiclo.toFixed(2)}%</span></td>
           <td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>
         </tr>
       `).join('');
@@ -1621,6 +1840,7 @@
     // ABA 4: PLANO DE AÇÃO
     // =========================================================================
     function abrirModalComItem(idx) {
+      if (userRole !== 'ADMIN') return;
       const item = currentFiltered[idx];
       if (!item) return;
       document.getElementById('modalPlanoTitulo').innerText = 'Novo Plano de Ação — Redução / Ajuste de Ciclo';
@@ -1632,7 +1852,7 @@
       document.getElementById('paSap').value = item.codigoSap;
       document.getElementById('paDesc').value = item.descricao;
       document.getElementById('paCicloAtual').value = `Padrão: ${item.cicloPadrao}s | Lido: ${item.cicloLido}s (${item.eficCiclo}%)`;
-      document.getElementById('paCicloAlvo').value = `${item.cicloLido}s`;
+      document.getElementById('paCicloAlvo').value = `${item.cicloPadrao}s`;
       document.getElementById('paAcao').value = '';
       document.getElementById('paResponsavel').value = '';
       document.getElementById('paPrazo').value = '';
@@ -1641,6 +1861,7 @@
     }
 
     function abrirModalPlano(planoEdit) {
+      if (userRole !== 'ADMIN') return;
       document.getElementById('modalPlanoTitulo').innerText = planoEdit ? 'Editar Plano de Ação' : 'Novo Plano de Ação';
       document.getElementById('paId').value = planoEdit ? planoEdit.id : '';
       document.getElementById('paMaquina').value = planoEdit ? planoEdit.maquina : '';
@@ -1663,6 +1884,7 @@
     }
 
     async function confirmarSalvarPlano() {
+      if (userRole !== 'ADMIN') return;
       const plano = {
         id: document.getElementById('paId').value || 'PA-' + Date.now(),
         dataCriacao: new Date().toLocaleDateString('pt-BR'),
@@ -1690,12 +1912,11 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ tipo: 'SALVAR_PLANO', plano: plano })
         });
-      } catch (e) {
-        console.error('Erro ao salvar plano:', e);
-      }
+      } catch (e) {}
     }
 
     async function excluirPlano(id) {
+      if (userRole !== 'ADMIN') return;
       if (!confirm('Deseja excluir este plano de ação?')) return;
       allPlanos = allPlanos.filter(p => p.id !== id);
       renderizarTabelaPlanos();
@@ -1712,6 +1933,7 @@
 
     function renderizarTabelaPlanos() {
       document.getElementById('badgePlanosCount').innerText = allPlanos.length;
+      const isAdmin = userRole === 'ADMIN';
       const filtro = document.getElementById('filtroStatusPlano').value;
       const lista = filtro ? allPlanos.filter(p => p.status === filtro) : allPlanos;
 
@@ -1734,7 +1956,7 @@
             <td>${p.responsavel}</td>
             <td>${p.prazo || '-'}</td>
             <td><span class="pill ${badge}">${p.status}</span></td>
-            <td>
+            <td style="display:${isAdmin ? '' : 'none'}">
               <button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)})'>Editar</button>
               <button class="btn-action-mini" style="color:#fb7185; border-color:#fb7185;" onclick="excluirPlano('${p.id}')">X</button>
             </td>

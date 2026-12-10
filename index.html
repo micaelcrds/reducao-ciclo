@@ -15,10 +15,10 @@
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
-      --danger: #f43f5e;     /* Efic > 100% (Fora do padrão - acima da meta) */
-      --warning: #f59e0b;    /* Ruído de setup (< corte) */
-      --success: #10b981;    /* Dentro da meta (<= 100%) */
-      --slow: #a855f7;       /* Ciclo mais lento (< 92%) */
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      --success: #10b981;
+      --slow: #a855f7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
@@ -35,7 +35,6 @@
       gap: 8px;
     }
 
-    /* HEADER */
     header {
       display: flex;
       justify-content: space-between;
@@ -68,8 +67,18 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 460px;
+      max-width: 520px;
     }
+
+    .status-sync {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+    .sync-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .sync-saving { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
 
     .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -149,7 +158,6 @@
     .btn-tab.active-danger { background: var(--danger); color: #fff; }
     .btn-tab.active-warn { background: var(--warning); color: #090d16; }
 
-    /* KPI GRID */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -169,7 +177,6 @@
     .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; }
     .kpi-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* FILTER BAR FOR TECHNICIANS */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -195,12 +202,9 @@
       font-size: 11px;
       outline: none;
     }
-    .filter-select:focus, .search-input:focus {
-      border-color: var(--accent);
-    }
+    .filter-select:focus, .search-input:focus { border-color: var(--accent); }
     .search-input { flex: 1; min-width: 200px; }
 
-    /* MAIN CONTENT SPLIT */
     .main-grid {
       display: grid;
       grid-template-columns: 35% 65%;
@@ -236,7 +240,6 @@
       width: 100%;
     }
 
-    /* TABLE */
     .table-wrapper {
       flex: 1;
       overflow: auto;
@@ -289,12 +292,11 @@
     .pill-slow   { background: rgba(168, 85, 247, 0.18); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.35); }
     .pill-noise  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    /* DROPZONE INITIAL OVERLAY */
     .drop-overlay {
       position: fixed;
       inset: 0;
       background: rgba(11, 15, 25, 0.94);
-      display: flex;
+      display: none;
       align-items: center;
       justify-content: center;
       z-index: 99;
@@ -310,23 +312,45 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .drop-box:hover, .drop-box.dragover {
-      background: var(--bg-card);
-      transform: scale(1.01);
-    }
+    .drop-box:hover, .drop-box.dragover { background: var(--bg-card); transform: scale(1.01); }
     .drop-box h2 { font-size: 18px; margin-bottom: 8px; }
     .drop-box p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 15, 25, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      gap: 10px;
+    }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
 
   <input type="file" id="fileInput" accept=".xls,.xlsx" style="display:none" onchange="handleFileSelect(event)">
 
+  <div id="loader" class="loader-overlay">
+    <div class="spinner"></div>
+    <div style="font-size: 12px; color: var(--text-muted);">Carregando última base salva...</div>
+  </div>
+
   <div id="dropOverlay" class="drop-overlay" onclick="document.getElementById('fileInput').click()">
     <div class="drop-box" id="dropBox">
       <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
       <h2>Carregar Relatório R013 (.xls / .xlsx)</h2>
-      <p>Clique aqui ou arraste o arquivo consolidado por máquina exportado do INJET para analisar a <strong>Eficiência de Ciclo</strong>.</p>
+      <p>Clique aqui ou arraste o arquivo consolidado por máquina exportado do INJET. Os dados ficarão salvos para consulta de toda a equipe.</p>
       <div style="margin-top: 18px;">
         <span class="upload-btn" style="font-size:13px; padding:8px 16px;">Selecionar Arquivo do Computador</span>
       </div>
@@ -337,13 +361,16 @@
     <div class="brand">
       <span class="badge-title">ENGENHARIA DE PROCESSOS</span>
       <div>
-        <h1>Eficiência de Ciclo — Consolidado R013</h1>
-        <div class="meta-info" id="metaHeader">Aguardando arquivo R013 (.xls)...</div>
+        <div style="display:flex; align-items:center;">
+          <h1>Eficiência de Ciclo — Consolidado R013</h1>
+          <span id="syncBadge" class="status-sync sync-ok" style="display:none;">Salvo</span>
+        </div>
+        <div class="meta-info" id="metaHeader">Verificando base salva...</div>
       </div>
     </div>
 
     <div class="controls">
-      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">📂 Carregar .XLS</button>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">📂 Atualizar .XLS</button>
 
       <div class="control-group" title="Ignora lotes pequenos de início de OP ou ajuste rápido de FTI">
         <label for="minPecas">Corte Mín.:</label>
@@ -388,7 +415,6 @@
     </div>
   </section>
 
-  <!-- BARRA DE FILTROS PARA TÉCNICOS -->
   <section class="filter-bar">
     <label for="filterCliente">Cliente:</label>
     <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()">
@@ -446,7 +472,6 @@
   </main>
 
   <script>
-    // BASE DE-PARA CLIENTES (BASE_MESTRE_REFUGO_INJET_2026)
     const DE_PARA_CLIENTES = {
       "000": "OBSOLETO / SEM MOLDE", "001": "TUTIPLAST", "002": "REFLECT", "003": "LA EMBALAGENS",
       "004": "MASA", "005": "TANARIMAN", "006": "PAM", "007": "TAPAJÓS MEDICAMENTOS",
@@ -589,6 +614,26 @@
     let sortAsc = false;
     let chartInstance = null;
 
+    // Carrega automaticamente a última base salva no Google Sheets ao abrir a página
+    window.onload = function() {
+      google.script.run
+        .withSuccessHandler(res => {
+          document.getElementById('loader').style.display = 'none';
+          if (res && res.sucesso && !res.vazio && res.registros.length > 0) {
+            rawRecords = res.registros;
+            metaData = res.meta;
+            renderizarEstadoCompleto(metaData.nomeArquivo || 'Base Salva', `Salvo em ${metaData.salvoEm || '-'}`);
+          } else {
+            document.getElementById('dropOverlay').style.display = 'flex';
+          }
+        })
+        .withFailureHandler(() => {
+          document.getElementById('loader').style.display = 'none';
+          document.getElementById('dropOverlay').style.display = 'flex';
+        })
+        .carregarBaseSalva();
+    };
+
     window.addEventListener('dragover', e => {
       e.preventDefault();
       document.getElementById('dropBox').classList.add('dragover');
@@ -621,18 +666,35 @@
           const resultado = extrairRegistrosR013(rows);
           rawRecords = resultado.registros;
           metaData = resultado.meta;
-
-          popularFiltrosSelect(rawRecords);
+          metaData.nomeArquivo = file.name;
 
           document.getElementById('dropOverlay').style.display = 'none';
-          document.getElementById('metaHeader').innerText =
-            `${file.name} | Período: ${metaData.periodo || '-'} | Horário: ${metaData.horario || '-'} | ${metaData.geradoEm || ''}`;
+          renderizarEstadoCompleto(file.name, 'Salvando na nuvem...');
 
-          document.getElementById('kpiGeral').innerText = `${metaData.eficCicloGeral.toFixed(2)}%`;
-          document.getElementById('kpiPond').innerText =
-            `Pond.: ${metaData.eficCicloPond.toFixed(2)}% | Padrão: ${metaData.cicloPadraoGeral}s vs Lido: ${metaData.cicloLidoGeral}s`;
+          // Persiste os dados no backend automaticamente
+          const badge = document.getElementById('syncBadge');
+          badge.style.display = 'inline-block';
+          badge.className = 'status-sync sync-saving';
+          badge.innerText = 'Salvando...';
 
-          aplicarFiltros();
+          google.script.run
+            .withSuccessHandler(res => {
+              if (res && res.sucesso) {
+                badge.className = 'status-sync sync-ok';
+                badge.innerText = `✓ Salvo (${res.salvoEm})`;
+              } else {
+                badge.innerText = 'Erro ao salvar';
+              }
+            })
+            .withFailureHandler(() => {
+              badge.innerText = 'Offline';
+            })
+            .salvarBaseCiclo({
+              nomeArquivo: file.name,
+              meta: metaData,
+              registros: rawRecords
+            });
+
         } catch (err) {
           alert('Erro ao ler a planilha R013: ' + err.message);
         }
@@ -640,15 +702,31 @@
       reader.readAsArrayBuffer(file);
     }
 
-    /**
-     * Formata o código bruto do molde do INJET (ex: 1101990001 -> 110.199 | 761370023 -> 076.137 | 960110001 -> 096.011)
-     */
+    function renderizarEstadoCompleto(nomeArquivo, statusTexto) {
+      popularFiltrosSelect(rawRecords);
+
+      document.getElementById('metaHeader').innerText =
+        `${nomeArquivo} | Período: ${metaData.periodo || '-'} | Horário: ${metaData.horario || '-'} | ${metaData.geradoEm || ''}`;
+
+      if (statusTexto && statusTexto.startsWith('Salvo em')) {
+        const badge = document.getElementById('syncBadge');
+        badge.style.display = 'inline-block';
+        badge.className = 'status-sync sync-ok';
+        badge.innerText = `✓ ${statusTexto}`;
+      }
+
+      document.getElementById('kpiGeral').innerText = `${(metaData.eficCicloGeral || 0).toFixed(2)}%`;
+      document.getElementById('kpiPond').innerText =
+        `Pond.: ${(metaData.eficCicloPond || 0).toFixed(2)}% | Padrão: ${metaData.cicloPadraoGeral || 0}s vs Lido: ${metaData.cicloLidoGeral || 0}s`;
+
+      aplicarFiltros();
+    }
+
     function formatarMoldeECliente(rawMolde, codigoSap) {
       let digits = String(rawMolde || '').replace(/\D/g, '');
       let molde6 = '';
 
       if (digits.length >= 9) {
-        // Remove os últimos 4 dígitos da revisão/sequência (ex: 0001, 0023) e preenche 6 dígitos com zero à esquerda
         const base = digits.slice(0, -4);
         molde6 = base.padStart(6, '0').slice(-6);
       } else if (digits.length > 0) {
@@ -661,7 +739,6 @@
       const prefixo3 = molde6.slice(0, 3);
       let cliente = DE_PARA_CLIENTES[prefixo3];
 
-      // Fallback: tenta extrair o código de 3 dígitos do segundo bloco do SAP (ex: 04.692.076113...)
       if (!cliente && codigoSap) {
         const sapMatch = codigoSap.match(/^\d{2}\.(\d{3})\./);
         if (sapMatch && DE_PARA_CLIENTES[sapMatch[1]]) {
@@ -675,11 +752,7 @@
       };
     }
 
-    /**
-     * Separa Código SAP (XX.XXX.XXXXXX.XX-XX) e Descrição limpa
-     */
     function extrairSapEDescricao(textoBruto, textoProximaLinha) {
-      // Procura padrão XX.XXX.XXXXXX.XX.XX ou XX.XXX.XXXXXX.XX-XX em qualquer posição da célula
       const regexSap = /(\d{2}\.\d{3}\.\d{6}\.\d{2})[\.\-](\d{2})\s*(.*)/;
       const match = textoBruto.match(regexSap);
 
@@ -688,7 +761,6 @@
       const codigoSap = `${match[1]}-${match[2]}`;
       let desc = (match[3] || '').trim();
 
-      // Verifica se a linha seguinte na planilha é a continuação da descrição (não contém novo código SAP)
       if (textoProximaLinha && !regexSap.test(textoProximaLinha)) {
         const cont = textoProximaLinha.trim();
         if (cont !== '' && !/^\d+$/.test(cont)) {
@@ -700,6 +772,25 @@
         codigoSap: codigoSap,
         descricao: desc || 'SEM DESCRIÇÃO'
       };
+    }
+
+    function isCabecalhoPagina(col0) {
+      if (!col0) return false;
+      const up = col0.toUpperCase();
+      return (
+        up === 'MÁQUINA' ||
+        up.startsWith('TUTIPLAST') ||
+        up.startsWith('CONSOLIDADO') ||
+        up.startsWith('GRUPO DE MÁQUINAS') ||
+        up.startsWith('PRODUÇÃO EM') ||
+        up.startsWith('HORÁRIO:') ||
+        up.startsWith('PERÍODO:') ||
+        up.startsWith('OP:') ||
+        up.startsWith('HR.') ||
+        up.startsWith('TEMPO ATIVO') ||
+        up.startsWith('ÍNDICE') ||
+        up.startsWith('EFI.')
+      );
     }
 
     function extrairRegistrosR013(rows) {
@@ -742,7 +833,8 @@
           continue;
         }
 
-        if (col0 === 'Máquina' || col0.startsWith('TUTIPLAST')) continue;
+        // Ignora cabeçalhos de página repetidos (como "OP: -", "PERÍODO:", etc.) sem perder currMaq
+        if (isCabecalhoPagina(col0)) continue;
 
         if (col0 !== '') {
           currMaq = normalizarCodigoMaquina(col0);
@@ -752,13 +844,14 @@
         }
 
         const colMolde = String(r[8] || '').trim();
-        if (colMolde !== '') currMoldeBruto = colMolde;
+        if (colMolde !== '' && colMolde.toUpperCase() !== 'MOLDE') {
+          currMoldeBruto = colMolde;
+        }
 
         const cp = parseSegundos(r[9]);
         const cl = parseSegundos(r[11]);
         const efic = parseNumero(r[12]);
 
-        // Lê coluna N e O (índices 13 e 14) da linha atual e da próxima linha (caso o texto tenha quebrado)
         const p1 = String(r[13] || '').trim();
         const p2 = String(r[14] || '').trim();
         const prodLinhaAtual = (p1 + ' ' + p2).trim();
@@ -766,8 +859,8 @@
         let prodLinhaProx = '';
         if (i + 1 < rows.length) {
           const rNext = rows[i + 1];
-          // Só considera continuação se a próxima linha não tiver Ciclo Padrão nem Máquina
-          if (String(rNext[0] || '').trim() === '' && parseSegundos(rNext[9]) === 0) {
+          const nextCol0 = String(rNext[0] || '').trim();
+          if (nextCol0 === '' && parseSegundos(rNext[9]) === 0) {
             prodLinhaProx = (String(rNext[13] || '').trim() + ' ' + String(rNext[14] || '').trim()).trim();
           }
         }

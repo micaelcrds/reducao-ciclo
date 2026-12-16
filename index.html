@@ -32,8 +32,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      padding: 10px 14px;
-      gap: 8px;
+      padding: 8px 12px;
+      gap: 7px;
     }
 
     /* TELA DE LOGIN */
@@ -51,12 +51,12 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 32px;
-      width: 380px;
+      padding: 26px 30px;
+      width: 370px;
       max-width: 95vw;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
     }
     .login-header {
@@ -64,18 +64,18 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 8px;
+      gap: 6px;
     }
-    .login-logo { height: 42px; object-fit: contain; }
-    .login-card h2 { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+    .login-logo { height: 40px; object-fit: contain; }
+    .login-card h2 { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
     .login-card p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .login-field { display: flex; flex-direction: column; gap: 5px; font-size: 11px; text-transform: uppercase; }
+    .login-field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; text-transform: uppercase; }
     .login-field label { color: var(--text-muted); font-weight: 600; }
     .login-field input {
       background: var(--bg-app);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 8px;
       font-size: 13px;
       outline: none;
@@ -92,37 +92,43 @@
       text-align: center;
     }
 
-    /* HEADER REPAGINADO E LIMPO */
+    /* HEADER COMPACTO E PROPORCIONAL (100% ZOOM SEM CORTES) */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 16px;
+      border-radius: 9px;
+      padding: 6px 12px;
       flex-shrink: 0;
-      gap: 12px;
+      gap: 8px;
+      width: 100%;
     }
 
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .company-logo { height: 32px; max-width: 135px; object-fit: contain; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .company-logo { height: 26px; max-width: 110px; object-fit: contain; flex-shrink: 0; }
     .logo-fallback {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
       font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.6px;
+      font-size: 11px;
       display: none;
+      white-space: nowrap;
     }
-    .divider-v { width: 1px; height: 24px; background: var(--border); }
+    .divider-v { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
     h1 {
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       white-space: nowrap;
       color: var(--text-main);
@@ -134,7 +140,9 @@
       border-radius: 99px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.2;
     }
     .sync-ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .sync-saving { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
@@ -143,20 +151,21 @@
       display: flex;
       background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 3px;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
     }
     .nav-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 6px 12px;
-      font-size: 11px;
+      padding: 5px 8px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
-      border-radius: 6px;
+      letter-spacing: 0.2px;
+      border-radius: 5px;
       cursor: pointer;
       transition: 0.15s;
       white-space: nowrap;
@@ -164,19 +173,25 @@
     .nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
     .nav-btn.active { background: var(--accent); color: #090d16; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .semana-box {
       display: flex;
       align-items: center;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 4px 10px;
-      gap: 6px;
+      border-radius: 6px;
+      padding: 3px 7px;
+      gap: 5px;
+      white-space: nowrap;
     }
     .semana-box label {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -185,7 +200,7 @@
       background: transparent;
       border: none;
       color: var(--accent);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       outline: none;
       cursor: pointer;
@@ -196,18 +211,19 @@
       background: linear-gradient(135deg, #0284c7, #0369a1);
       border: 1px solid #38bdf8;
       color: #fff;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: 0.15s;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .upload-btn:hover { filter: brightness(1.12); }
 
@@ -215,9 +231,9 @@
       background: linear-gradient(135deg, #059669, #047857);
       border: 1px solid #34d399;
       color: #fff;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
@@ -229,22 +245,25 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-secondary:hover { background: var(--bg-hover); }
 
     .role-badge {
-      font-size: 10px;
-      padding: 4px 9px;
+      font-size: 9px;
+      padding: 4px 7px;
       border-radius: 6px;
       font-weight: 700;
       text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .role-admin { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
     .role-viewer { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.35); }
@@ -253,12 +272,13 @@
       background: rgba(56, 189, 248, 0.15);
       border: 1px solid rgba(56, 189, 248, 0.4);
       color: var(--accent);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-action-mini:hover { background: var(--accent); color: #090d16; }
 
@@ -268,7 +288,7 @@
       flex-direction: column;
       flex: 1;
       min-height: 0;
-      gap: 8px;
+      gap: 7px;
     }
     .view-section.active { display: flex; }
 
@@ -276,64 +296,64 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
     .kpi-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
+      border-radius: 8px;
+      padding: 7px 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .kpi-label { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 19px; font-weight: 700; margin: 2px 0; }
+    .kpi-label { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi-val { font-size: 18px; font-weight: 700; margin: 2px 0; }
     .kpi-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* FILTER BAR */
     .filter-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 12px;
+      border-radius: 8px;
+      padding: 5px 10px;
       flex-shrink: 0;
       flex-wrap: wrap;
     }
-    .filter-bar label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .filter-bar label { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
     .filter-select, .search-input, .num-input {
       background: var(--bg-app);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 4px 7px;
+      border-radius: 5px;
       font-size: 11px;
       outline: none;
     }
     .filter-select:focus, .search-input:focus, .num-input:focus { border-color: var(--accent); }
-    .num-input { width: 54px; text-align: center; font-weight: 700; }
-    .search-input { flex: 1; min-width: 160px; }
+    .num-input { width: 50px; text-align: center; font-weight: 700; }
+    .search-input { flex: 1; min-width: 140px; }
 
     .btn-group {
       display: flex;
       background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 6px;
       padding: 2px;
     }
     .btn-tab {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 4px 8px;
+      padding: 4px 7px;
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      border-radius: 5px;
+      border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -345,15 +365,15 @@
     /* MAIN CONTENT SPLIT */
     .main-grid {
       display: grid;
-      grid-template-columns: 34% 66%;
-      gap: 10px;
+      grid-template-columns: 33% 67%;
+      gap: 8px;
       flex: 1;
       min-height: 0;
     }
     .split-50 {
       display: grid;
-      grid-template-columns: 45% 55%;
-      gap: 10px;
+      grid-template-columns: 44% 56%;
+      gap: 8px;
       flex: 1;
       min-height: 0;
     }
@@ -361,8 +381,8 @@
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 9px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -371,11 +391,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       flex-shrink: 0;
       gap: 8px;
     }
-    .panel-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-main); }
+    .panel-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-main); }
 
     .chart-box { position: relative; flex: 1; min-height: 0; width: 100%; }
 
@@ -383,7 +403,7 @@
       flex: 1;
       overflow: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 7px;
     }
     .table-wrapper::-webkit-scrollbar { width: 6px; height: 6px; }
     .table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
@@ -395,10 +415,10 @@
       background: var(--bg-card);
       color: var(--text-muted);
       text-align: left;
-      padding: 7px 8px;
+      padding: 6px 7px;
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 10px;
+      font-size: 9.5px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
@@ -408,19 +428,20 @@
     thead th:hover { color: var(--text-main); }
     tbody tr { border-bottom: 1px solid rgba(38, 50, 77, 0.5); }
     tbody tr:hover { background: var(--bg-hover); }
-    tbody td { padding: 5px 8px; white-space: nowrap; }
+    tbody td { padding: 5px 7px; white-space: nowrap; }
 
     .td-sap { font-family: 'Consolas', 'Courier New', monospace; color: var(--accent); font-weight: 600; }
     .td-molde { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; color: #e2e8f0; }
-    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
-    .td-desc { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 115px; overflow: hidden; text-overflow: ellipsis; }
+    .td-desc { max-width: 195px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
 
     .pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 9.5px;
+      white-space: nowrap;
     }
     .pill-danger { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
     .pill-ok     { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
@@ -447,7 +468,7 @@
       flex-direction: column;
       gap: 10px;
     }
-    .modal-box h3 { font-size: 14px; text-transform: uppercase; color: var(--accent); }
+    .modal-box h3 { font-size: 13px; text-transform: uppercase; color: var(--accent); }
     .form-row { display: flex; flex-direction: column; gap: 4px; font-size: 10px; text-transform: uppercase; }
     .form-row label { color: var(--text-muted); font-weight: 700; }
     .form-row input, .form-row select, .form-row textarea {
@@ -493,7 +514,6 @@
 </head>
 <body>
 
-  <!-- Inputs ocultos -->
   <input type="file" id="fileInput" accept=".xls,.xlsx" multiple style="display:none" onchange="handleFileSelect(event)">
   <input type="file" id="pcpPdfInput" accept=".pdf" style="display:none" onchange="handlePcpPdfSelect(event)">
 
@@ -523,16 +543,16 @@
 
   <div id="loader" class="loader-overlay">
     <div class="spinner"></div>
-    <div id="loaderText" style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Sincronizando base de dados...</div>
+    <div id="loaderText" style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Sincronizando base de dados...</div>
   </div>
 
   <div id="dropOverlay" class="drop-overlay" onclick="if(userRole==='ADMIN') document.getElementById('fileInput').click()">
     <div class="drop-box" id="dropBox">
       <div style="font-size: 36px; margin-bottom: 12px;">📊</div>
-      <h2 id="dropTitle" style="text-transform:uppercase; font-size:16px; margin-bottom:8px;">IMPORTAR RELATÓRIOS DE CICLO (.XLS)</h2>
+      <h2 id="dropTitle" style="text-transform:uppercase; font-size:15px; margin-bottom:8px;">IMPORTAR RELATÓRIOS DE CICLO (.XLS)</h2>
       <p id="dropDesc" style="font-size:13px; color:var(--text-muted);">Selecione ou arraste <strong>um ou vários arquivos semanais</strong> de uma só vez para alimentar o histórico.</p>
       <div style="margin-top: 18px;" id="dropBtnArea">
-        <span class="upload-btn" style="font-size:12px; padding:8px 16px;">SELECIONAR ARQUIVOS (.XLS)</span>
+        <span class="upload-btn" style="font-size:11px; padding:8px 16px;">SELECIONAR ARQUIVOS (.XLS)</span>
       </div>
     </div>
   </div>
@@ -603,7 +623,7 @@
     </div>
   </div>
 
-  <!-- HEADER LIMPO, AMIGÁVEL E EM CAIXA ALTA -->
+  <!-- HEADER COMPACTO E AMIGÁVEL -->
   <header>
     <div class="brand">
       <img src="logo.png" alt="TUTIPLAST" class="company-logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
@@ -828,7 +848,7 @@
   <!-- ===================================================================== -->
   <div id="viewPcp" class="view-section">
     <section class="filter-bar">
-      <span class="panel-title" id="pcpHeaderInfo">PLANO DE PRODUÇÃO DIÁRIO: AGUARDANDO IMPORTAÇÃO (.PDF)</span>
+      <span class="panel-title" id="pcpHeaderInfo">PLANO DE PRODUÇÃO DIÁRIO: NENHUM PDF IMPORTADO</span>
 
       <label for="pcpFilterArea">ÁREA:</label>
       <select id="pcpFilterArea" class="filter-select" onchange="renderizarTabelaPcp()">
@@ -885,15 +905,14 @@
   <!-- ABA 5: PLANO DE AÇÃO (COM GERAÇÃO AUTOMÁTICA POR FILTROS EDITÁVEIS)   -->
   <!-- ===================================================================== -->
   <div id="viewPlanos" class="view-section">
-    <!-- BARRA DE REGRAS AUTOMÁTICAS EDITÁVEIS PELO USUÁRIO -->
     <section class="filter-bar" id="barraAutoPlanos">
-      <span style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA:</span>
+      <span style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA:</span>
 
       <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
-      <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1" title="Gera plano para itens mais lentos que este percentual">
+      <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
 
       <label for="regraAcimaDe">EFIC. &gt; (%):</label>
-      <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1" title="Gera plano de atualização de FTI para itens acima deste percentual">
+      <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
 
       <label for="regraMinPecas">VOL. MÍN.:</label>
       <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
@@ -904,7 +923,7 @@
       </select>
 
       <label for="regraResp">RESP. PADRÃO:</label>
-      <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 155px;">
+      <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
 
       <button id="btnGerarAutoAdmin" class="btn-auto" onclick="gerarPlanosAutomaticos()">⚡ GERAR PLANOS AUTOMATICAMENTE</button>
     </section>
@@ -949,7 +968,6 @@
   </div>
 
   <script>
-    // Configura worker do PDF.js
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
@@ -1595,8 +1613,11 @@
     }
 
     function normalizarCodigoMaquina(maq) {
-      let clean = String(maq || '').replace(/^F/i, '').trim();
-      if (clean.includes('/')) return clean;
+      let clean = String(maq || '').replace(/^F/i, '').replace(/\s+/g, '').trim();
+      if (clean.includes('/')) {
+        const parts = clean.split('/');
+        return `${parts[0]}/${parts[1].padStart(2, '0')}`;
+      }
       if (/^\d{5,6}$/.test(clean)) return clean.slice(0, -2) + '/' + clean.slice(-2);
       return clean;
     }
@@ -1962,7 +1983,7 @@
     }
 
     // =========================================================================
-    // ABA 4: PLANO DE PRODUÇÃO (PDF DIÁRIO VS. CICLO REAL R013)
+    // ABA 4: PLANO DE PRODUÇÃO (PARSER ESPACIAL X/Y DO PDF DO PCP)
     // =========================================================================
     async function handlePcpPdfSelect(event) {
       if (userRole !== 'ADMIN') return;
@@ -1971,21 +1992,42 @@
       event.target.value = '';
 
       document.getElementById('loader').style.display = 'flex';
-      document.getElementById('loaderText').innerText = `EXTRAINDO PLANO DE PRODUÇÃO (${file.name})...`;
+      document.getElementById('loaderText').innerText = `LENDO PLANO DE PRODUÇÃO (${file.name})...`;
 
       try {
         const buffer = await lerArquivoComoArrayBuffer(file);
         const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
-        let fullText = '';
+        const linhasVisuais = [];
 
         for (let p = 1; p <= pdf.numPages; p++) {
           const page = await pdf.getPage(p);
           const content = await page.getTextContent();
-          const strings = content.items.map(item => item.str);
-          fullText += strings.join(' ') + '\n';
+
+          // Agrupa tokens pela coordenada Y (tolerância de 4px) para reconstruir cada linha visual da tabela
+          const buckets = [];
+          content.items.forEach(item => {
+            const str = item.str.trim();
+            if (!str) return;
+            const x = item.transform[4];
+            const y = item.transform[5];
+
+            let bucket = buckets.find(b => Math.abs(b.y - y) <= 4);
+            if (!bucket) {
+              bucket = { y: y, tokens: [] };
+              buckets.push(bucket);
+            }
+            bucket.tokens.push({ x, str });
+          });
+
+          // Ordena de cima para baixo (Y decrescente no PDF) e da esquerda para direita (X crescente)
+          buckets.sort((a, b) => b.y - a.y);
+          buckets.forEach(b => {
+            b.tokens.sort((t1, t2) => t1.x - t2.x);
+            linhasVisuais.push(b.tokens.map(t => t.str).join(' '));
+          });
         }
 
-        const extraido = parsearTextoPlanoProducao(fullText, file.name);
+        const extraido = parsearLinhasPlanoProducao(linhasVisuais, file.name);
         pcpRecords = extraido.itens;
         dataPcpAtiva = extraido.dataEmissao;
 
@@ -1993,7 +2035,11 @@
         renderizarTabelaPcp();
         document.getElementById('loader').style.display = 'none';
 
-        // Salva no Google Sheets
+        if (pcpRecords.length === 0) {
+          alert('Nenhuma OP encontrada neste PDF. Verifique se o arquivo é o relatório padrão de Plano de Produção.');
+          return;
+        }
+
         const badge = document.getElementById('syncBadge');
         badge.style.display = 'inline-block';
         badge.className = 'status-sync sync-saving';
@@ -2020,49 +2066,83 @@
       }
     }
 
-    function parsearTextoPlanoProducao(text, fileName) {
-      const dataMatch = text.match(/Data e Hora Emissão:\s*(\d{2}\/\d{2}\/\d{4})/i) || fileName.match(/(\d{2}\.\d{2}\.\d{4})/);
-      const dataEmissao = dataMatch ? dataMatch[1].replace(/\./g, '/') : new Date().toLocaleDateString('pt-BR');
+    function parsearLinhasPlanoProducao(linhas, fileName) {
+      const textoCompleto = linhas.join('\n');
+      const dataMatch = textoCompleto.match(/Emiss[ãa]o:\s*(\d{2}\/\d{2}\/\d{4})/i) || fileName.match(/(\d{2}[\.\-\/]\d{2}[\.\-\/]\d{4})/);
+      const dataEmissao = dataMatch ? dataMatch[1].replace(/[\.\-]/g, '/') : new Date().toLocaleDateString('pt-BR');
 
       const itens = [];
-      // Quebra por blocos de máquina (ex: "1 - F668/01", "6-F1000/02", "14F650/05")
-      const regexMaq = /\b(\d+\s*-\s*F[0-9\/]+|\d+F[0-9\/]+)\b/g;
-      const partes = text.split(regexMaq);
-
+      const opsVistas = new Set();
       let currArea = 'A1';
       let currMaq = '';
 
-      for (let i = 0; i < partes.length; i++) {
-        const bloco = partes[i];
-        const areaMatch = bloco.match(/\bÁREA\s+(A\d)\b/i);
-        if (areaMatch) currArea = areaMatch[1].toUpperCase();
+      for (let i = 0; i < linhas.length; i++) {
+        const line = linhas[i];
 
-        if (/^(\d+\s*-\s*F[0-9\/]+|\d+F[0-9\/]+)$/i.test(bloco.trim())) {
-          const maqRaw = bloco.replace(/^\d+\s*-?\s*F/i, '').trim();
-          currMaq = normalizarCodigoMaquina(maqRaw);
+        // Detecta cabeçalho de Área (ex: "ÁREA A1", "ÁREA A2")
+        const areaMatch = line.match(/\bÁREA\s+(A\d)\b/i);
+        if (areaMatch) {
+          currArea = areaMatch[1].toUpperCase();
+        }
+
+        // Detecta cabeçalho de Máquina (ex: "1 - F668/01", "11-F1050 /03", "14F650/05", "13- F450/02")
+        const maqMatch = line.match(/^\d+\s*-?\s*F\s*(\d{3,4}\s*\/\s*\d{1,2})\b/i);
+        if (maqMatch) {
+          currMaq = normalizarCodigoMaquina(maqMatch[1]);
           continue;
         }
 
-        if (!currMaq) continue;
+        // Verifica se a linha contém uma OP programada (Código SAP XX.XXX.XXXXXX.XX-XX + Status LIB ou PLAN)
+        const sapMatch = line.match(/(\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2})/);
+        const statusMatch = line.match(/\b(LIB|PLAN)\b/);
 
-        // Dentro do bloco da máquina, busca ocorrências de Molde (MDxxxxxx) + Código SAP (XX.XXX.XXXXXX.XX-XX) + OP (6 dígitos) + Status (LIB/PLAN) + Saldo + Ciclo
-        const regexItem = /MD(\d{6})\s+(\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2})([\s\S]*?)\b(\d{6})\s+(LIB|PLAN)\s+([\d\.]+)\s+([\d\.]*)\s*([\d\.]+)\s+(\d{2,3},\d{2})/g;
-        let m;
-        while ((m = regexItem.exec(bloco)) !== null) {
-          const moldeDigits = m[1];
-          const codigoSap = m[2];
-          const meioTexto = m[3].replace(/\s+/g, ' ').trim();
-          const op = m[4];
-          const statusOp = m[5];
-          const saldoOp = parseNumero(m[8]);
-          const cicloPcp = parseSegundos(m[9]);
+        if (sapMatch && statusMatch && currMaq) {
+          const codigoSap = sapMatch[1];
+          const statusOp = statusMatch[1];
 
+          // Extrai o Molde (MDxxxxxx) ou deriva dos 6 dígitos do meio do SAP
+          const mdMatch = line.match(/MD\s*(\d{6})/i);
+          const moldeDigits = mdMatch ? mdMatch[1] : codigoSap.split('.')[2];
           const { moldeFormatado, cliente } = formatarMoldeECliente(moldeDigits, codigoSap);
 
-          // Captura trecho posterior para alertas de observação
-          const posFim = m.index + m[0].length;
-          const trechoObs = bloco.slice(posFim, posFim + 140).replace(/\s+/g, ' ');
-          const obsMatch = trechoObs.match(/(NÃO PODE PARAR[^0-9]*|FALTA\s*\d{2}\/\d{2}[^0-9]*|MÁQUINA EM MANUTENÇÃO|TRY OUT[^0-9]*|SEM PROGRAMA|ACRESCIMO DE OP)/i);
+          // Extrai o número da OP (6 dígitos logo antes de LIB/PLAN)
+          const opMatch = line.match(/(\d{6})\s+(?:LIB|PLAN)\b/);
+          const op = opMatch ? opMatch[1] : '-';
+
+          // Evita duplicar linhas idênticas (quando um item tem duas matérias-primas misturadas na mesma OP)
+          const chaveUnica = `${currMaq}|${op}|${codigoSap}`;
+          if (op !== '-' && opsVistas.has(chaveUnica)) continue;
+          if (op !== '-') opsVistas.add(chaveUnica);
+
+          // Extrai os números após LIB/PLAN: [Planejado, Concluido, Saldo OP, Ciclo, Cav, ProdHora, SaldoHora]
+          const posStatus = line.indexOf(statusOp) + statusOp.length;
+          const tail = line.slice(posStatus);
+          const nums = tail.match(/\d[\d\.,]*/g) || [];
+
+          let saldoOp = 0;
+          let cicloPcp = 0;
+
+          // Procura o valor do Ciclo (formato XX,XX entre 10,00 e 250,00)
+          const idxCiclo = nums.findIndex(n => /^\d{2,3},\d{2}$/.test(n) && parseSegundos(n) >= 10 && parseSegundos(n) <= 250);
+          if (idxCiclo !== -1) {
+            cicloPcp = parseSegundos(nums[idxCiclo]);
+            // O Saldo OP vem imediatamente antes do Ciclo
+            if (idxCiclo >= 1) {
+              saldoOp = parseNumero(nums[idxCiclo - 1]);
+            }
+          }
+
+          // Extrai descrição limpa (texto entre o código SAP e a matéria-prima/OP)
+          const entreSapOp = line.slice(line.indexOf(codigoSap) + codigoSap.length, opMatch ? opMatch.index : line.length);
+          const descLimpa = entreSapOp
+            .replace(/(MOTO HONDA DA AMAZONIA|LG ELECTRONICS DO BRASIL|CLIMAZON INDUSTRIAL|WHIRLPOOL|DAIKIN AR CONDICIONADO|TCL SEMP|TUTIPLAST INDUSTRIA|ENVISION|TPV DO BRASIL|STANLEY-ANGSTROM)[^A-Z0-9]*/gi, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 60);
+
+          // Extrai observações críticas (na mesma linha ou na linha seguinte)
+          const contextoObs = line + ' ' + (linhas[i + 1] || '');
+          const obsMatch = contextoObs.match(/(NÃO PODE PARAR[^0-9]*|NÃO É OPÇÃO DE[^0-9]*|FALTA\s*\d{2}\/\d{2}[^0-9]*|MÁQUINA EM MANUTENÇÃO|TRY OUT[^0-9]*|SEM PROGRAMA|ACRESCIMO DE OP|AGUARDANDO CHEGAR[^0-9]*|MOLDE NA FERRAMENTARIA)/i);
 
           itens.push({
             area: currArea,
@@ -2070,7 +2150,7 @@
             moldeFormatado: moldeFormatado,
             cliente: cliente,
             codigoSap: codigoSap,
-            descricao: meioTexto.slice(0, 65) || `ITEM ${codigoSap}`,
+            descricao: descLimpa || `ITEM ${codigoSap}`,
             op: op,
             statusOp: statusOp,
             saldoOp: saldoOp,
@@ -2098,21 +2178,22 @@
         return;
       }
 
-      infoEl.innerText = `PLANO DE PRODUÇÃO (${dataPcpAtiva}) • ${pcpRecords.length} OPS PROGRAMADAS`;
+      infoEl.innerText = `PLANO DE PRODUÇÃO (${dataPcpAtiva}) • ${pcpRecords.length} OPS`;
 
       const areaSel = document.getElementById('pcpFilterArea').value;
       const statusSel = document.getElementById('pcpFilterStatus').value;
       const desvioSel = document.getElementById('pcpFilterDesvio').value;
       const termo = document.getElementById('pcpSearchBox').value.toLowerCase().trim();
 
-      // Cruza cada item do PCP com o ciclo real lido no R013 (da semana ativa)
       const enriquecidos = pcpRecords.map(item => {
         const matchR013 = activeRecords.find(r =>
           r.codigoSap === item.codigoSap && r.maquina === item.maquina
         ) || activeRecords.find(r => r.codigoSap === item.codigoSap);
 
         const cicloLidoReal = matchR013 ? matchR013.cicloLido : 0;
-        const desvioSeg = cicloLidoReal > 0 ? Number((cicloLidoReal - item.cicloPcp).toFixed(3)) : 0;
+        const desvioSeg = (cicloLidoReal > 0 && item.cicloPcp > 0)
+          ? Number((cicloLidoReal - item.cicloPcp).toFixed(3))
+          : 0;
 
         return { ...item, cicloLidoReal, desvioSeg };
       });
@@ -2141,7 +2222,7 @@
       const tbody = document.getElementById('pcpTableBody');
       tbody.innerHTML = pcpFiltered.map((it, idx) => {
         let desvioHtml = '<span style="color:var(--text-muted)">Sem apont.</span>';
-        if (it.cicloLidoReal > 0) {
+        if (it.cicloLidoReal > 0 && it.cicloPcp > 0) {
           const cls = it.desvioSeg > 0.5 ? 'pill-danger' : (it.desvioSeg < -0.5 ? 'pill-ok' : 'pill-info');
           const pref = it.desvioSeg > 0 ? '+' : '';
           desvioHtml = `<span class="pill ${cls}">${pref}${it.desvioSeg.toFixed(3)}s</span>`;
@@ -2161,7 +2242,7 @@
             <td>${it.op}</td>
             <td><span class="pill ${it.statusOp === 'LIB' ? 'pill-ok' : 'pill-info'}">${it.statusOp}</span></td>
             <td><strong>${it.saldoOp.toLocaleString('pt-BR')}</strong></td>
-            <td>${it.cicloPcp.toFixed(3)}s</td>
+            <td>${it.cicloPcp > 0 ? it.cicloPcp.toFixed(2) + 's' : '-'}</td>
             <td>${it.cicloLidoReal > 0 ? it.cicloLidoReal.toFixed(3) + 's' : '-'}</td>
             <td>${desvioHtml}</td>
             <td>${obsBadge}</td>
@@ -2219,7 +2300,6 @@
         return;
       }
 
-      // Evita duplicar planos que já estão abertos (Pendente / Em Andamento) para o mesmo SAP + Máquina
       const chavesAbertas = new Set(
         allPlanos
           .filter(p => p.status === 'Pendente' || p.status === 'Em Andamento')

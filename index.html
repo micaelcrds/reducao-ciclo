@@ -7,7 +7,6 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --bg-app: #090d16;
@@ -432,7 +431,7 @@
     .pill-noise  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
     .pill-info   { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
 
-    /* ESTILOS DA ABA DE SAVINGS (TEMA LIMPO E ORGANIZADO) */
+    /* ESTILOS DA ABA DE SAVINGS */
     .savings-grid {
       display: grid;
       grid-template-columns: 35% 65%;
@@ -463,11 +462,7 @@
     .sav-group-title.new { color: #34d399; }
     .sav-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sav-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .sav-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .sav-field { display: flex; flex-direction: column; gap: 4px; }
     .sav-field label {
       font-size: 9.5px;
       font-weight: 700;
@@ -493,6 +488,7 @@
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 6px;
       padding: 6px 9px;
+      line-height: 1.4;
     }
     .saving-kpi-row {
       display: grid;
@@ -910,7 +906,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 4: SIMULADOR DE SAVINGS (REORGANIZADO E LIMPO)                    -->
+  <!-- ABA 4: SIMULADOR DE SAVINGS (TABELA OFICIAL TAXA HORA 2025)           -->
   <!-- ===================================================================== -->
   <div id="viewSavings" class="view-section">
     <section class="filter-bar" style="justify-content: space-between;">
@@ -987,7 +983,8 @@
             </div>
           </div>
           <div class="sav-fixed-note">
-            Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (padrão planilha).
+            Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
+            Ao selecionar um item acima, a <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina.
           </div>
         </div>
       </div>
@@ -1115,7 +1112,45 @@
     }
 
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKaPDsh4el6aHkmBxzNmJiWGzxXDCssTjmnkNqo7hdWJ8Pt2SKmimJNtT4-jZ3r-4AJA/exec';
-    const CUSTO_OP_HORA_FIXO = 39.09; // Valor fixo conforme planilha
+    const CUSTO_OP_HORA_FIXO = 39.09; // Taxa Hora Homem Injeção 2025
+
+    // Tabela oficial HORA MÁQUINA TUTIPLAST 2025 (s/ Operador)
+    const TABELA_TAXA_HORA_2025 = [
+      { min: 20,   max: 65,   grupo: '20-65',   taxa: 89.79 },
+      { min: 86,   max: 140,  grupo: '86-140',  taxa: 101.56 },
+      { min: 150,  max: 165,  grupo: '150-165', taxa: 119.24 },
+      { min: 190,  max: 200,  grupo: '190-200', taxa: 128.06 },
+      { min: 250,  max: 280,  grupo: '250/280', taxa: 133.95 },
+      { min: 300,  max: 320,  grupo: '300/320', taxa: 154.56 },
+      { min: 360,  max: 360,  grupo: '360',     taxa: 182.74 },
+      { min: 380,  max: 400,  grupo: '380/400', taxa: 196.93 },
+      { min: 450,  max: 485,  grupo: '450-485', taxa: 206.31 },
+      { min: 550,  max: 560,  grupo: '560',     taxa: 233.24 },
+      { min: 650,  max: 668,  grupo: '650',     taxa: 272.09 },
+      { min: 700,  max: 750,  grupo: '700',     taxa: 321.93 },
+      { min: 800,  max: 800,  grupo: '800',     taxa: 373.68 },
+      { min: 1000, max: 1000, grupo: '1000',    taxa: 407.05 },
+      { min: 1050, max: 1080, grupo: '1050',    taxa: 429.58 },
+      { min: 1200, max: 1200, grupo: '1200',    taxa: 453.24 },
+      { min: 1250, max: 1250, grupo: '1250',    taxa: 474.94 },
+      { min: 1300, max: 1300, grupo: '1300',    taxa: 500.87 },
+      { min: 1400, max: 1400, grupo: '1400',    taxa: 555.05 },
+      { min: 1600, max: 1650, grupo: '1600',    taxa: 634.34 }
+    ];
+
+    function obterTaxaHoraPorMaquina(maqStr) {
+      const m = String(maqStr || '').match(/^(\d{2,4})/);
+      if (!m) return { grupo: 'PADRÃO (450-485)', taxa: 206.31 };
+      const ton = parseInt(m[1], 10);
+
+      const exato = TABELA_TAXA_HORA_2025.find(f => ton >= f.min && ton <= f.max);
+      if (exato) return exato;
+
+      const abaixo = TABELA_TAXA_HORA_2025.filter(f => f.min <= ton);
+      if (abaixo.length > 0) return abaixo[abaixo.length - 1];
+
+      return TABELA_TAXA_HORA_2025[0];
+    }
 
     const CREDENCIAIS = [
       { user: 'admin',   pass: 'tutiplast@2026', role: 'ADMIN' },
@@ -2161,7 +2196,7 @@
     }
 
     // =========================================================================
-    // ABA 4: SIMULADOR DE SAVINGS (COM BUSCA + CUSTO OP. FIXO)
+    // ABA 4: SIMULADOR DE SAVINGS (AUTO TAXA HORA 2025 + BUSCA)
     // =========================================================================
     function filtrarSelectSaving() {
       const termo = (document.getElementById('savSearchItem').value || '').toLowerCase().trim();
@@ -2198,9 +2233,14 @@
     }
 
     function preencherCamposSaving(item) {
+      const maqNorm = normalizarCodigoMaquina(item.maquina);
+      const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
+
       const tag = document.getElementById('savMaqTag');
       tag.style.display = 'inline-block';
-      tag.innerText = `MÁQ.: ${normalizarCodigoMaquina(item.maquina)}`;
+      tag.innerText = `MÁQ.: ${maqNorm} • GRUPO ${infoTaxa.grupo}`;
+
+      document.getElementById('savCustoMaq').value = infoTaxa.taxa.toFixed(2);
 
       const isLento = item.cicloLido > item.cicloPadrao;
       document.getElementById('savCicloAnt').value = isLento ? item.cicloLido.toFixed(2) : item.cicloPadrao.toFixed(2);

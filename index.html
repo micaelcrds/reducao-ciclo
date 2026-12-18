@@ -319,7 +319,7 @@
       outline: none;
     }
     .filter-select:focus, .search-input:focus, .num-input:focus { border-color: var(--accent); }
-    .num-input { width: 48px; text-align: center; font-weight: 700; }
+    .num-input { width: 52px; text-align: center; font-weight: 700; }
     .search-input { flex: 1; min-width: 130px; }
 
     .btn-group {
@@ -348,7 +348,7 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 40% 60%;
+      grid-template-columns: 38% 62%;
       gap: 8px;
       flex: 1;
       min-height: 0;
@@ -415,8 +415,8 @@
 
     .td-sap { font-family: 'Consolas', 'Courier New', monospace; color: var(--accent); font-weight: 600; }
     .td-molde { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; color: #e2e8f0; }
-    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
-    .td-desc { max-width: 175px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 105px; overflow: hidden; text-overflow: ellipsis; }
+    .td-desc { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
 
     .pill {
       display: inline-block;
@@ -432,6 +432,9 @@
     .pill-info   { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
 
     /* ESTILOS DA ABA DE SAVINGS */
+    .savings-subview { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 7px; }
+    .savings-subview.active { display: flex; }
+
     .savings-grid {
       display: grid;
       grid-template-columns: 35% 65%;
@@ -463,12 +466,7 @@
     .sav-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sav-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .sav-field { display: flex; flex-direction: column; gap: 4px; }
-    .sav-field label {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-    }
+    .sav-field label { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
     .sav-input {
       background: var(--bg-app);
       border: 1px solid var(--border);
@@ -717,7 +715,7 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- ABA 1: GERAL & FOCO                                                   -->
+  <!-- ABA 1: GERAL & FOCO (COM COLUNA R$/MÊS E ORDENAÇÃO POR IMPACTO)       -->
   <!-- ===================================================================== -->
   <div id="viewGeral" class="view-section active">
     <section class="kpi-grid">
@@ -737,9 +735,9 @@
         <span class="kpi-sub">Ciclo mais rápido que padrão</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">RUÍDOS DE SETUP (&lt; CORTE)</span>
-        <span class="kpi-val" id="kpiRuidos" style="color: var(--warning);">0</span>
-        <span class="kpi-sub">Lotes pequenos ignorados</span>
+        <span class="kpi-label">POTENCIAL PERDA / MÊS (&lt; 100%)</span>
+        <span class="kpi-val" id="kpiPotencialMes" style="color: var(--warning);">R$ 0</span>
+        <span class="kpi-sub">Soma estimada (pçs × 4,33)</span>
       </div>
       <div class="kpi-card">
         <span class="kpi-label">PIOR RITMO REAL (&lt; 100%)</span>
@@ -750,14 +748,16 @@
 
     <section class="filter-bar">
       <div class="btn-group">
-        <button class="btn-tab active-danger" id="tabBelow" onclick="setModo('BELOW')">ABAIXO DE 100% (CRÍTICO)</button>
-        <button class="btn-tab" id="tabAbove" onclick="setModo('ABOVE')">ACIMA DE 100% (FTI)</button>
-        <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">RUÍDO SETUP (&lt; CORTE)</button>
+        <button class="btn-tab active-danger" id="tabBelow" onclick="setModo('BELOW')">ABAIXO 100%</button>
+        <button class="btn-tab" id="tabAbove" onclick="setModo('ABOVE')">ACIMA 100% (FTI)</button>
+        <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">RUÍDO (&lt; CORTE)</button>
         <button class="btn-tab" id="tabAll" onclick="setModo('ALL')">TODOS</button>
       </div>
 
+      <button class="btn-auto" onclick="ordenarPorImpactoFinanceiro()" title="Ordena do maior para o menor ganho mensal em R$">⚡ IMPACTO (R$)</button>
+
       <label for="minPecas">CORTE:</label>
-      <input type="number" id="minPecas" class="num-input" value="30" min="0" step="10" onchange="aplicarFiltros()">
+      <input type="number" id="minPecas" class="num-input" value="150" min="0" step="50" onchange="aplicarFiltros()">
 
       <label for="filterCliente">CLIENTE:</label>
       <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()">
@@ -769,7 +769,7 @@
         <option value="">TODAS</option>
       </select>
 
-      <input type="text" id="searchBox" class="search-input" placeholder="Buscar molde (110.199), SAP (03.110...), descrição..." onkeyup="aplicarFiltros()">
+      <input type="text" id="searchBox" class="search-input" placeholder="Buscar molde, SAP, descrição..." onkeyup="aplicarFiltros()">
 
       <button class="btn-secondary" onclick="limparFiltros()">LIMPAR</button>
       <button class="btn-secondary" onclick="exportarCSV()">⬇ CSV</button>
@@ -779,7 +779,7 @@
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title" id="chartTitle">TOP 10 PIORES EFICIÊNCIAS &lt; 100%</span>
-          <span style="font-size: 10px; color: var(--text-muted);" id="chartSubMeta">Molde + Descrição + Tempo de Ciclo</span>
+          <span style="font-size: 10px; color: var(--text-muted);" id="chartSubMeta">Molde + Descrição + Tempo</span>
         </div>
         <div class="chart-box">
           <canvas id="cicloChart"></canvas>
@@ -805,6 +805,7 @@
                 <th onclick="ordenarPor('deltaSeg')">DELTA</th>
                 <th onclick="ordenarPor('eficCiclo')">EFIC.</th>
                 <th onclick="ordenarPor('pecasProd')">PÇS</th>
+                <th onclick="ordenarPor('ganhoMensalEst')">R$/MÊS</th>
                 <th>AÇÕES</th>
               </tr>
             </thead>
@@ -856,7 +857,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 3: HISTÓRICO PRODUTO                                              -->
+  <!-- ABA 3: HISTÓRICO PRODUTO (COM FILTRO DE CORTE MÍNIMO DE PEÇAS)        -->
   <!-- ===================================================================== -->
   <div id="viewHistorico" class="view-section">
     <section class="filter-bar">
@@ -866,15 +867,19 @@
       </select>
 
       <label for="histProdutoSelect">PRODUTO / MOLDE:</label>
-      <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 550px;" onchange="renderizarHistoricoProduto()"></select>
+      <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 480px;" onchange="renderizarHistoricoProduto()"></select>
 
-      <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas registradas</span>
+      <label for="histMinPecas">CORTE MÍN. (PÇS):</label>
+      <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()" title="Ignora semanas de baixo volume (setup/fim de OP) no gráfico">
+
+      <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas</span>
     </section>
 
     <div class="split-50">
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">EVOLUÇÃO SEMANAL: CICLO PADRÃO VS. CICLO LIDO (S)</span>
+          <span style="font-size: 10px; color: var(--text-muted);" id="histCorteInfo">Ruídos &lt; 150 pçs filtrados</span>
         </div>
         <div class="chart-box">
           <canvas id="historicoChart"></canvas>
@@ -906,133 +911,180 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 4: SIMULADOR DE SAVINGS (TABELA OFICIAL TAXA HORA 2025)           -->
+  <!-- ABA 4: SAVINGS (SIMULADOR INDIVIDUAL + RANKING DE TODOS OS PRODUTOS)  -->
   <!-- ===================================================================== -->
   <div id="viewSavings" class="view-section">
     <section class="filter-bar" style="justify-content: space-between;">
-      <div style="display:flex; align-items:center; gap:8px; flex:1; flex-wrap:wrap;">
-        <span class="panel-title">SIMULADOR DE GANHO DE CICLO</span>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <div class="btn-group">
+          <button class="btn-tab active" id="subSavSim" onclick="mudarSubAbaSaving('SIM')">SIMULADOR INDIVIDUAL</button>
+          <button class="btn-tab" id="subSavRank" onclick="mudarSubAbaSaving('RANK')">RANKING TODOS OS PRODUTOS (R$)</button>
+        </div>
 
-        <label for="savSelectItem">CARREGAR:</label>
-        <select id="savSelectItem" class="filter-select" style="min-width: 260px; max-width: 340px;" onchange="carregarItemParaSaving(this.value)">
-          <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
-        </select>
-
-        <input type="text" id="savSearchItem" class="search-input" style="max-width: 290px;" placeholder="Filtrar por código SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
+        <span id="savControlesSim" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <label for="savSelectItem">CARREGAR:</label>
+          <select id="savSelectItem" class="filter-select" style="min-width: 240px; max-width: 310px;" onchange="carregarItemParaSaving(this.value)">
+            <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
+          </select>
+          <input type="text" id="savSearchItem" class="search-input" style="max-width: 240px;" placeholder="Filtrar SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
+        </span>
       </div>
-      <button class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
+      <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
     </section>
 
-    <div class="savings-grid">
-      <!-- PAINEL ESQUERDO: ENTRADAS REORGANIZADAS -->
-      <div class="panel" style="gap: 9px; overflow-y: auto;">
-        <div class="panel-header" style="margin-bottom: 0;">
-          <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
-          <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
-        </div>
+    <!-- SUB-ABA 4A: SIMULADOR INDIVIDUAL -->
+    <div id="subViewSavSim" class="savings-subview active">
+      <div class="savings-grid">
+        <div class="panel" style="gap: 9px; overflow-y: auto;">
+          <div class="panel-header" style="margin-bottom: 0;">
+            <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
+            <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
+          </div>
 
-        <!-- Grupo 1: Situação Antiga -->
-        <div class="sav-group-card">
-          <div class="sav-group-title old"><span>SITUAÇÃO ANTIGA (ATUAL)</span></div>
-          <div class="sav-row-3">
-            <div class="sav-field">
-              <label for="savCicloAnt">CICLO (S)</label>
-              <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
+          <div class="sav-group-card">
+            <div class="sav-group-title old"><span>SITUAÇÃO ANTIGA (ATUAL)</span></div>
+            <div class="sav-row-3">
+              <div class="sav-field">
+                <label for="savCicloAnt">CICLO (S)</label>
+                <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCavAnt">CAVIDADES</label>
+                <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savOpAnt">OPERADORES</label>
+                <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+              </div>
             </div>
-            <div class="sav-field">
-              <label for="savCavAnt">CAVIDADES</label>
-              <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+          </div>
+
+          <div class="sav-group-card">
+            <div class="sav-group-title new"><span>SITUAÇÃO NOVA (MELHORIA)</span></div>
+            <div class="sav-row-3">
+              <div class="sav-field">
+                <label for="savCicloNovo">CICLO (S)</label>
+                <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCavNovo">CAVIDADES</label>
+                <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savOpNovo">OPERADORES</label>
+                <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+              </div>
             </div>
-            <div class="sav-field">
-              <label for="savOpAnt">OPERADORES</label>
-              <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+          </div>
+
+          <div class="sav-group-card">
+            <div class="sav-group-title"><span>VOLUME &amp; CUSTO</span></div>
+            <div class="sav-row-2">
+              <div class="sav-field">
+                <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
+                <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
+                <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
+              </div>
+            </div>
+            <div class="sav-fixed-note">
+              Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
+              A <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina selecionada.
             </div>
           </div>
         </div>
 
-        <!-- Grupo 2: Situação Nova -->
-        <div class="sav-group-card">
-          <div class="sav-group-title new"><span>SITUAÇÃO NOVA (MELHORIA)</span></div>
-          <div class="sav-row-3">
-            <div class="sav-field">
-              <label for="savCicloNovo">CICLO (S)</label>
-              <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
+        <div class="panel" style="gap: 9px;">
+          <div class="saving-kpi-row">
+            <div class="saving-kpi highlight">
+              <div class="lbl">GANHO TOTAL MENSAL</div>
+              <div class="val" id="resTotalMes">R$ 0,00</div>
+              <div class="sub">Máquina + Mão de Obra</div>
             </div>
-            <div class="sav-field">
-              <label for="savCavNovo">CAVIDADES</label>
-              <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+            <div class="saving-kpi highlight">
+              <div class="lbl">GANHO TOTAL ANUAL</div>
+              <div class="val" id="resTotalAno">R$ 0,00</div>
+              <div class="sub">Projeção 12 meses</div>
             </div>
-            <div class="sav-field">
-              <label for="savOpNovo">OPERADORES</label>
-              <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+            <div class="saving-kpi">
+              <div class="lbl">GANHO MÁQUINA / MÊS</div>
+              <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
+              <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
+            </div>
+            <div class="saving-kpi">
+              <div class="lbl">DIAS LIBERADOS / ANO</div>
+              <div class="val" id="resDiasAno" style="color:#fbbf24">0,00 d</div>
+              <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
             </div>
           </div>
-        </div>
 
-        <!-- Grupo 3: Volume e Custo Máquina-Hora -->
-        <div class="sav-group-card">
-          <div class="sav-group-title"><span>VOLUME &amp; CUSTO</span></div>
-          <div class="sav-row-2">
-            <div class="sav-field">
-              <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
-              <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
-            </div>
-            <div class="sav-field">
-              <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
-              <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
-            </div>
+          <div class="table-wrapper" style="flex: 0 0 auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>CENÁRIO</th>
+                  <th>PÇS / HORA</th>
+                  <th>PÇS / DIA (24H)</th>
+                  <th>HORAS / MÊS</th>
+                  <th>CUSTO MÁQ. / MÊS</th>
+                  <th>CUSTO OP. / MÊS</th>
+                  <th>CUSTO TOTAL / MÊS</th>
+                </tr>
+              </thead>
+              <tbody id="savingTableBody"></tbody>
+            </table>
           </div>
-          <div class="sav-fixed-note">
-            Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
-            Ao selecionar um item acima, a <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina.
+
+          <div class="chart-box">
+            <canvas id="savingChart"></canvas>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- PAINEL DIREITO: RESULTADOS E COMPARATIVO VISUAL -->
-      <div class="panel" style="gap: 9px;">
-        <div class="saving-kpi-row">
-          <div class="saving-kpi highlight">
-            <div class="lbl">GANHO TOTAL MENSAL</div>
-            <div class="val" id="resTotalMes">R$ 0,00</div>
-            <div class="sub">Máquina + Mão de Obra</div>
-          </div>
-          <div class="saving-kpi highlight">
-            <div class="lbl">GANHO TOTAL ANUAL</div>
-            <div class="val" id="resTotalAno">R$ 0,00</div>
-            <div class="sub">Projeção 12 meses</div>
-          </div>
-          <div class="saving-kpi">
-            <div class="lbl">GANHO MÁQUINA / MÊS</div>
-            <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
-            <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
-          </div>
-          <div class="saving-kpi">
-            <div class="lbl">DIAS LIBERADOS / ANO</div>
-            <div class="val" id="resDiasAno" style="color:#fbbf24">0,00 d</div>
-            <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
-          </div>
-        </div>
+    <!-- SUB-ABA 4B: RANKING DE SAVINGS DE TODOS OS PRODUTOS -->
+    <div id="subViewSavRank" class="savings-subview">
+      <section class="filter-bar">
+        <label for="rankSavTipo">CENÁRIO:</label>
+        <select id="rankSavTipo" class="filter-select" onchange="renderizarRankingSavings()">
+          <option value="LENTO">PERDA ATUAL (ABAIXO DE 100%)</option>
+          <option value="TODOS">TODOS OS PRODUTOS DA SEMANA</option>
+        </select>
 
-        <div class="table-wrapper" style="flex: 0 0 auto;">
+        <label for="rankSavMinPecas">CORTE MÍN.:</label>
+        <input type="number" id="rankSavMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarRankingSavings()">
+
+        <input type="text" id="rankSavSearch" class="search-input" placeholder="Buscar máquina, molde, cliente ou SAP..." onkeyup="renderizarRankingSavings()">
+
+        <span id="rankSavResumoTotal" class="pill pill-ok" style="font-size:10.5px;">TOTAL: R$ 0,00/MÊS</span>
+        <button class="btn-secondary" onclick="exportarRankingSavingsCSV()">⬇ EXPORTAR CSV</button>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="table-wrapper">
           <table>
             <thead>
               <tr>
-                <th>CENÁRIO</th>
-                <th>PÇS / HORA</th>
-                <th>PÇS / DIA (24H)</th>
-                <th>HORAS / MÊS</th>
-                <th>CUSTO MÁQ. / MÊS</th>
-                <th>CUSTO OP. / MÊS</th>
-                <th>CUSTO TOTAL / MÊS</th>
+                <th>#</th>
+                <th>MÁQUINA</th>
+                <th>GRUPO / TAXA H</th>
+                <th>MOLDE</th>
+                <th>CLIENTE</th>
+                <th>PRODUTO (SAP)</th>
+                <th>DESCRIÇÃO</th>
+                <th>C. PADRÃO</th>
+                <th>C. LIDO</th>
+                <th>PROD. MÊS EST.</th>
+                <th>HORAS/MÊS</th>
+                <th>GANHO MENSAL</th>
+                <th>GANHO ANUAL</th>
+                <th>SIMULAR</th>
               </tr>
             </thead>
-            <tbody id="savingTableBody"></tbody>
+            <tbody id="rankSavingsTableBody"></tbody>
           </table>
-        </div>
-
-        <div class="chart-box">
-          <canvas id="savingChart"></canvas>
         </div>
       </div>
     </div>
@@ -1140,7 +1192,7 @@
 
     function obterTaxaHoraPorMaquina(maqStr) {
       const m = String(maqStr || '').match(/^(\d{2,4})/);
-      if (!m) return { grupo: 'PADRÃO (450-485)', taxa: 206.31 };
+      if (!m) return { grupo: '450-485', taxa: 206.31 };
       const ton = parseInt(m[1], 10);
 
       const exato = TABELA_TAXA_HORA_2025.find(f => ton >= f.min && ton <= f.max);
@@ -1150,6 +1202,37 @@
       if (abaixo.length > 0) return abaixo[abaixo.length - 1];
 
       return TABELA_TAXA_HORA_2025[0];
+    }
+
+    /**
+     * Calcula o ganho mensal estimado (R$/mês) de um registro R013 (assume 1 cavidade / 1 op. quando não especificado no R013)
+     */
+    function calcularSavingEstimadoItem(r) {
+      const infoTaxa = obterTaxaHoraPorMaquina(r.maquina);
+      const prodMensalEst = Math.round(r.pecasProd * 4.33);
+      const cicloAnt = r.cicloLido > r.cicloPadrao ? r.cicloLido : r.cicloPadrao;
+      const cicloNovo = r.cicloLido > r.cicloPadrao ? r.cicloPadrao : r.cicloLido;
+
+      if (cicloAnt <= 0 || cicloNovo <= 0 || prodMensalEst <= 0) {
+        return { grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, prodMensalEst: 0, horasDelta: 0, ganhoMensalEst: 0, ganhoAnualEst: 0 };
+      }
+
+      const prodHoraAnt = Math.trunc(3600 / cicloAnt) || 1;
+      const prodHoraNovo = Math.trunc(3600 / cicloNovo) || 1;
+
+      const horasAnt = prodMensalEst / prodHoraAnt;
+      const horasNovo = prodMensalEst / prodHoraNovo;
+      const horasDelta = horasAnt - horasNovo;
+
+      const ganhoMensalEst = horasDelta * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO);
+      return {
+        grupo: infoTaxa.grupo,
+        taxa: infoTaxa.taxa,
+        prodMensalEst: prodMensalEst,
+        horasDelta: horasDelta,
+        ganhoMensalEst: Number(ganhoMensalEst.toFixed(2)),
+        ganhoAnualEst: Number((ganhoMensalEst * 12).toFixed(2))
+      };
     }
 
     const CREDENCIAIS = [
@@ -1297,10 +1380,11 @@
     let allPlanos = [];
     let activeRecords = [];
     let currentFiltered = [];
+    let rankingSavingsData = [];
     let periodoAtivo = '';
     let modoAtual = 'BELOW';
-    let sortCol = 'eficCiclo';
-    let sortAsc = true;
+    let sortCol = 'ganhoMensalEst';
+    let sortAsc = false;
     let chartGeral = null;
     let chartCliente = null;
     let chartHistorico = null;
@@ -1541,7 +1625,12 @@
 
     function trocarPeriodoAtivo() {
       periodoAtivo = document.getElementById('selectPeriodo').value;
-      activeRecords = allRecords.filter(r => r.periodo === periodoAtivo);
+      activeRecords = allRecords
+        .filter(r => r.periodo === periodoAtivo)
+        .map(r => {
+          const sav = calcularSavingEstimadoItem(r);
+          return { ...r, ...sav };
+        });
 
       const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
       if (metaSemana.salvoEm) {
@@ -1559,6 +1648,7 @@
       filtrarSelectSaving();
       aplicarFiltros();
       renderizarAnaliseClientes();
+      renderizarRankingSavings();
     }
 
     function mudarAbaPrincipal(aba) {
@@ -1580,11 +1670,22 @@
         document.getElementById('navSavings').classList.add('active');
         document.getElementById('viewSavings').classList.add('active');
         calcularSavings();
+        renderizarRankingSavings();
       } else if (aba === 'PLANOS') {
         document.getElementById('navPlanos').classList.add('active');
         document.getElementById('viewPlanos').classList.add('active');
         renderizarTabelaPlanos();
       }
+    }
+
+    function mudarSubAbaSaving(sub) {
+      document.getElementById('subSavSim').classList.toggle('active', sub === 'SIM');
+      document.getElementById('subSavRank').classList.toggle('active', sub === 'RANK');
+      document.getElementById('subViewSavSim').classList.toggle('active', sub === 'SIM');
+      document.getElementById('subViewSavRank').classList.toggle('active', sub === 'RANK');
+      document.getElementById('savControlesSim').style.display = sub === 'SIM' ? 'inline-flex' : 'none';
+      document.getElementById('btnResetSav').style.display = sub === 'SIM' ? '' : 'none';
+      if (sub === 'RANK') renderizarRankingSavings();
     }
 
     function sanitizarRegistroSalvo(r) {
@@ -1780,11 +1881,10 @@
       document.getElementById('filterCliente').value = '';
       document.getElementById('filterMaquina').value = '';
       document.getElementById('searchBox').value = '';
-      document.getElementById('minPecas').value = 30;
+      document.getElementById('minPecas').value = 150;
       aplicarFiltros();
     }
 
-    // Garante sempre 2 dígitos após a barra (ex: 1000/2 -> 1000/02)
     function normalizarCodigoMaquina(maq) {
       let clean = String(maq || '').replace(/^F/i, '').replace(/\s+/g, '').trim();
       if (clean.includes('/')) {
@@ -1821,17 +1921,23 @@
 
       if (novoModo === 'BELOW') {
         document.getElementById('tabBelow').classList.add('active-danger');
-        sortCol = 'eficCiclo'; sortAsc = true;
+        sortCol = 'ganhoMensalEst'; sortAsc = false;
       } else if (novoModo === 'ABOVE') {
         document.getElementById('tabAbove').classList.add('active-success');
-        sortCol = 'eficCiclo'; sortAsc = false;
+        sortCol = 'ganhoMensalEst'; sortAsc = false;
       } else if (novoModo === 'NOISE') {
         document.getElementById('tabNoise').classList.add('active-warn');
         sortCol = 'eficCiclo'; sortAsc = true;
       } else {
         document.getElementById('tabAll').classList.add('active');
-        sortCol = 'eficCiclo'; sortAsc = true;
+        sortCol = 'ganhoMensalEst'; sortAsc = false;
       }
+      aplicarFiltros();
+    }
+
+    function ordenarPorImpactoFinanceiro() {
+      sortCol = 'ganhoMensalEst';
+      sortAsc = false;
       aplicarFiltros();
     }
 
@@ -1852,12 +1958,12 @@
 
       const abaixoReais = activeRecords.filter(r => r.eficCiclo < 100 && r.pecasProd >= minPecas);
       const acimaReais  = activeRecords.filter(r => r.eficCiclo >= 100 && r.pecasProd >= minPecas);
-      const ruidosSetup = activeRecords.filter(r => r.pecasProd < minPecas);
+      const somaPerdaMes = abaixoReais.reduce((acc, r) => acc + (r.ganhoMensalEst || 0), 0);
 
       document.getElementById('kpiAbaixoReais').innerText = abaixoReais.length;
       document.getElementById('kpiAbaixoSub').innerText = `Volume ≥ ${minPecas} pçs (Lento)`;
       document.getElementById('kpiAcimaReais').innerText = acimaReais.length;
-      document.getElementById('kpiRuidos').innerText = ruidosSetup.length;
+      document.getElementById('kpiPotencialMes').innerText = fmtBRL(somaPerdaMes).replace(',00', '');
 
       if (abaixoReais.length > 0) {
         const pior = [...abaixoReais].sort((a, b) => a.eficCiclo - b.eficCiclo)[0];
@@ -1909,6 +2015,7 @@
 
         const deltaColor = r.deltaSeg > 0 ? '#fb7185' : '#34d399';
         const deltaPrefix = r.deltaSeg > 0 ? '+' : '';
+        const valorMesColor = r.eficCiclo < 100 ? '#fbbf24' : '#34d399';
 
         return `
           <tr>
@@ -1917,13 +2024,14 @@
             <td class="td-cliente" title="${r.cliente}">${r.cliente}</td>
             <td class="td-sap">${r.codigoSap}</td>
             <td class="td-desc" title="${r.descricao}">${r.descricao}</td>
-            <td>${r.cicloPadrao.toFixed(3)}s</td>
-            <td>${r.cicloLido.toFixed(3)}s</td>
-            <td style="color:${deltaColor}; font-weight:600;">${deltaPrefix}${r.deltaSeg.toFixed(3)}s</td>
+            <td>${r.cicloPadrao.toFixed(2)}s</td>
+            <td>${r.cicloLido.toFixed(2)}s</td>
+            <td style="color:${deltaColor}; font-weight:600;">${deltaPrefix}${r.deltaSeg.toFixed(2)}s</td>
             <td><span class="pill ${pillClass}">${Number(r.eficCiclo).toFixed(2)}%</span></td>
             <td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>
+            <td style="color:${valorMesColor}; font-weight:700;">${fmtBRL(r.ganhoMensalEst || 0).replace(',00', '')}</td>
             <td style="display:flex; gap:4px;">
-              <button class="btn-saving-mini" onclick="simularSavingItem(${idx})" title="Simular ganho financeiro deste item">R$</button>
+              <button class="btn-saving-mini" onclick="simularSavingItem(${idx})" title="Abrir no Simulador">R$</button>
               ${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : ''}
             </td>
           </tr>
@@ -1933,22 +2041,20 @@
 
     function renderizarGraficoGeral(lista) {
       const top10 = lista.slice(0, 10);
+      const isByImpact = sortCol === 'ganhoMensalEst';
+
       const labels = top10.map(r => {
-        const descCurta = r.descricao.length > 22 ? r.descricao.slice(0, 22) + '…' : r.descricao;
+        const descCurta = r.descricao.length > 20 ? r.descricao.slice(0, 20) + '…' : r.descricao;
         return `${r.moldeFormatado} • ${descCurta}`;
       });
-      const valores = top10.map(r => r.eficCiclo);
+      const valores = top10.map(r => isByImpact ? (r.ganhoMensalEst || 0) : r.eficCiclo);
       const cores = top10.map(r => r.eficCiclo < 100 ? 'rgba(244, 63, 94, 0.85)' : 'rgba(16, 185, 129, 0.85)');
 
-      const titulos = {
-        BELOW: 'TOP 10 PIORES EFICIÊNCIAS < 100% (CICLO LENTO)',
-        ABOVE: 'TOP 10 MAIORES EFICIÊNCIAS >= 100% (ATUALIZAR FTI)',
-        NOISE: 'RUÍDOS DE SETUP (< CORTE DE PEÇAS)',
-        ALL: 'TOP 10 REGISTROS ORDENADOS'
-      };
-      document.getElementById('chartTitle').innerText = titulos[modoAtual];
+      document.getElementById('chartTitle').innerText = isByImpact
+        ? 'TOP 10 MAIOR IMPACTO FINANCEIRO (R$/MÊS)'
+        : 'TOP 10 PIORES EFICIÊNCIAS (%)';
 
-      const maxVal = valores.length > 0 ? Math.max(...valores, 100) : 100;
+      const maxVal = valores.length > 0 ? Math.max(...valores, 1) : 100;
       const ctx = document.getElementById('cicloChart').getContext('2d');
       if (chartGeral) chartGeral.destroy();
 
@@ -1957,7 +2063,6 @@
         data: {
           labels: labels,
           datasets: [{
-            label: 'Efic. Ciclo (%)',
             data: valores,
             backgroundColor: cores,
             borderRadius: 5,
@@ -1968,7 +2073,7 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { right: 98 } },
+          layout: { padding: { right: 105 } },
           plugins: {
             legend: { display: false },
             datalabels: {
@@ -1979,29 +2084,22 @@
               font: { size: 9.5, weight: '700' },
               formatter: function(value, context) {
                 const item = top10[context.dataIndex];
-                if (!item) return `${Number(value).toFixed(1)}%`;
-                return `${Number(value).toFixed(1)}%  |  ${item.cicloPadrao.toFixed(1)}s → ${item.cicloLido.toFixed(1)}s`;
-              }
-            },
-            tooltip: {
-              callbacks: {
-                afterLabel: function(ctx) {
-                  const item = top10[ctx.dataIndex];
-                  return [
-                    `Máq: ${item.maquina} | Cliente: ${item.cliente}`,
-                    `SAP: ${item.codigoSap}`,
-                    `Padrão: ${item.cicloPadrao}s | Lido: ${item.cicloLido}s`,
-                    `Produzidas: ${item.pecasProd.toLocaleString('pt-BR')} pçs`
-                  ];
+                if (!item) return '';
+                if (isByImpact) {
+                  return `${fmtBRL(item.ganhoMensalEst || 0).replace(',00', '')}/m  |  ${item.cicloPadrao.toFixed(1)}s→${item.cicloLido.toFixed(1)}s`;
                 }
+                return `${Number(value).toFixed(1)}%  |  ${item.cicloPadrao.toFixed(1)}s→${item.cicloLido.toFixed(1)}s`;
               }
             }
           },
           scales: {
             x: {
-              max: Math.ceil(maxVal * 1.12 / 10) * 10,
+              max: isByImpact ? maxVal * 1.18 : Math.ceil(maxVal * 1.12 / 10) * 10,
               grid: { color: 'rgba(38, 50, 77, 0.6)' },
-              ticks: { color: '#94a3b8', callback: v => v + '%' }
+              ticks: {
+                color: '#94a3b8',
+                callback: v => isByImpact ? 'R$ ' + Math.round(v).toLocaleString('pt-BR') : v + '%'
+              }
             },
             y: {
               grid: { display: false },
@@ -2097,7 +2195,7 @@
     }
 
     // =========================================================================
-    // ABA 3: HISTÓRICO PRODUTO
+    // ABA 3: HISTÓRICO PRODUTO (COM CORTE MÍNIMO DE PEÇAS NO GRÁFICO)
     // =========================================================================
     function popularFiltrosHistorico() {
       const selCli = document.getElementById('histClienteSelect');
@@ -2129,6 +2227,7 @@
       const chave = document.getElementById('histProdutoSelect').value;
       if (!chave) return;
       const [molde, sap] = chave.split('|');
+      const minPecasHist = parseInt(document.getElementById('histMinPecas').value, 10) || 0;
 
       const registrosItem = allRecords.filter(r => r.moldeFormatado === molde && r.codigoSap === sap);
       const porPeriodo = {};
@@ -2138,11 +2237,14 @@
         }
       });
 
-      const serie = Object.values(porPeriodo);
-      document.getElementById('histSemanasInfo').innerText = `${serie.length} semana(s) no histórico`;
+      const serieCompleta = Object.values(porPeriodo);
+      const serieFiltrada = serieCompleta.filter(r => r.pecasProd >= minPecasHist);
+
+      document.getElementById('histSemanasInfo').innerText = `${serieFiltrada.length} de ${serieCompleta.length} semanas`;
+      document.getElementById('histCorteInfo').innerText = `Semanas < ${minPecasHist} pçs ocultas`;
 
       const tbody = document.getElementById('historicoTableBody');
-      tbody.innerHTML = serie.map(r => `
+      tbody.innerHTML = serieFiltrada.map(r => `
         <tr>
           <td><strong>${r.periodo}</strong></td>
           <td>${normalizarCodigoMaquina(r.maquina)}</td>
@@ -2160,11 +2262,11 @@
       chartHistorico = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: serie.map(s => s.periodo),
+          labels: serieFiltrada.map(s => s.periodo),
           datasets: [
             {
               label: 'Ciclo Padrão FTI (s)',
-              data: serie.map(s => s.cicloPadrao),
+              data: serieFiltrada.map(s => s.cicloPadrao),
               borderColor: '#38bdf8',
               backgroundColor: 'rgba(56, 189, 248, 0.15)',
               borderWidth: 2,
@@ -2172,7 +2274,7 @@
             },
             {
               label: 'Ciclo Lido Real (s)',
-              data: serie.map(s => s.cicloLido),
+              data: serieFiltrada.map(s => s.cicloLido),
               borderColor: '#f43f5e',
               backgroundColor: 'rgba(244, 63, 94, 0.15)',
               borderWidth: 2,
@@ -2196,7 +2298,7 @@
     }
 
     // =========================================================================
-    // ABA 4: SIMULADOR DE SAVINGS (AUTO TAXA HORA 2025 + BUSCA)
+    // ABA 4: SAVINGS (SIMULADOR + RANKING GERAL DE TODOS OS PRODUTOS)
     // =========================================================================
     function filtrarSelectSaving() {
       const termo = (document.getElementById('savSearchItem').value || '').toLowerCase().trim();
@@ -2224,6 +2326,14 @@
       if (!item) return;
       preencherCamposSaving(item);
       mudarAbaPrincipal('SAVINGS');
+      mudarSubAbaSaving('SIM');
+    }
+
+    function simularSavingByRank(idx) {
+      const item = rankingSavingsData[idx];
+      if (!item) return;
+      preencherCamposSaving(item);
+      mudarSubAbaSaving('SIM');
     }
 
     function carregarItemParaSaving(idxStr) {
@@ -2381,8 +2491,72 @@
       });
     }
 
+    function renderizarRankingSavings() {
+      const tipo = document.getElementById('rankSavTipo').value;
+      const minVol = parseInt(document.getElementById('rankSavMinPecas').value, 10) || 0;
+      const termo = (document.getElementById('rankSavSearch').value || '').toLowerCase().trim();
+
+      rankingSavingsData = activeRecords
+        .filter(r => {
+          if (r.pecasProd < minVol) return false;
+          if (tipo === 'LENTO' && r.eficCiclo >= 100) return false;
+          if (termo) {
+            return (
+              r.maquina.toLowerCase().includes(termo) ||
+              r.moldeFormatado.toLowerCase().includes(termo) ||
+              r.cliente.toLowerCase().includes(termo) ||
+              r.codigoSap.toLowerCase().includes(termo) ||
+              r.descricao.toLowerCase().includes(termo)
+            );
+          }
+          return true;
+        })
+        .sort((a, b) => (b.ganhoMensalEst || 0) - (a.ganhoMensalEst || 0));
+
+      const totalMes = rankingSavingsData.reduce((acc, r) => acc + (r.ganhoMensalEst || 0), 0);
+      document.getElementById('rankSavResumoTotal').innerText = `TOTAL (${rankingSavingsData.length} ITENS): ${fmtBRL(totalMes)}/MÊS`;
+
+      document.getElementById('rankSavingsTableBody').innerHTML = rankingSavingsData.map((r, i) => `
+        <tr>
+          <td><strong>#${i + 1}</strong></td>
+          <td><strong>${normalizarCodigoMaquina(r.maquina)}</strong></td>
+          <td><span class="pill pill-info">${r.grupo} (R$ ${r.taxa.toFixed(0)})</span></td>
+          <td class="td-molde">${r.moldeFormatado}</td>
+          <td class="td-cliente">${r.cliente}</td>
+          <td class="td-sap">${r.codigoSap}</td>
+          <td class="td-desc" title="${r.descricao}">${r.descricao}</td>
+          <td>${r.cicloPadrao.toFixed(2)}s</td>
+          <td>${r.cicloLido.toFixed(2)}s</td>
+          <td>${(r.prodMensalEst || 0).toLocaleString('pt-BR')}</td>
+          <td>${(r.horasDelta || 0).toFixed(2)} h</td>
+          <td style="color:#34d399; font-weight:700;">${fmtBRL(r.ganhoMensalEst || 0)}</td>
+          <td style="color:#38bdf8; font-weight:700;">${fmtBRL(r.ganhoAnualEst || 0)}</td>
+          <td><button class="btn-saving-mini" onclick="simularSavingByRank(${i})">SIMULAR</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function exportarRankingSavingsCSV() {
+      if (!rankingSavingsData.length) return alert('Nenhum item no ranking para exportar.');
+      const headers = ['Pos', 'Maquina', 'Grupo', 'Taxa_Hora', 'Molde', 'Cliente', 'SAP', 'Descricao', 'Ciclo_Padrao', 'Ciclo_Lido', 'Prod_Mes_Est', 'Horas_Mes', 'Ganho_Mensal_RS', 'Ganho_Anual_RS'];
+      const lines = rankingSavingsData.map((r, i) => [
+        i + 1, `"${normalizarCodigoMaquina(r.maquina)}"`, `"${r.grupo}"`, r.taxa.toFixed(2).replace('.', ','),
+        `"${r.moldeFormatado}"`, `"${r.cliente}"`, `"${r.codigoSap}"`, `"${r.descricao.replace(/"/g, '""')}"`,
+        r.cicloPadrao.toFixed(2).replace('.', ','), r.cicloLido.toFixed(2).replace('.', ','),
+        r.prodMensalEst || 0, (r.horasDelta || 0).toFixed(2).replace('.', ','),
+        (r.ganhoMensalEst || 0).toFixed(2).replace('.', ','), (r.ganhoAnualEst || 0).toFixed(2).replace('.', ',')
+      ].join(';'));
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...lines].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Ranking_Savings_${periodoAtivo.replace(/\//g, '-')}.csv`;
+      link.click();
+    }
+
     // =========================================================================
-    // ABA 5: PLANO DE AÇÃO (SEPARAÇÃO DE C. PADRÃO, C. LIDO E EFIC.)
+    // ABA 5: PLANO DE AÇÃO
     // =========================================================================
     function extrairCiclosDoPlano(cicloAtualStr) {
       const s = String(cicloAtualStr || '');
@@ -2597,12 +2771,13 @@
 
     function exportarCSV() {
       if (!currentFiltered.length) return alert('Nenhum registro filtrado para exportar.');
-      const headers = ['Periodo', 'Maquina', 'Molde', 'Cliente', 'Produto_SAP', 'Descricao', 'Ciclo_Padrao_s', 'Ciclo_Lido_s', 'Delta_s', 'Efic_Ciclo_%', 'Pecas_Prod'];
+      const headers = ['Periodo', 'Maquina', 'Molde', 'Cliente', 'Produto_SAP', 'Descricao', 'Ciclo_Padrao_s', 'Ciclo_Lido_s', 'Delta_s', 'Efic_Ciclo_%', 'Pecas_Prod', 'Ganho_Mensal_Est_RS'];
       const lines = currentFiltered.map(r => [
         `"${r.periodo}"`, `"${normalizarCodigoMaquina(r.maquina)}"`, `"${r.moldeFormatado}"`, `"${r.cliente}"`,
         `"${r.codigoSap}"`, `"${r.descricao.replace(/"/g, '""')}"`,
         r.cicloPadrao.toFixed(3).replace('.', ','), r.cicloLido.toFixed(3).replace('.', ','),
-        r.deltaSeg.toFixed(3).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','), r.pecasProd
+        r.deltaSeg.toFixed(3).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
+        r.pecasProd, (r.ganhoMensalEst || 0).toFixed(2).replace('.', ',')
       ].join(';'));
 
       const csvContent = '\uFEFF' + [headers.join(';'), ...lines].join('\n');

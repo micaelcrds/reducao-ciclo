@@ -2978,8 +2978,7 @@
         r.deltaSeg.toFixed(2).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
         r.pecasProd, (r.ganhoMensalEst || 0).toFixed(2).replace('.', ','), Number(r.oee).toFixed(2).replace('.', ',')
       ].join(';'));
-      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Consolidado_Producao_Ciclos.csv`;
@@ -3468,8 +3467,7 @@
         `"${it.statusOp}"`, it.saldoOp, it.cav, it.mod, it.cicloPcp.toFixed(2).replace('.', ','), it.cicloLidoReal.toFixed(2).replace('.', ','),
         it.desvioSeg.toFixed(2).replace('.', ','), it.savingSaldoOp.toFixed(2).replace('.', ','), `"${(it.observacoes || '').replace(/"/g, '""')}"`
       ].join(';'));
-      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Plano_Producao_Ciclos_Savings_${dataPlanoPcpAtiva.replace(/\//g, '-')}.csv`;
@@ -3888,8 +3886,7 @@
         r.deltaSeg.toFixed(3).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
         r.pecasProd, (r.ganhoMensalEst || 0).toFixed(2).replace('.', ',')
       ].join(';'));
-      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
-')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Eficiencia_Ciclo_${periodoAtivo.replace(/\//g, '-')}.csv`;

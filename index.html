@@ -92,7 +92,7 @@
       text-align: center;
     }
 
-    /* HEADER */
+    /* HEADER COMPACTO (100% ZOOM) */
     header {
       display: flex;
       justify-content: space-between;
@@ -106,7 +106,7 @@
       width: 100%;
     }
     .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .company-logo { height: 24px; max-width: 100px; object-fit: contain; flex-shrink: 0; }
+    .company-logo { height: 24px; max-width: 96px; object-fit: contain; flex-shrink: 0; }
     .logo-fallback {
       background: rgba(56, 189, 248, 0.15);
       color: var(--accent);
@@ -119,7 +119,7 @@
       white-space: nowrap;
     }
     .divider-v { width: 1px; height: 18px; background: var(--border); flex-shrink: 0; }
-    h1 { font-size: 12px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; }
+    h1 { font-size: 11.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; white-space: nowrap; }
 
     .status-sync {
       font-size: 9px;
@@ -146,8 +146,8 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 4px 8px;
-      font-size: 9.5px;
+      padding: 4px 6.5px;
+      font-size: 9px;
       font-weight: 700;
       text-transform: uppercase;
       border-radius: 5px;
@@ -158,7 +158,7 @@
     .nav-btn:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
     .nav-btn.active { background: var(--accent); color: #090d16; }
 
-    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 
     .semana-box {
       display: flex;
@@ -166,16 +166,16 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 3px 6px;
+      padding: 3px 5px;
       gap: 4px;
       white-space: nowrap;
     }
-    .semana-box label { font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .semana-box label { font-size: 8.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
     .semana-box select {
       background: transparent;
       border: none;
       color: var(--accent);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       outline: none;
       cursor: pointer;
@@ -230,7 +230,7 @@
     .btn-secondary:hover { background: var(--bg-hover); }
 
     .role-badge {
-      font-size: 9px;
+      font-size: 8.5px;
       padding: 3px 6px;
       border-radius: 5px;
       font-weight: 700;
@@ -320,7 +320,7 @@
     }
     .filter-select:focus, .search-input:focus, .num-input:focus { border-color: var(--accent); }
     .num-input { width: 52px; text-align: center; font-weight: 700; }
-    .search-input { flex: 1; min-width: 130px; }
+    .search-input { flex: 1; min-width: 120px; }
 
     .btn-group {
       display: flex;
@@ -391,7 +391,7 @@
     .table-wrapper::-webkit-scrollbar { width: 6px; height: 6px; }
     .table-wrapper::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
     thead th {
       position: sticky;
       top: 0;
@@ -401,7 +401,7 @@
       padding: 6px 7px;
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 9.5px;
+      font-size: 9px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       user-select: none;
@@ -411,19 +411,19 @@
     thead th:hover { color: var(--text-main); background: var(--bg-hover); }
     tbody tr { border-bottom: 1px solid rgba(38, 50, 77, 0.5); }
     tbody tr:hover { background: var(--bg-hover); }
-    tbody td { padding: 5px 7px; white-space: nowrap; }
+    tbody td { padding: 4.5px 7px; white-space: nowrap; }
 
     .td-sap { font-family: 'Consolas', 'Courier New', monospace; color: var(--accent); font-weight: 600; }
     .td-molde { font-family: 'Consolas', 'Courier New', monospace; font-weight: 700; color: #e2e8f0; }
-    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 105px; overflow: hidden; text-overflow: ellipsis; }
-    .td-desc { max-width: 165px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+    .td-cliente { font-weight: 600; color: #cbd5e1; max-width: 100px; overflow: hidden; text-overflow: ellipsis; }
+    .td-desc { max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
 
     .pill {
       display: inline-block;
       padding: 2px 6px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 9.5px;
+      font-size: 9px;
       white-space: nowrap;
     }
     .pill-danger { background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4); }
@@ -576,6 +576,7 @@
 <body>
 
   <input type="file" id="fileInput" accept=".xls,.xlsx" multiple style="display:none" onchange="handleFileSelect(event)">
+  <input type="file" id="pcpXlsInput" accept=".xls,.xlsx" style="display:none" onchange="handlePcpXlsSelect(event)">
 
   <!-- TELA DE AUTENTICAÇÃO -->
   <div id="loginScreen" class="login-screen">
@@ -617,11 +618,12 @@
     </div>
   </div>
 
-  <!-- MODAL NOVO / EDITAR PLANO DE AÇÃO -->
+  <!-- MODAL NOVO / EDITAR PLANO DE AÇÃO (R013 OU PCP) -->
   <div id="modalPlano" class="modal-backdrop">
     <div class="modal-box">
       <h3 id="modalPlanoTitulo">REGISTRAR PLANO DE AÇÃO DE CICLO</h3>
       <input type="hidden" id="paId">
+      <input type="hidden" id="paDestino" value="R013">
       <div class="form-grid-2">
         <div class="form-row">
           <label>MÁQUINA</label>
@@ -699,6 +701,8 @@
       <button class="nav-btn" id="navHistorico" onclick="mudarAbaPrincipal('HISTORICO')">HISTÓRICO</button>
       <button class="nav-btn" id="navSavings" onclick="mudarAbaPrincipal('SAVINGS')">💰 SAVINGS</button>
       <button class="nav-btn" id="navPlanos" onclick="mudarAbaPrincipal('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
+      <button class="nav-btn" id="navPcp" onclick="mudarAbaPrincipal('PCP')">PLANO PRODUÇÃO</button>
+      <button class="nav-btn" id="navPlanosPcp" onclick="mudarAbaPrincipal('PLANOS_PCP')">AÇÃO PCP (<span id="badgePlanosPcpCount">0</span>)</button>
     </nav>
 
     <div class="header-actions">
@@ -715,7 +719,7 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- ABA 1: GERAL & FOCO (COM COLUNA R$/MÊS E ORDENAÇÃO POR IMPACTO)       -->
+  <!-- ABA 1: GERAL & FOCO                                                   -->
   <!-- ===================================================================== -->
   <div id="viewGeral" class="view-section active">
     <section class="kpi-grid">
@@ -778,7 +782,7 @@
     <main class="main-grid">
       <div class="panel">
         <div class="panel-header">
-          <span class="panel-title" id="chartTitle">TOP 10 PIORES EFICIÊNCIAS &lt; 100%</span>
+          <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
           <span style="font-size: 10px; color: var(--text-muted);" id="chartSubMeta">Molde + Descrição + Tempo</span>
         </div>
         <div class="chart-box">
@@ -857,7 +861,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 3: HISTÓRICO PRODUTO (COM FILTRO DE CORTE MÍNIMO DE PEÇAS)        -->
+  <!-- ABA 3: HISTÓRICO PRODUTO                                              -->
   <!-- ===================================================================== -->
   <div id="viewHistorico" class="view-section">
     <section class="filter-bar">
@@ -870,7 +874,7 @@
       <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 480px;" onchange="renderizarHistoricoProduto()"></select>
 
       <label for="histMinPecas">CORTE MÍN. (PÇS):</label>
-      <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()" title="Ignora semanas de baixo volume (setup/fim de OP) no gráfico">
+      <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()">
 
       <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas</span>
     </section>
@@ -911,7 +915,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 4: SAVINGS (SIMULADOR INDIVIDUAL + RANKING DE TODOS OS PRODUTOS)  -->
+  <!-- ABA 4: SAVINGS (SIMULADOR + RANKING GERAL DE TODOS OS PRODUTOS)       -->
   <!-- ===================================================================== -->
   <div id="viewSavings" class="view-section">
     <section class="filter-bar" style="justify-content: space-between;">
@@ -932,7 +936,6 @@
       <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
     </section>
 
-    <!-- SUB-ABA 4A: SIMULADOR INDIVIDUAL -->
     <div id="subViewSavSim" class="savings-subview active">
       <div class="savings-grid">
         <div class="panel" style="gap: 9px; overflow-y: auto;">
@@ -1044,7 +1047,6 @@
       </div>
     </div>
 
-    <!-- SUB-ABA 4B: RANKING DE SAVINGS DE TODOS OS PRODUTOS -->
     <div id="subViewSavRank" class="savings-subview">
       <section class="filter-bar">
         <label for="rankSavTipo">CENÁRIO:</label>
@@ -1091,11 +1093,11 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 5: PLANO DE AÇÃO (COLUNAS SEPARADAS: PADRÃO, LIDO E EFIC.)        -->
+  <!-- ABA 5: PLANO DE AÇÃO (R013)                                           -->
   <!-- ===================================================================== -->
   <div id="viewPlanos" class="view-section">
     <section class="filter-bar" id="barraAutoPlanos">
-      <span style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA:</span>
+      <span style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (R013):</span>
 
       <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
       <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
@@ -1114,7 +1116,7 @@
       <label for="regraResp">RESP.:</label>
       <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
 
-      <button class="btn-auto" onclick="gerarPlanosAutomaticos()">⚡ GERAR PLANOS</button>
+      <button class="btn-auto" onclick="gerarPlanosAutomaticos('R013')">⚡ GERAR PLANOS</button>
     </section>
 
     <section class="filter-bar" style="justify-content: space-between;">
@@ -1128,7 +1130,7 @@
           <option value="Concluído">CONCLUÍDO</option>
         </select>
       </div>
-      <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null)">+ NOVO PLANO</button>
+      <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'R013')">+ NOVO PLANO</button>
     </section>
 
     <div class="panel" style="flex:1;">
@@ -1158,15 +1160,177 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- ABA 6: PLANO DE PRODUÇÃO (.XLS × CICLOS × SAVINGS)                    -->
+  <!-- ===================================================================== -->
+  <div id="viewPcp" class="view-section">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">OPS PROGRAMADAS</span>
+        <span class="kpi-val" id="kpiPcpTotal" style="color: var(--accent);">0</span>
+        <span class="kpi-sub" id="kpiPcpLibPlan">LIB: 0 | PLAN: 0</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">SALDO TOTAL (PÇS)</span>
+        <span class="kpi-val" id="kpiPcpSaldo">0</span>
+        <span class="kpi-sub" id="kpiPcpPlanejado">Planejado: 0 pçs</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">OPS MAIS LENTAS QUE PCP</span>
+        <span class="kpi-val" id="kpiPcpLentas" style="color: var(--danger);">0</span>
+        <span class="kpi-sub">Ciclo Lido &gt; Ciclo PCP</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">SAVING NO SALDO (OPS LENTAS)</span>
+        <span class="kpi-val" id="kpiPcpSaving" style="color: #34d399;">R$ 0,00</span>
+        <span class="kpi-sub">Usando Cav + MOD + Taxa 2025</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">ALERTAS DE PCP</span>
+        <span class="kpi-val" id="kpiPcpAlertas" style="color: var(--warning);">0</span>
+        <span class="kpi-sub">Com observação registrada</span>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <label for="selectDataPlanoPcp">PLANO:</label>
+      <select id="selectDataPlanoPcp" class="filter-select" style="font-weight:700; color:var(--accent);" onchange="trocarPlanoPcpAtivo()"></select>
+
+      <label for="pcpFilterDataProg">DATA PROG.:</label>
+      <select id="pcpFilterDataProg" class="filter-select" onchange="renderizarTabelaPcp()">
+        <option value="">TODAS</option>
+      </select>
+
+      <label for="pcpFilterArea">ÁREA:</label>
+      <select id="pcpFilterArea" class="filter-select" onchange="renderizarTabelaPcp()">
+        <option value="">TODAS</option>
+      </select>
+
+      <label for="pcpFilterStatus">STATUS:</label>
+      <select id="pcpFilterStatus" class="filter-select" onchange="renderizarTabelaPcp()">
+        <option value="">TODOS</option>
+        <option value="LIB">LIB</option>
+        <option value="PLAN">PLAN</option>
+      </select>
+
+      <label for="pcpFilterDesvio">CICLO:</label>
+      <select id="pcpFilterDesvio" class="filter-select" onchange="renderizarTabelaPcp()">
+        <option value="">TODOS</option>
+        <option value="LENTO">REAL MAIS LENTO QUE PCP</option>
+        <option value="RAPIDO">REAL MAIS RÁPIDO QUE PCP</option>
+        <option value="CRITICO_OBS">COM OBSERVAÇÃO PCP</option>
+      </select>
+
+      <input type="text" id="pcpSearchBox" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarTabelaPcp()">
+
+      <button id="btnImportarPcpAdmin" class="upload-btn" onclick="document.getElementById('pcpXlsInput').click()">📂 PLANO (.XLS)</button>
+      <button class="btn-secondary" onclick="exportarPcpCSV()">⬇ CSV</button>
+    </section>
+
+    <div class="panel" style="flex:1;">
+      <div class="panel-header">
+        <span class="panel-title" id="pcpTableTitle">CRUZAMENTO: PLANO DE PRODUÇÃO × CICLOS × SAVINGS (0 OPS)</span>
+        <span style="font-size: 10px; color: var(--text-muted);">Clique nos cabeçalhos para ordenar</span>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="ordenarPcpPor('dataProg')">DATA</th>
+              <th onclick="ordenarPcpPor('area')">ÁREA</th>
+              <th onclick="ordenarPcpPor('maquina')">MÁQ.</th>
+              <th onclick="ordenarPcpPor('moldeFormatado')">MOLDE</th>
+              <th onclick="ordenarPcpPor('cliente')">CLIENTE</th>
+              <th onclick="ordenarPcpPor('codigoSap')">SAP</th>
+              <th onclick="ordenarPcpPor('op')">OP</th>
+              <th onclick="ordenarPcpPor('statusOp')">ST.</th>
+              <th onclick="ordenarPcpPor('saldoOp')">SALDO</th>
+              <th onclick="ordenarPcpPor('cav')">CAV</th>
+              <th onclick="ordenarPcpPor('mod')">MOD</th>
+              <th onclick="ordenarPcpPor('cicloPcp')">C. PCP</th>
+              <th onclick="ordenarPcpPor('cicloLidoReal')">C. LIDO</th>
+              <th onclick="ordenarPcpPor('desvioSeg')">DESVIO</th>
+              <th onclick="ordenarPcpPor('savingSaldoOp')">SAVING SALDO</th>
+              <th onclick="ordenarPcpPor('observacoes')">OBS.</th>
+              <th>AÇÕES</th>
+            </tr>
+          </thead>
+          <tbody id="pcpTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ABA 7: AÇÃO PCP (EXCLUSIVA DO PLANO DE PRODUÇÃO)                      -->
+  <!-- ===================================================================== -->
+  <div id="viewPlanosPcp" class="view-section">
+    <section class="filter-bar" id="barraAutoPlanosPcp">
+      <span style="font-size:10px; font-weight:700; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (PCP):</span>
+
+      <label for="regraPcpDesvioMin">DESVIO LENTO &gt; (S):</label>
+      <input type="number" id="regraPcpDesvioMin" class="num-input" value="1.5" min="0" step="0.5">
+
+      <label for="regraPcpApenasAlerta">CRITÉRIO:</label>
+      <select id="regraPcpApenasAlerta" class="filter-select">
+        <option value="DESVIO_OU_OBS">DESVIO DE CICLO OU ALERTA PCP</option>
+        <option value="APENAS_DESVIO">APENAS DESVIO DE CICLO</option>
+        <option value="APENAS_OBS">APENAS COM ALERTA PCP</option>
+      </select>
+
+      <label for="regraPcpResp">RESP.:</label>
+      <input type="text" id="regraPcpResp" class="filter-select" value="Engenharia / PCP" style="width: 145px;">
+
+      <button class="btn-auto" onclick="gerarPlanosAutomaticos('PCP')">⚡ GERAR AÇÕES PCP</button>
+    </section>
+
+    <section class="filter-bar" style="justify-content: space-between;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="panel-title">PLANOS DE AÇÃO EXCLUSIVOS — PLANO DE PRODUÇÃO (PCP)</span>
+        <select id="filtroStatusPlanoPcp" class="filter-select" onchange="renderizarTabelaPlanosPcp()">
+          <option value="">TODOS OS STATUS</option>
+          <option value="Pendente">PENDENTE</option>
+          <option value="Em Andamento">EM ANDAMENTO</option>
+          <option value="FTI Atualizada">FTI ATUALIZADA</option>
+          <option value="Concluído">CONCLUÍDO</option>
+        </select>
+      </div>
+      <button id="btnNovoPlanoPcpAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'PCP')">+ NOVA AÇÃO PCP</button>
+    </section>
+
+    <div class="panel" style="flex:1;">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>DATA</th>
+              <th>MÁQUINA</th>
+              <th>MOLDE</th>
+              <th>CLIENTE</th>
+              <th>PRODUTO (SAP)</th>
+              <th>CICLO PCP / REAL</th>
+              <th>CICLO ALVO</th>
+              <th>AÇÃO TÉCNICA / PCP</th>
+              <th>RESPONSÁVEL</th>
+              <th>PRAZO</th>
+              <th>STATUS</th>
+              <th class="col-admin-only">OPÇÕES</th>
+            </tr>
+          </thead>
+          <tbody id="planosPcpTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <script>
     if (window.ChartDataLabels) {
       Chart.register(ChartDataLabels);
     }
 
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKaPDsh4el6aHkmBxzNmJiWGzxXDCssTjmnkNqo7hdWJ8Pt2SKmimJNtT4-jZ3r-4AJA/exec';
-    const CUSTO_OP_HORA_FIXO = 39.09; // Taxa Hora Homem Injeção 2025
+    const CUSTO_OP_HORA_FIXO = 39.09;
 
-    // Tabela oficial HORA MÁQUINA TUTIPLAST 2025 (s/ Operador)
     const TABELA_TAXA_HORA_2025 = [
       { min: 20,   max: 65,   grupo: '20-65',   taxa: 89.79 },
       { min: 86,   max: 140,  grupo: '86-140',  taxa: 101.56 },
@@ -1194,36 +1358,24 @@
       const m = String(maqStr || '').match(/^(\d{2,4})/);
       if (!m) return { grupo: '450-485', taxa: 206.31 };
       const ton = parseInt(m[1], 10);
-
       const exato = TABELA_TAXA_HORA_2025.find(f => ton >= f.min && ton <= f.max);
       if (exato) return exato;
-
       const abaixo = TABELA_TAXA_HORA_2025.filter(f => f.min <= ton);
       if (abaixo.length > 0) return abaixo[abaixo.length - 1];
-
       return TABELA_TAXA_HORA_2025[0];
     }
 
-    /**
-     * Calcula o ganho mensal estimado (R$/mês) de um registro R013 (assume 1 cavidade / 1 op. quando não especificado no R013)
-     */
     function calcularSavingEstimadoItem(r) {
       const infoTaxa = obterTaxaHoraPorMaquina(r.maquina);
       const prodMensalEst = Math.round(r.pecasProd * 4.33);
       const cicloAnt = r.cicloLido > r.cicloPadrao ? r.cicloLido : r.cicloPadrao;
       const cicloNovo = r.cicloLido > r.cicloPadrao ? r.cicloPadrao : r.cicloLido;
-
       if (cicloAnt <= 0 || cicloNovo <= 0 || prodMensalEst <= 0) {
         return { grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, prodMensalEst: 0, horasDelta: 0, ganhoMensalEst: 0, ganhoAnualEst: 0 };
       }
-
       const prodHoraAnt = Math.trunc(3600 / cicloAnt) || 1;
       const prodHoraNovo = Math.trunc(3600 / cicloNovo) || 1;
-
-      const horasAnt = prodMensalEst / prodHoraAnt;
-      const horasNovo = prodMensalEst / prodHoraNovo;
-      const horasDelta = horasAnt - horasNovo;
-
+      const horasDelta = (prodMensalEst / prodHoraAnt) - (prodMensalEst / prodHoraNovo);
       const ganhoMensalEst = horasDelta * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO);
       return {
         grupo: infoTaxa.grupo,
@@ -1378,6 +1530,11 @@
     let allRecords = [];
     let allPeriodos = [];
     let allPlanos = [];
+    let allPlanosPcp = [];
+    let allPcpRecords = [];
+    let activePcpRecords = [];
+    let pcpFiltered = [];
+    let dataPlanoPcpAtiva = '';
     let activeRecords = [];
     let currentFiltered = [];
     let rankingSavingsData = [];
@@ -1385,6 +1542,8 @@
     let modoAtual = 'BELOW';
     let sortCol = 'ganhoMensalEst';
     let sortAsc = false;
+    let pcpSortCol = 'savingSaldoOp';
+    let pcpSortAsc = false;
     let chartGeral = null;
     let chartCliente = null;
     let chartHistorico = null;
@@ -1435,8 +1594,11 @@
       badge.innerText = isAdmin ? 'ADMIN' : 'VISUALIZADOR';
 
       document.getElementById('btnImportarAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btnImportarPcpAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('btnNovoPlanoAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
+      document.getElementById('btnNovoPlanoPcpAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('barraAutoPlanos').style.display = isAdmin ? 'flex' : 'none';
+      document.getElementById('barraAutoPlanosPcp').style.display = isAdmin ? 'flex' : 'none';
 
       document.querySelectorAll('.col-admin-only').forEach(el => {
         el.style.display = isAdmin ? '' : 'none';
@@ -1449,7 +1611,7 @@
 
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        const timeoutId = setTimeout(() => controller.abort(), 9500);
 
         const response = await fetch(APPS_SCRIPT_URL, {
           method: 'GET',
@@ -1463,13 +1625,18 @@
 
         if (res && res.sucesso) {
           allPlanos = res.planos || [];
+          allPlanosPcp = res.planosPcp || [];
+          allPcpRecords = res.planoProducao || [];
+
           renderizarTabelaPlanos();
+          renderizarTabelaPlanosPcp();
+          atualizarSeletorPlanosPcp();
 
           if (res.registros && res.registros.length > 0) {
             allRecords = res.registros.map(sanitizarRegistroSalvo);
             allPeriodos = res.periodos || [];
             atualizarSeletorPeriodos();
-          } else {
+          } else if (allPcpRecords.length === 0) {
             exibirTelaVazia();
           }
         } else {
@@ -1649,6 +1816,7 @@
       aplicarFiltros();
       renderizarAnaliseClientes();
       renderizarRankingSavings();
+      renderizarTabelaPcp();
     }
 
     function mudarAbaPrincipal(aba) {
@@ -1675,6 +1843,14 @@
         document.getElementById('navPlanos').classList.add('active');
         document.getElementById('viewPlanos').classList.add('active');
         renderizarTabelaPlanos();
+      } else if (aba === 'PCP') {
+        document.getElementById('navPcp').classList.add('active');
+        document.getElementById('viewPcp').classList.add('active');
+        renderizarTabelaPcp();
+      } else if (aba === 'PLANOS_PCP') {
+        document.getElementById('navPlanosPcp').classList.add('active');
+        document.getElementById('viewPlanosPcp').classList.add('active');
+        renderizarTabelaPlanosPcp();
       }
     }
 
@@ -1915,9 +2091,32 @@
       return n > 0 && n < 10 ? Number((n * 100).toFixed(2)) : Number(n.toFixed(2));
     }
 
+    function parseDataBrParaTimestamp(dataStr) {
+      const m = String(dataStr || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return 0;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+    }
+
+    function formatarDataExcelPcp(val) {
+      if (!val) return '-';
+      if (typeof val === 'number') {
+        const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+        const d = String(dt.getUTCDate()).padStart(2, '0');
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        return `${d}/${m}/${dt.getUTCFullYear()}`;
+      }
+      const s = String(val).trim();
+      const iso = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (iso) return `${iso[3]}/${iso[2]}/${iso[1]}`;
+      const br = s.match(/^(\d{2}\/\d{2}\/\d{4})/);
+      return br ? br[1] : s;
+    }
+
     function setModo(novoModo) {
       modoAtual = novoModo;
-      document.querySelectorAll('.btn-tab').forEach(b => b.className = 'btn-tab');
+      document.querySelectorAll('.btn-tab').forEach(b => {
+        if (['tabBelow','tabAbove','tabNoise','tabAll'].includes(b.id)) b.className = 'btn-tab';
+      });
 
       if (novoModo === 'BELOW') {
         document.getElementById('tabBelow').classList.add('active-danger');
@@ -2062,12 +2261,7 @@
         type: 'bar',
         data: {
           labels: labels,
-          datasets: [{
-            data: valores,
-            backgroundColor: cores,
-            borderRadius: 5,
-            barThickness: 20
-          }]
+          datasets: [{ data: valores, backgroundColor: cores, borderRadius: 5, barThickness: 20 }]
         },
         options: {
           indexAxis: 'y',
@@ -2136,8 +2330,7 @@
         mediaEfic: Number((g.somaEfic / g.total).toFixed(2))
       })).sort((a, b) => a.mediaEfic - b.mediaEfic);
 
-      const tbody = document.getElementById('clienteTableBody');
-      tbody.innerHTML = listaClientes.map(c => `
+      document.getElementById('clienteTableBody').innerHTML = listaClientes.map(c => `
         <tr>
           <td><strong>${c.cliente}</strong></td>
           <td>${c.total}</td>
@@ -2195,7 +2388,7 @@
     }
 
     // =========================================================================
-    // ABA 3: HISTÓRICO PRODUTO (COM CORTE MÍNIMO DE PEÇAS NO GRÁFICO)
+    // ABA 3: HISTÓRICO PRODUTO
     // =========================================================================
     function popularFiltrosHistorico() {
       const selCli = document.getElementById('histClienteSelect');
@@ -2243,8 +2436,7 @@
       document.getElementById('histSemanasInfo').innerText = `${serieFiltrada.length} de ${serieCompleta.length} semanas`;
       document.getElementById('histCorteInfo').innerText = `Semanas < ${minPecasHist} pçs ocultas`;
 
-      const tbody = document.getElementById('historicoTableBody');
-      tbody.innerHTML = serieFiltrada.map(r => `
+      document.getElementById('historicoTableBody').innerHTML = serieFiltrada.map(r => `
         <tr>
           <td><strong>${r.periodo}</strong></td>
           <td>${normalizarCodigoMaquina(r.maquina)}</td>
@@ -2298,7 +2490,7 @@
     }
 
     // =========================================================================
-    // ABA 4: SAVINGS (SIMULADOR + RANKING GERAL DE TODOS OS PRODUTOS)
+    // ABA 4: SAVINGS
     // =========================================================================
     function filtrarSelectSaving() {
       const termo = (document.getElementById('savSearchItem').value || '').toLowerCase().trim();
@@ -2333,6 +2525,27 @@
       const item = rankingSavingsData[idx];
       if (!item) return;
       preencherCamposSaving(item);
+      mudarSubAbaSaving('SIM');
+    }
+
+    function simularSavingByPcp(idx) {
+      const it = pcpFiltered[idx];
+      if (!it) return;
+      const maqNorm = normalizarCodigoMaquina(it.maquina);
+      const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
+      const tag = document.getElementById('savMaqTag');
+      tag.style.display = 'inline-block';
+      tag.innerText = `MÁQ.: ${maqNorm} • GRUPO ${infoTaxa.grupo}`;
+      document.getElementById('savCustoMaq').value = infoTaxa.taxa.toFixed(2);
+      document.getElementById('savCicloAnt').value = it.cicloLidoReal > 0 ? it.cicloLidoReal.toFixed(2) : it.cicloPcp.toFixed(2);
+      document.getElementById('savCicloNovo').value = it.cicloPcp.toFixed(2);
+      document.getElementById('savCavAnt').value = it.cav || 1;
+      document.getElementById('savCavNovo').value = it.cav || 1;
+      document.getElementById('savOpAnt').value = it.mod || 1;
+      document.getElementById('savOpNovo').value = it.mod || 1;
+      document.getElementById('savProdMensal').value = it.saldoOp || 1000;
+      calcularSavings();
+      mudarAbaPrincipal('SAVINGS');
       mudarSubAbaSaving('SIM');
     }
 
@@ -2456,18 +2669,8 @@
         data: {
           labels: ['CUSTO MÁQUINA / MÊS', 'CUSTO OPERADOR / MÊS', 'CUSTO TOTAL / MÊS'],
           datasets: [
-            {
-              label: `Antigo (${cicloAnt}s)`,
-              data: [custoMaqAnt, custoOpAnt, custoMaqAnt + custoOpAnt],
-              backgroundColor: 'rgba(244, 63, 94, 0.8)',
-              borderRadius: 5
-            },
-            {
-              label: `Novo (${cicloNovo}s)`,
-              data: [custoMaqNovo, custoOpNovo, custoMaqNovo + custoOpNovo],
-              backgroundColor: 'rgba(16, 185, 129, 0.8)',
-              borderRadius: 5
-            }
+            { label: `Antigo (${cicloAnt}s)`, data: [custoMaqAnt, custoOpAnt, custoMaqAnt + custoOpAnt], backgroundColor: 'rgba(244, 63, 94, 0.8)', borderRadius: 5 },
+            { label: `Novo (${cicloNovo}s)`, data: [custoMaqNovo, custoOpNovo, custoMaqNovo + custoOpNovo], backgroundColor: 'rgba(16, 185, 129, 0.8)', borderRadius: 5 }
           ]
         },
         options: {
@@ -2556,7 +2759,325 @@
     }
 
     // =========================================================================
-    // ABA 5: PLANO DE AÇÃO
+    // ABA 6: PLANO DE PRODUÇÃO (.XLS × CICLOS × SAVINGS)
+    // =========================================================================
+    function extrairPlanoProducaoXls(rows, fileName) {
+      let dataEmissao = '';
+      const fnMatch = fileName.match(/(\d{2})[\.\-\/](\d{2})[\.\-\/](\d{4})/);
+      if (fnMatch) dataEmissao = `${fnMatch[1]}/${fnMatch[2]}/${fnMatch[3]}`;
+
+      const itens = [];
+      const opsVistas = new Set();
+      let currArea = '';
+      let currMaq = '';
+
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        const c0 = String(r[0] || '').trim();
+        const c3 = String(r[3] || '').trim();
+
+        if (!dataEmissao && String(r[32] || '').includes('Emissão') && r[40]) {
+          dataEmissao = formatarDataExcelPcp(r[40]);
+        }
+
+        if (/^[ÁA]REA$/i.test(c0) && /^A\d$/i.test(c3)) {
+          currArea = c3.toUpperCase();
+          continue;
+        }
+
+        const mMaq = c0.match(/^\d+\s*-\s*F\s*(\d{3,4})\s*\/\s*(\d{1,2})/i);
+        if (mMaq) {
+          currMaq = normalizarCodigoMaquina(`${mMaq[1]}/${mMaq[2]}`);
+          continue;
+        }
+
+        const codigoSap = String(r[6] || '').trim();
+        if (/^\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}$/.test(codigoSap)) {
+          const op = String(r[23] || '').replace(/\.0$/, '').trim() || '-';
+          const chaveUnica = `${currMaq}|${op}|${codigoSap}`;
+          if (op !== '-' && opsVistas.has(chaveUnica)) continue;
+          if (op !== '-') opsVistas.add(chaveUnica);
+
+          const { moldeFormatado, cliente } = formatarMoldeECliente(String(r[4] || ''), codigoSap);
+
+          itens.push({
+            dataPlano: dataEmissao || new Date().toLocaleDateString('pt-BR'),
+            dataProg: formatarDataExcelPcp(r[0]),
+            area: currArea || '-',
+            maquina: currMaq || '-',
+            moldeFormatado: moldeFormatado,
+            cliente: cliente,
+            codigoSap: codigoSap,
+            descricao: String(r[15] || `ITEM ${codigoSap}`).trim(),
+            op: op,
+            statusOp: String(r[24] || '-').trim().toUpperCase(),
+            planejado: parseNumero(r[27]),
+            concluido: parseNumero(r[28]),
+            saldoOp: parseNumero(r[29]),
+            cicloPcp: parseSegundos(r[30]),
+            cav: parseNumero(r[32]) || 1,
+            mod: parseNumero(r[2]) || 1,
+            saldoHora: parseNumero(r[34]),
+            observacoes: String(r[37] || '').trim()
+          });
+        }
+      }
+
+      return {
+        dataEmissao: dataEmissao || new Date().toLocaleDateString('pt-BR'),
+        itens
+      };
+    }
+
+    async function handlePcpXlsSelect(event) {
+      if (userRole !== 'ADMIN') return;
+      const file = event.target.files[0];
+      if (!file) return;
+      event.target.value = '';
+
+      document.getElementById('loader').style.display = 'flex';
+      document.getElementById('loaderText').innerText = `IMPORTANDO PLANO (${file.name})...`;
+
+      try {
+        const buffer = await lerArquivoComoArrayBuffer(file);
+        const workbook = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '' });
+
+        const extraido = extrairPlanoProducaoXls(rows, file.name);
+        if (extraido.itens.length === 0) {
+          document.getElementById('loader').style.display = 'none';
+          alert('Nenhuma OP encontrada neste arquivo .xls.');
+          return;
+        }
+
+        allPcpRecords = allPcpRecords.filter(p => p.dataPlano !== extraido.dataEmissao).concat(extraido.itens);
+        atualizarSeletorPlanosPcp(extraido.dataEmissao);
+        document.getElementById('loader').style.display = 'none';
+
+        const badge = document.getElementById('syncBadge');
+        badge.style.display = 'inline-block';
+        badge.className = 'status-sync sync-saving';
+        badge.innerText = 'SALVANDO PCP...';
+
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            tipo: 'SALVAR_PLANO_PRODUCAO',
+            dataPlano: extraido.dataEmissao,
+            itens: extraido.itens
+          })
+        });
+        const resJson = await resp.json();
+        if (resJson && resJson.sucesso) {
+          badge.className = 'status-sync sync-ok';
+          badge.innerText = `✓ PCP SALVO (${extraido.itens.length} OPS)`;
+        }
+      } catch (err) {
+        document.getElementById('loader').style.display = 'none';
+        alert('Erro ao ler .xls do Plano de Produção: ' + err.message);
+      }
+    }
+
+    function atualizarSeletorPlanosPcp(dataPreferida) {
+      const sel = document.getElementById('selectDataPlanoPcp');
+      const datas = [...new Set(allPcpRecords.map(p => p.dataPlano))];
+      if (datas.length === 0) {
+        sel.innerHTML = '<option value="">NENHUM</option>';
+        activePcpRecords = [];
+        return;
+      }
+      sel.innerHTML = datas.map(d => `<option value="${d}">${d}</option>`).join('');
+      dataPlanoPcpAtiva = dataPreferida || datas[datas.length - 1];
+      sel.value = dataPlanoPcpAtiva;
+      trocarPlanoPcpAtivo();
+    }
+
+    function trocarPlanoPcpAtivo() {
+      dataPlanoPcpAtiva = document.getElementById('selectDataPlanoPcp').value;
+      activePcpRecords = allPcpRecords.filter(p => p.dataPlano === dataPlanoPcpAtiva);
+      popularFiltrosPcp();
+      renderizarTabelaPcp();
+    }
+
+    function popularFiltrosPcp() {
+      const selArea = document.getElementById('pcpFilterArea');
+      const selDataProg = document.getElementById('pcpFilterDataProg');
+
+      const areas = [...new Set(activePcpRecords.map(p => p.area))].sort();
+      const datasProg = [...new Set(activePcpRecords.map(p => p.dataProg).filter(d => d !== '-'))]
+        .sort((a, b) => parseDataBrParaTimestamp(a) - parseDataBrParaTimestamp(b));
+
+      selArea.innerHTML = `<option value="">TODAS (${areas.length})</option>` +
+        areas.map(a => `<option value="${a}">${a}</option>`).join('');
+
+      selDataProg.innerHTML = `<option value="">TODAS (${datasProg.length})</option>` +
+        datasProg.map(d => `<option value="${d}">${d}</option>`).join('');
+    }
+
+    function ordenarPcpPor(col) {
+      if (pcpSortCol === col) pcpSortAsc = !pcpSortAsc;
+      else {
+        pcpSortCol = col;
+        pcpSortAsc = ['dataProg', 'area', 'maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'op'].includes(col);
+      }
+      renderizarTabelaPcp();
+    }
+
+    function renderizarTabelaPcp() {
+      const titleEl = document.getElementById('pcpTableTitle');
+      if (activePcpRecords.length === 0) {
+        titleEl.innerText = 'CRUZAMENTO: PLANO DE PRODUÇÃO × CICLOS × SAVINGS (0 OPS)';
+        document.getElementById('pcpTableBody').innerHTML = '';
+        return;
+      }
+
+      const dataProgSel = document.getElementById('pcpFilterDataProg').value;
+      const areaSel = document.getElementById('pcpFilterArea').value;
+      const statusSel = document.getElementById('pcpFilterStatus').value;
+      const desvioSel = document.getElementById('pcpFilterDesvio').value;
+      const termo = document.getElementById('pcpSearchBox').value.toLowerCase().trim();
+
+      const enriquecidos = activePcpRecords.map(it => {
+        const match =
+          activeRecords.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina) ||
+          activeRecords.find(r => r.codigoSap === it.codigoSap);
+
+        const cicloLidoReal = match ? match.cicloLido : 0;
+        const desvioSeg = (cicloLidoReal > 0 && it.cicloPcp > 0)
+          ? Number((cicloLidoReal - it.cicloPcp).toFixed(3))
+          : 0;
+
+        const infoTaxa = obterTaxaHoraPorMaquina(it.maquina);
+        let savingSaldoOp = 0;
+
+        if (cicloLidoReal > 0 && it.cicloPcp > 0 && it.saldoOp > 0) {
+          const phPcp = Math.trunc((3600 / it.cicloPcp) * (it.cav || 1)) || 1;
+          const phReal = Math.trunc((3600 / cicloLidoReal) * (it.cav || 1)) || 1;
+          const horasDelta = (it.saldoOp / phReal) - (it.saldoOp / phPcp);
+          savingSaldoOp = Number((horasDelta * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (it.mod || 1))).toFixed(2));
+        }
+
+        return { ...it, cicloLidoReal, desvioSeg, savingSaldoOp };
+      });
+
+      // KPIs do PCP
+      const libCount = enriquecidos.filter(x => x.statusOp === 'LIB').length;
+      const planCount = enriquecidos.filter(x => x.statusOp === 'PLAN').length;
+      const totalSaldo = enriquecidos.reduce((a, x) => a + (x.saldoOp || 0), 0);
+      const totalPlan = enriquecidos.reduce((a, x) => a + (x.planejado || 0), 0);
+      const opsLentas = enriquecidos.filter(x => x.cicloLidoReal > 0 && x.desvioSeg > 0.2);
+      const somaSavingSaldo = opsLentas.reduce((a, x) => a + (x.savingSaldoOp > 0 ? x.savingSaldoOp : 0), 0);
+      const alertasCount = enriquecidos.filter(x => Boolean(x.observacoes)).length;
+
+      document.getElementById('kpiPcpTotal').innerText = enriquecidos.length;
+      document.getElementById('kpiPcpLibPlan').innerText = `LIB: ${libCount} | PLAN: ${planCount}`;
+      document.getElementById('kpiPcpSaldo').innerText = totalSaldo.toLocaleString('pt-BR');
+      document.getElementById('kpiPcpPlanejado').innerText = `Planejado: ${totalPlan.toLocaleString('pt-BR')} pçs`;
+      document.getElementById('kpiPcpLentas').innerText = opsLentas.length;
+      document.getElementById('kpiPcpSaving').innerText = fmtBRL(somaSavingSaldo);
+      document.getElementById('kpiPcpAlertas').innerText = alertasCount;
+
+      pcpFiltered = enriquecidos.filter(it => {
+        if (dataProgSel && it.dataProg !== dataProgSel) return false;
+        if (areaSel && it.area !== areaSel) return false;
+        if (statusSel && it.statusOp !== statusSel) return false;
+        if (desvioSel === 'LENTO' && !(it.cicloLidoReal > 0 && it.desvioSeg > 0.2)) return false;
+        if (desvioSel === 'RAPIDO' && !(it.cicloLidoReal > 0 && it.desvioSeg < -0.2)) return false;
+        if (desvioSel === 'CRITICO_OBS' && !it.observacoes) return false;
+
+        if (termo) {
+          const hit =
+            it.maquina.toLowerCase().includes(termo) ||
+            it.moldeFormatado.toLowerCase().includes(termo) ||
+            it.cliente.toLowerCase().includes(termo) ||
+            it.codigoSap.toLowerCase().includes(termo) ||
+            it.op.includes(termo) ||
+            it.dataProg.includes(termo) ||
+            it.observacoes.toLowerCase().includes(termo);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      pcpFiltered.sort((a, b) => {
+        if (pcpSortCol === 'dataProg') {
+          const tA = parseDataBrParaTimestamp(a.dataProg);
+          const tB = parseDataBrParaTimestamp(b.dataProg);
+          return pcpSortAsc ? tA - tB : tB - tA;
+        }
+        let vA = a[pcpSortCol], vB = b[pcpSortCol];
+        if (typeof vA === 'string') return pcpSortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+        return pcpSortAsc ? vA - vB : vB - vA;
+      });
+
+      titleEl.innerText = `CRUZAMENTO: PLANO DE PRODUÇÃO × CICLOS × SAVINGS (${pcpFiltered.length} DE ${activePcpRecords.length} OPS)`;
+
+      const isAdmin = userRole === 'ADMIN';
+      document.getElementById('pcpTableBody').innerHTML = pcpFiltered.map((it, idx) => {
+        let desvioHtml = '<span style="color:var(--text-muted)">-</span>';
+        if (it.cicloLidoReal > 0 && it.cicloPcp > 0) {
+          const cls = it.desvioSeg > 0.2 ? 'pill-danger' : (it.desvioSeg < -0.2 ? 'pill-ok' : 'pill-info');
+          const pref = it.desvioSeg > 0 ? '+' : '';
+          desvioHtml = `<span class="pill ${cls}">${pref}${it.desvioSeg.toFixed(2)}s</span>`;
+        }
+
+        const savColor = it.savingSaldoOp > 0 ? '#fbbf24' : (it.savingSaldoOp < 0 ? '#34d399' : '#94a3b8');
+        const savTxt = it.cicloLidoReal > 0 ? fmtBRL(Math.abs(it.savingSaldoOp)) : '-';
+        const obsBadge = it.observacoes
+          ? `<span class="pill pill-noise" title="${it.observacoes}">${it.observacoes.slice(0, 22)}</span>`
+          : '-';
+
+        return `
+          <tr>
+            <td><strong>${it.dataProg}</strong></td>
+            <td><strong>${it.area}</strong></td>
+            <td><strong>${it.maquina}</strong></td>
+            <td class="td-molde">${it.moldeFormatado}</td>
+            <td class="td-cliente">${it.cliente}</td>
+            <td class="td-sap">${it.codigoSap}</td>
+            <td><strong>${it.op}</strong></td>
+            <td><span class="pill ${it.statusOp === 'LIB' ? 'pill-ok' : 'pill-info'}">${it.statusOp}</span></td>
+            <td><strong>${it.saldoOp.toLocaleString('pt-BR')}</strong></td>
+            <td>${it.cav}</td>
+            <td>${it.mod}</td>
+            <td>${it.cicloPcp > 0 ? it.cicloPcp.toFixed(1) + 's' : '-'}</td>
+            <td>${it.cicloLidoReal > 0 ? it.cicloLidoReal.toFixed(2) + 's' : '-'}</td>
+            <td>${desvioHtml}</td>
+            <td style="color:${savColor}; font-weight:700;">${savTxt}</td>
+            <td>${obsBadge}</td>
+            <td style="display:flex; gap:4px;">
+              <button class="btn-saving-mini" onclick="simularSavingByPcp(${idx})" title="Simular no Savings">R$</button>
+              ${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">+ AÇÃO</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportarPcpCSV() {
+      if (!pcpFiltered.length) return alert('Nenhuma OP filtrada para exportar.');
+      const headers = ['Data_Plano', 'Data_Prog', 'Area', 'Maquina', 'Molde', 'Cliente', 'SAP', 'OP', 'Status', 'Saldo_OP', 'Cav', 'MOD', 'Ciclo_PCP', 'Ciclo_Lido', 'Desvio_s', 'Saving_Saldo_RS', 'Obs'];
+      const lines = pcpFiltered.map(it => [
+        `"${it.dataPlano}"`, `"${it.dataProg}"`, `"${it.area}"`, `"${it.maquina}"`,
+        `"${it.moldeFormatado}"`, `"${it.cliente}"`, `"${it.codigoSap}"`, `"${it.op}"`,
+        `"${it.statusOp}"`, it.saldoOp, it.cav, it.mod,
+        it.cicloPcp.toFixed(2).replace('.', ','), it.cicloLidoReal.toFixed(2).replace('.', ','),
+        it.desvioSeg.toFixed(2).replace('.', ','), it.savingSaldoOp.toFixed(2).replace('.', ','),
+        `"${(it.observacoes || '').replace(/"/g, '""')}"`
+      ].join(';'));
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...lines].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Plano_Producao_Ciclos_Savings_${dataPlanoPcpAtiva.replace(/\//g, '-')}.csv`;
+      link.click();
+    }
+
+    // =========================================================================
+    // ABAS 5 E 7: PLANOS DE AÇÃO (R013 E PCP SEPARADOS)
     // =========================================================================
     function extrairCiclosDoPlano(cicloAtualStr) {
       const s = String(cicloAtualStr || '');
@@ -2572,68 +3093,135 @@
       return { padrao, lido, eficNum, eficFmt };
     }
 
-    async function gerarPlanosAutomaticos() {
+    async function gerarPlanosAutomaticos(origem = 'R013') {
       if (userRole !== 'ADMIN') return;
       const hoje = new Date().toLocaleDateString('pt-BR');
-      const limAbaixo = parseFloat(document.getElementById('regraAbaixoDe').value) || 0;
-      const limAcima = parseFloat(document.getElementById('regraAcimaDe').value) || 999;
-      const minVol = parseInt(document.getElementById('regraMinPecas').value, 10) || 0;
-      const cliFiltro = document.getElementById('regraCliente').value;
-      const respPadrao = document.getElementById('regraResp').value.trim() || 'Engenharia de Processos';
 
-      if (activeRecords.length === 0) return alert('Nenhuma semana carregada.');
+      if (origem === 'R013') {
+        const limAbaixo = parseFloat(document.getElementById('regraAbaixoDe').value) || 0;
+        const limAcima = parseFloat(document.getElementById('regraAcimaDe').value) || 999;
+        const minVol = parseInt(document.getElementById('regraMinPecas').value, 10) || 0;
+        const cliFiltro = document.getElementById('regraCliente').value;
+        const respPadrao = document.getElementById('regraResp').value.trim() || 'Engenharia de Processos';
 
-      const candidatos = activeRecords.filter(r => {
-        if (r.pecasProd < minVol) return false;
-        if (cliFiltro && r.cliente !== cliFiltro) return false;
-        return (r.eficCiclo < limAbaixo) || (r.eficCiclo > limAcima);
-      });
+        if (activeRecords.length === 0) return alert('Nenhuma semana carregada.');
 
-      const chavesAbertas = new Set(
-        allPlanos.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento')
-          .map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`)
-      );
-
-      const novos = [];
-      candidatos.forEach(r => {
-        const maqNorm = normalizarCodigoMaquina(r.maquina);
-        const chave = `${maqNorm}|${r.codigoSap}`;
-        if (chavesAbertas.has(chave)) return;
-        chavesAbertas.add(chave);
-
-        const isLento = r.eficCiclo < 100;
-        const eficFmt = Number(r.eficCiclo).toFixed(2);
-        novos.push({
-          id: 'PA-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
-          dataCriacao: hoje,
-          maquina: maqNorm,
-          moldeFormatado: r.moldeFormatado,
-          cliente: r.cliente,
-          codigoSap: r.codigoSap,
-          descricao: r.descricao,
-          cicloAtual: `Padrão: ${r.cicloPadrao}s | Lido: ${r.cicloLido}s (${eficFmt}%)`,
-          cicloAlvo: isLento ? `${r.cicloPadrao}s` : `${r.cicloLido}s`,
-          acao: isLento
-            ? `[AUTO] Ciclo lento (${eficFmt}%). Auditar processo para atingir ${r.cicloPadrao}s.`
-            : `[AUTO] Ciclo > 100% (${eficFmt}%). Validar peça e atualizar FTI no SAP para ${r.cicloLido}s.`,
-          responsavel: respPadrao,
-          prazo: '',
-          status: 'Pendente'
+        const candidatos = activeRecords.filter(r => {
+          if (r.pecasProd < minVol) return false;
+          if (cliFiltro && r.cliente !== cliFiltro) return false;
+          return (r.eficCiclo < limAbaixo) || (r.eficCiclo > limAcima);
         });
-      });
 
-      if (novos.length === 0) return alert('Nenhum novo item fora da meta sem plano aberto.');
-      if (!confirm(`Gerar ${novos.length} planos automáticos?`)) return;
+        const chavesAbertas = new Set(
+          allPlanos.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento')
+            .map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`)
+        );
 
-      allPlanos = [...allPlanos, ...novos];
-      renderizarTabelaPlanos();
+        const novos = [];
+        candidatos.forEach(r => {
+          const maqNorm = normalizarCodigoMaquina(r.maquina);
+          const chave = `${maqNorm}|${r.codigoSap}`;
+          if (chavesAbertas.has(chave)) return;
+          chavesAbertas.add(chave);
 
-      await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ tipo: 'SALVAR_LOTE_PLANOS', planos: novos })
-      });
+          const isLento = r.eficCiclo < 100;
+          const eficFmt = Number(r.eficCiclo).toFixed(2);
+          novos.push({
+            id: 'PA-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
+            dataCriacao: hoje,
+            maquina: maqNorm,
+            moldeFormatado: r.moldeFormatado,
+            cliente: r.cliente,
+            codigoSap: r.codigoSap,
+            descricao: r.descricao,
+            cicloAtual: `Padrão: ${r.cicloPadrao}s | Lido: ${r.cicloLido}s (${eficFmt}%)`,
+            cicloAlvo: isLento ? `${r.cicloPadrao}s` : `${r.cicloLido}s`,
+            acao: isLento
+              ? `[AUTO] Ciclo lento (${eficFmt}%). Auditar processo para atingir ${r.cicloPadrao}s.`
+              : `[AUTO] Ciclo > 100% (${eficFmt}%). Validar peça e atualizar FTI no SAP para ${r.cicloLido}s.`,
+            responsavel: respPadrao,
+            prazo: '',
+            status: 'Pendente'
+          });
+        });
+
+        if (novos.length === 0) return alert('Nenhum novo item fora da meta sem plano aberto.');
+        if (!confirm(`Gerar ${novos.length} planos automáticos para o R013?`)) return;
+
+        allPlanos = [...allPlanos, ...novos];
+        renderizarTabelaPlanos();
+
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ tipo: 'SALVAR_LOTE_PLANOS', planos: novos })
+        });
+      } else {
+        const desvioMin = parseFloat(document.getElementById('regraPcpDesvioMin').value) || 0;
+        const criterio = document.getElementById('regraPcpApenasAlerta').value;
+        const respPadrao = document.getElementById('regraPcpResp').value.trim() || 'Engenharia / PCP';
+
+        if (activePcpRecords.length === 0) return alert('Importe um arquivo .xls do Plano de Produção primeiro.');
+
+        const chavesAbertas = new Set(
+          allPlanosPcp.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento')
+            .map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`)
+        );
+
+        const novos = [];
+        activePcpRecords.forEach(it => {
+          const matchR013 =
+            activeRecords.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina) ||
+            activeRecords.find(r => r.codigoSap === it.codigoSap);
+          const cicloReal = matchR013 ? matchR013.cicloLido : 0;
+          const desvio = (cicloReal > 0 && it.cicloPcp > 0) ? (cicloReal - it.cicloPcp) : 0;
+
+          const temDesvio = desvio > desvioMin;
+          const temObs = Boolean(it.observacoes);
+
+          let incluir = false;
+          if (criterio === 'DESVIO_OU_OBS') incluir = temDesvio || temObs;
+          else if (criterio === 'APENAS_DESVIO') incluir = temDesvio;
+          else if (criterio === 'APENAS_OBS') incluir = temObs;
+          if (!incluir) return;
+
+          const chave = `${it.maquina}|${it.codigoSap}`;
+          if (chavesAbertas.has(chave)) return;
+          chavesAbertas.add(chave);
+
+          novos.push({
+            id: 'PCP-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
+            dataCriacao: hoje,
+            maquina: it.maquina,
+            moldeFormatado: it.moldeFormatado,
+            cliente: it.cliente,
+            codigoSap: it.codigoSap,
+            descricao: it.descricao,
+            cicloAtual: `PCP: ${it.cicloPcp}s | Real: ${cicloReal || '-'}s (OP ${it.op})`,
+            cicloAlvo: `${it.cicloPcp}s`,
+            acao: temDesvio
+              ? `[AUTO PCP] Ciclo real +${desvio.toFixed(2)}s acima do programado (${it.cicloPcp}s). ${it.observacoes}`
+              : `[AUTO PCP] Alerta na programação (${it.observacoes}). Garantir estabilidade.`,
+            responsavel: respPadrao,
+            prazo: '',
+            status: 'Pendente'
+          });
+        });
+
+        if (novos.length === 0) return alert('Nenhum novo item crítico do PCP sem plano aberto.');
+        if (!confirm(`Gerar ${novos.length} planos de ação exclusivos para o PCP?`)) return;
+
+        allPlanosPcp = [...allPlanosPcp, ...novos];
+        renderizarTabelaPlanosPcp();
+
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ tipo: 'SALVAR_LOTE_PLANOS_PCP', planos: novos })
+        });
+      }
     }
 
     function abrirModalComItem(idx) {
@@ -2643,8 +3231,9 @@
       const eficFmt = Number(item.eficCiclo).toFixed(2);
       const maqNorm = normalizarCodigoMaquina(item.maquina);
 
-      document.getElementById('modalPlanoTitulo').innerText = 'NOVO PLANO DE AÇÃO — AJUSTE DE CICLO';
+      document.getElementById('modalPlanoTitulo').innerText = 'NOVO PLANO DE AÇÃO — AJUSTE DE CICLO (R013)';
       document.getElementById('paId').value = '';
+      document.getElementById('paDestino').value = 'R013';
       document.getElementById('paMaquina').value = maqNorm;
       document.getElementById('paMolde').value = item.moldeFormatado;
       document.getElementById('paCliente').value = item.cliente;
@@ -2660,10 +3249,33 @@
       document.getElementById('modalPlano').style.display = 'flex';
     }
 
-    function abrirModalPlano(planoEdit) {
+    function abrirModalComPcp(idx) {
       if (userRole !== 'ADMIN') return;
-      document.getElementById('modalPlanoTitulo').innerText = planoEdit ? 'EDITAR PLANO DE AÇÃO' : 'NOVO PLANO DE AÇÃO';
+      const it = pcpFiltered[idx];
+      if (!it) return;
+      document.getElementById('modalPlanoTitulo').innerText = 'NOVA AÇÃO EXCLUSIVA — PLANO DE PRODUÇÃO (PCP)';
+      document.getElementById('paId').value = '';
+      document.getElementById('paDestino').value = 'PCP';
+      document.getElementById('paMaquina').value = it.maquina;
+      document.getElementById('paMolde').value = it.moldeFormatado;
+      document.getElementById('paCliente').value = it.cliente;
+      document.getElementById('paMoldeCliente').value = `${it.moldeFormatado} — ${it.cliente}`;
+      document.getElementById('paSap').value = it.codigoSap;
+      document.getElementById('paDesc').value = it.descricao;
+      document.getElementById('paCicloAtual').value = `PCP: ${it.cicloPcp}s | Real: ${it.cicloLidoReal || '-'}s (OP ${it.op})`;
+      document.getElementById('paCicloAlvo').value = `${it.cicloPcp}s`;
+      document.getElementById('paAcao').value = it.observacoes ? `Prioridade PCP (${it.observacoes}): estabilizar ciclo.` : '';
+      document.getElementById('paResponsavel').value = '';
+      document.getElementById('paPrazo').value = '';
+      document.getElementById('paStatus').value = 'Pendente';
+      document.getElementById('modalPlano').style.display = 'flex';
+    }
+
+    function abrirModalPlano(planoEdit, destino = 'R013') {
+      if (userRole !== 'ADMIN') return;
+      document.getElementById('modalPlanoTitulo').innerText = planoEdit ? 'EDITAR PLANO DE AÇÃO' : `NOVO PLANO DE AÇÃO (${destino})`;
       document.getElementById('paId').value = planoEdit ? planoEdit.id : '';
+      document.getElementById('paDestino').value = destino;
       document.getElementById('paMaquina').value = planoEdit ? normalizarCodigoMaquina(planoEdit.maquina) : '';
       document.getElementById('paMolde').value = planoEdit ? planoEdit.moldeFormatado : '';
       document.getElementById('paCliente').value = planoEdit ? planoEdit.cliente : '';
@@ -2685,8 +3297,9 @@
 
     async function confirmarSalvarPlano() {
       if (userRole !== 'ADMIN') return;
+      const destino = document.getElementById('paDestino').value;
       const plano = {
-        id: document.getElementById('paId').value || 'PA-' + Date.now(),
+        id: document.getElementById('paId').value || (destino === 'PCP' ? 'PCP-' : 'PA-') + Date.now(),
         dataCriacao: new Date().toLocaleDateString('pt-BR'),
         maquina: normalizarCodigoMaquina(document.getElementById('paMaquina').value),
         moldeFormatado: document.getElementById('paMolde').value || document.getElementById('paMoldeCliente').value,
@@ -2701,8 +3314,13 @@
         status: document.getElementById('paStatus').value
       };
 
-      allPlanos = allPlanos.filter(p => p.id !== plano.id).concat([plano]);
-      renderizarTabelaPlanos();
+      if (destino === 'PCP') {
+        allPlanosPcp = allPlanosPcp.filter(p => p.id !== plano.id).concat([plano]);
+        renderizarTabelaPlanosPcp();
+      } else {
+        allPlanos = allPlanos.filter(p => p.id !== plano.id).concat([plano]);
+        renderizarTabelaPlanos();
+      }
       fecharModalPlano();
 
       try {
@@ -2710,23 +3328,35 @@
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ tipo: 'SALVAR_PLANO', plano: plano })
+          body: JSON.stringify({
+            tipo: destino === 'PCP' ? 'SALVAR_PLANO_PCP' : 'SALVAR_PLANO',
+            plano: plano
+          })
         });
       } catch (e) {}
     }
 
-    async function excluirPlano(id) {
+    async function excluirPlano(id, destino = 'R013') {
       if (userRole !== 'ADMIN') return;
       if (!confirm('Deseja excluir este plano de ação?')) return;
-      allPlanos = allPlanos.filter(p => p.id !== id);
-      renderizarTabelaPlanos();
+
+      if (destino === 'PCP') {
+        allPlanosPcp = allPlanosPcp.filter(p => p.id !== id);
+        renderizarTabelaPlanosPcp();
+      } else {
+        allPlanos = allPlanos.filter(p => p.id !== id);
+        renderizarTabelaPlanos();
+      }
 
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ tipo: 'EXCLUIR_PLANO', id: id })
+          body: JSON.stringify({
+            tipo: destino === 'PCP' ? 'EXCLUIR_PLANO_PCP' : 'EXCLUIR_PLANO',
+            id: id
+          })
         });
       } catch (e) {}
     }
@@ -2761,8 +3391,41 @@
             <td>${p.prazo || '-'}</td>
             <td><span class="pill ${badge}">${p.status.toUpperCase()}</span></td>
             <td style="display:${isAdmin ? '' : 'none'}">
-              <button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)})'>EDITAR</button>
-              <button class="btn-action-mini" style="color:#fb7185; border-color:#fb7185;" onclick="excluirPlano('${p.id}')">X</button>
+              <button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "R013")'>EDITAR</button>
+              <button class="btn-action-mini" style="color:#fb7185; border-color:#fb7185;" onclick="excluirPlano('${p.id}', 'R013')">X</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderizarTabelaPlanosPcp() {
+      document.getElementById('badgePlanosPcpCount').innerText = allPlanosPcp.length;
+      const isAdmin = userRole === 'ADMIN';
+      const filtro = document.getElementById('filtroStatusPlanoPcp').value;
+      const lista = filtro ? allPlanosPcp.filter(p => p.status === filtro) : allPlanosPcp;
+
+      document.getElementById('planosPcpTableBody').innerHTML = lista.map(p => {
+        let badge = 'pill-noise';
+        if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
+        else if (p.status === 'Pendente') badge = 'pill-danger';
+
+        return `
+          <tr>
+            <td>${p.dataCriacao}</td>
+            <td><strong>${normalizarCodigoMaquina(p.maquina)}</strong></td>
+            <td class="td-molde">${p.moldeFormatado}</td>
+            <td>${p.cliente}</td>
+            <td class="td-sap">${p.codigoSap}</td>
+            <td>${p.cicloAtual}</td>
+            <td><strong>${p.cicloAlvo}</strong></td>
+            <td class="td-desc" title="${p.acao}">${p.acao}</td>
+            <td>${p.responsavel}</td>
+            <td>${p.prazo || '-'}</td>
+            <td><span class="pill ${badge}">${p.status.toUpperCase()}</span></td>
+            <td style="display:${isAdmin ? '' : 'none'}">
+              <button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "PCP")'>EDITAR</button>
+              <button class="btn-action-mini" style="color:#fb7185; border-color:#fb7185;" onclick="excluirPlano('${p.id}', 'PCP')">X</button>
             </td>
           </tr>
         `;

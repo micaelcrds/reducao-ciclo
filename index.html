@@ -305,7 +305,7 @@
       background: var(--accent-soft);
       border: 1px solid #7dd3fc;
       color: #0369a1;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 5px;
       font-size: 9px;
       font-weight: 700;
@@ -319,7 +319,7 @@
       background: var(--success-soft);
       border: 1px solid #6ee7b7;
       color: #047857;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 5px;
       font-size: 9px;
       font-weight: 700;
@@ -333,7 +333,7 @@
       background: var(--danger-soft);
       border: 1px solid #fda4af;
       color: #be123c;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 5px;
       font-size: 9px;
       font-weight: 700;
@@ -342,6 +342,20 @@
       white-space: nowrap;
     }
     .btn-del-mini:hover { background: var(--danger); color: #ffffff; }
+
+    .btn-copy-mini {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+      text-transform: uppercase;
+    }
+    .btn-copy-mini:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 
     .top-section, .view-section {
       display: none;
@@ -358,34 +372,40 @@
       gap: 8px;
       flex-shrink: 0;
     }
+    .kpi-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .kpi-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 9px 13px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-sm);
     }
-    .kpi-label { font-size: 9.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .kpi-val { font-size: 20px; font-weight: 800; margin: 2px 0; color: var(--text-main); }
-    .kpi-sub { font-size: 10px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .kpi-label { font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi-val { font-size: 19px; font-weight: 800; margin: 2px 0; color: var(--text-main); }
+    .kpi-sub { font-size: 9.5px; color: var(--text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .filter-bar {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 11px;
+      padding: 6px 10px;
       flex-shrink: 0;
       flex-wrap: wrap;
       box-shadow: var(--shadow-sm);
       position: relative;
     }
-    .filter-bar label { font-size: 9.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+    .filter-bar label { font-size: 9px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; white-space: nowrap; }
     .filter-select, .search-input, .num-input {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -396,8 +416,8 @@
       outline: none;
     }
     .filter-select:focus, .search-input:focus, .num-input:focus { border-color: var(--accent); background: #fff; }
-    .num-input { width: 56px; text-align: center; font-weight: 700; }
-    .search-input { flex: 1; min-width: 130px; }
+    .num-input { width: 54px; text-align: center; font-weight: 700; }
+    .search-input { flex: 1; min-width: 120px; }
 
     .btn-group {
       display: flex;
@@ -425,7 +445,7 @@
 
     .main-grid {
       display: grid;
-      grid-template-columns: 38% 62%;
+      grid-template-columns: 36% 64%;
       gap: 9px;
       flex: 1;
       min-height: 0;
@@ -500,16 +520,22 @@
 
     .pill {
       display: inline-block;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 9px;
+      font-size: 8.5px;
       white-space: nowrap;
+      text-transform: uppercase;
     }
     .pill-danger { background: var(--danger-soft); color: #be123c; border: 1px solid #fda4af; }
     .pill-ok     { background: var(--success-soft); color: #047857; border: 1px solid #6ee7b7; }
     .pill-noise  { background: var(--warning-soft); color: #b45309; border: 1px solid #fcd34d; }
     .pill-info   { background: var(--accent-soft); color: #0369a1; border: 1px solid #7dd3fc; }
+    .pill-gray   { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+
+    .trend-up { color: #be123c; font-weight: 800; font-size: 10px; margin-left: 3px; }
+    .trend-down { color: #047857; font-weight: 800; font-size: 10px; margin-left: 3px; }
+    .trend-eq { color: #64748b; font-weight: 700; font-size: 10px; margin-left: 3px; }
 
     /* SELETOR DE COLUNAS (POPOVER) */
     .col-picker-wrap { position: relative; display: inline-block; }
@@ -523,7 +549,7 @@
       padding: 10px 12px;
       box-shadow: var(--shadow-md);
       z-index: 90;
-      min-width: 190px;
+      min-width: 195px;
       display: none;
       flex-direction: column;
       gap: 6px;
@@ -550,9 +576,6 @@
     .col-picker-item input { cursor: pointer; accent-color: var(--accent); }
 
     /* SAVINGS */
-    .savings-subview { display: none; flex-direction: column; flex: 1; min-height: 0; gap: 8px; }
-    .savings-subview.active { display: flex; }
-
     .savings-grid {
       display: grid;
       grid-template-columns: 35% 65%;
@@ -639,7 +662,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px 22px;
-      width: 480px;
+      width: 500px;
       max-width: 95vw;
       display: flex;
       flex-direction: column;
@@ -660,6 +683,19 @@
     }
     .form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--accent); }
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .detalhe-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .detalhe-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .detalhe-box .dlbl { font-size: 9px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .detalhe-box .dval { font-size: 14px; font-weight: 800; color: var(--text-main); }
 
     .drop-overlay, .loader-overlay {
       position: fixed;
@@ -692,10 +728,25 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .chk-row { width: 14px; height: 14px; cursor: pointer; accent-color: var(--accent); }
+    .toast-copy {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--text-main);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      z-index: 300;
+      display: none;
+      box-shadow: var(--shadow-md);
+    }
   </style>
 </head>
 <body>
 
+  <div id="toastCopy" class="toast-copy">Copiado!</div>
   <input type="file" id="fileInput" accept=".xls,.xlsx" multiple style="display:none" onchange="handleFileSelect(event)">
   <input type="file" id="pcpXlsInput" accept=".xls,.xlsx" style="display:none" onchange="handlePcpXlsSelect(event)">
 
@@ -734,6 +785,45 @@
       <p id="dropDesc" style="font-size:13px; color:var(--text-muted);">Selecione ou arraste <strong>um ou vários arquivos semanais</strong> de uma só vez para alimentar o histórico.</p>
       <div style="margin-top: 18px;" id="dropBtnArea">
         <span class="upload-btn" style="font-size:11px; padding:8px 16px;">SELECIONAR ARQUIVOS (.XLS)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALHES TÉCNICOS DO ITEM -->
+  <div id="modalDetalheItem" class="modal-backdrop" onclick="if(event.target===this) fecharModalDetalhe()">
+    <div class="modal-box">
+      <h3 id="detTitulo">DETALHES TÉCNICOS DO ITEM</h3>
+      <div id="detSub" style="font-size:11px; color:var(--text-muted); font-weight:600;"></div>
+      <div class="detalhe-grid">
+        <div class="detalhe-box">
+          <span class="dlbl">CICLO PADRÃO (FTI)</span>
+          <span class="dval" id="detPadrao" style="color:var(--accent);">--</span>
+        </div>
+        <div class="detalhe-box">
+          <span class="dlbl">CICLO LIDO (REAL)</span>
+          <span class="dval" id="detLido">--</span>
+        </div>
+        <div class="detalhe-box">
+          <span class="dlbl">CICLO PCP</span>
+          <span class="dval" id="detPcp">--</span>
+        </div>
+        <div class="detalhe-box">
+          <span class="dlbl">AJUSTE NECESSÁRIO</span>
+          <span class="dval" id="detDelta">--</span>
+        </div>
+        <div class="detalhe-box">
+          <span class="dlbl">PEÇAS / HORA PERDIDAS</span>
+          <span class="dval" id="detPcsHora">--</span>
+        </div>
+        <div class="detalhe-box">
+          <span class="dlbl">TENDÊNCIA SEMANAL</span>
+          <span class="dval" id="detTendencia">--</span>
+        </div>
+      </div>
+      <div id="detAcaoGuia" style="background:var(--accent-soft); border:1px solid #bae6fd; border-radius:8px; padding:9px 11px; font-size:11px; color:#0369a1; line-height:1.4;"></div>
+      <div id="detHistoricoAcoes" style="font-size:11px; color:var(--text-muted); max-height:130px; overflow:auto; border:1px solid var(--border-soft); border-radius:8px; padding:8px 10px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+        <button class="btn-secondary" onclick="fecharModalDetalhe()">FECHAR</button>
       </div>
     </div>
   </div>
@@ -777,6 +867,16 @@
         </div>
       </div>
       <div class="form-row">
+        <label>CAUSA / TIPO DE AÇÃO</label>
+        <select id="paCausa">
+          <option value="Ajuste de Processo">Ajuste de Processo</option>
+          <option value="Atualização de FTI (SAP)">Atualização de FTI (SAP)</option>
+          <option value="Manutenção de Molde">Manutenção de Molde</option>
+          <option value="Máquina / Periférico">Máquina / Periférico</option>
+          <option value="Matéria-Prima">Matéria-Prima</option>
+        </select>
+      </div>
+      <div class="form-row">
         <label>AÇÃO DE MELHORIA / AJUSTE TÉCNICO</label>
         <textarea id="paAcao" rows="2" placeholder="Descreva a ação técnica ou atualização de FTI..."></textarea>
       </div>
@@ -792,6 +892,7 @@
             <select id="paStatus">
               <option value="Pendente">Pendente</option>
               <option value="Em Andamento">Em Andamento</option>
+              <option value="Aguardando Manutenção">Aguardando Manutenção</option>
               <option value="FTI Atualizada">FTI Atualizada</option>
               <option value="Concluído">Concluído</option>
             </select>
@@ -835,15 +936,18 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MÓDULO 1: R013 / GERAL                                                -->
+  <!-- MÓDULO 1: R013 / GERAL (OPERACIONAL - AGORA)                          -->
   <!-- ===================================================================== -->
   <div id="topR013" class="top-section active">
-    <div class="sub-nav-bar">
-      <button class="sub-nav-btn active" id="navGeral" onclick="mudarSubR013('GERAL')">GERAL &amp; FOCO</button>
-      <button class="sub-nav-btn" id="navClientes" onclick="mudarSubR013('CLIENTES')">POR CLIENTE</button>
-      <button class="sub-nav-btn" id="navHistorico" onclick="mudarSubR013('HISTORICO')">HISTÓRICO</button>
-      <button class="sub-nav-btn" id="navSavings" onclick="mudarSubR013('SAVINGS')">SAVINGS</button>
-      <button class="sub-nav-btn" id="navPlanos" onclick="mudarSubR013('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
+    <div class="sub-nav-bar" style="justify-content:space-between;">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="sub-nav-btn active" id="navGeral" onclick="mudarSubR013('GERAL')">GERAL &amp; FOCO</button>
+        <button class="sub-nav-btn" id="navSavings" onclick="mudarSubR013('SAVINGS')">SAVINGS</button>
+        <button class="sub-nav-btn" id="navPlanos" onclick="mudarSubR013('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button id="btnModoTecnico" class="btn-secondary" onclick="toggleModoTecnico()" title="Alterna entre visão enxuta de chão de fábrica e visão completa">MODO TÉCNICO: OFF</button>
+      </div>
     </div>
 
     <!-- SUB 1.1: GERAL & FOCO -->
@@ -855,14 +959,14 @@
           <span class="kpi-sub" id="kpiPond">Ponderada: --%</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">ABAIXO DE 100% (CRÍTICO)</span>
+          <span class="kpi-label">ABAIXO DE 100% (AJUSTAR)</span>
           <span class="kpi-val" id="kpiAbaixoReais" style="color: var(--danger);">0</span>
           <span class="kpi-sub" id="kpiAbaixoSub">Ciclo lido mais lento</span>
         </div>
         <div class="kpi-card">
-          <span class="kpi-label">ACIMA DE 100% (ATUALIZAR FTI)</span>
+          <span class="kpi-label">REVISÃO FTI (&gt; 108%)</span>
           <span class="kpi-val" id="kpiAcimaReais" style="color: var(--success);">0</span>
-          <span class="kpi-sub">Ciclo mais rápido que padrão</span>
+          <span class="kpi-sub" id="kpiAcimaSub">Capacidade subestimada</span>
         </div>
         <div class="kpi-card">
           <span class="kpi-label">POTENCIAL PERDA / MÊS (&lt; 100%)</span>
@@ -885,6 +989,7 @@
         </div>
 
         <button class="btn-auto" onclick="ordenarPorImpactoFinanceiro()" title="Ordena do maior para o menor ganho mensal em R$">IMPACTO (R$)</button>
+        <button id="btnAgruparMaq" class="btn-secondary" onclick="toggleAgruparPorMaquina()" title="Agrupa as perdas por máquina">POR MÁQUINA</button>
 
         <label for="minPecas">CORTE:</label>
         <input type="number" id="minPecas" class="num-input" value="150" min="0" step="50" onchange="aplicarFiltros()">
@@ -899,7 +1004,7 @@
           <option value="">TODAS</option>
         </select>
 
-        <input type="text" id="searchBox" class="search-input" placeholder="Buscar molde, SAP, descrição..." onkeyup="aplicarFiltros()">
+        <input type="text" id="searchBox" class="search-input" placeholder="Buscar máquina, molde, SAP, descrição..." onkeyup="aplicarFiltros()">
 
         <div class="col-picker-wrap">
           <button class="btn-secondary" onclick="toggleMenuColunas('geral')">COLUNAS</button>
@@ -914,7 +1019,10 @@
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
-            <span style="font-size: 10px; color: var(--text-light);" id="chartSubMeta">Molde + Descrição + Tempo</span>
+            <div class="btn-group">
+              <button class="btn-tab active" id="btnChartProd" onclick="setModoGraficoGeral('PROD')">PRODUTO</button>
+              <button class="btn-tab" id="btnChartMaq" onclick="setModoGraficoGeral('MAQ')">MÁQUINA</button>
+            </div>
           </div>
           <div class="chart-box">
             <canvas id="cicloChart"></canvas>
@@ -924,7 +1032,7 @@
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title" id="tableTitle">DETALHAMENTO POR MÁQUINA / MOLDE</span>
-            <span style="font-size: 10px; color: var(--text-light);">Clique na coluna para ordenar</span>
+            <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
           </div>
           <div class="table-wrapper">
             <table>
@@ -936,7 +1044,313 @@
       </main>
     </div>
 
-    <!-- SUB 1.2: POR CLIENTE -->
+    <!-- SUB 1.2: SIMULADOR DE SAVINGS -->
+    <div id="viewSavings" class="view-section">
+      <section class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="panel-title">SIMULADOR DE SAVINGS INDIVIDUAL</span>
+          <label for="savSelectItem">CARREGAR:</label>
+          <select id="savSelectItem" class="filter-select" style="min-width: 240px; max-width: 310px;" onchange="carregarItemParaSaving(this.value)">
+            <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
+          </select>
+          <input type="text" id="savSearchItem" class="search-input" style="max-width: 240px;" placeholder="Filtrar SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
+        </div>
+        <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
+      </section>
+
+      <div class="savings-grid">
+        <div class="panel" style="gap: 9px; overflow-y: auto;">
+          <div class="panel-header" style="margin-bottom: 0;">
+            <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
+            <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
+          </div>
+
+          <div class="sav-group-card">
+            <div class="sav-group-title old">SITUAÇÃO ANTIGA (ATUAL)</div>
+            <div class="sav-row-3">
+              <div class="sav-field">
+                <label for="savCicloAnt">CICLO (S)</label>
+                <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCavAnt">CAVIDADES</label>
+                <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savOpAnt">OPERADORES</label>
+                <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+              </div>
+            </div>
+          </div>
+
+          <div class="sav-group-card">
+            <div class="sav-group-title new">SITUAÇÃO NOVA (MELHORIA)</div>
+            <div class="sav-row-3">
+              <div class="sav-field">
+                <label for="savCicloNovo">CICLO (S)</label>
+                <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCavNovo">CAVIDADES</label>
+                <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savOpNovo">OPERADORES</label>
+                <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+              </div>
+            </div>
+          </div>
+
+          <div class="sav-group-card">
+            <div class="sav-group-title">VOLUME E CUSTO</div>
+            <div class="sav-row-2">
+              <div class="sav-field">
+                <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
+                <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
+              </div>
+              <div class="sav-field">
+                <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
+                <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
+              </div>
+            </div>
+            <div class="sav-fixed-note">
+              Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
+              A <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina selecionada.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="gap: 9px;">
+          <div class="saving-kpi-row">
+            <div class="saving-kpi highlight">
+              <div class="lbl">GANHO TOTAL MENSAL</div>
+              <div class="val" id="resTotalMes">R$ 0,00</div>
+              <div class="sub">Máquina + Mão de Obra</div>
+            </div>
+            <div class="saving-kpi highlight">
+              <div class="lbl">GANHO TOTAL ANUAL</div>
+              <div class="val" id="resTotalAno">R$ 0,00</div>
+              <div class="sub">Projeção 12 meses</div>
+            </div>
+            <div class="saving-kpi">
+              <div class="lbl">GANHO MÁQUINA / MÊS</div>
+              <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
+              <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
+            </div>
+            <div class="saving-kpi">
+              <div class="lbl">DIAS LIBERADOS / ANO</div>
+              <div class="val" id="resDiasAno" style="color:var(--warning)">0,00 d</div>
+              <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
+            </div>
+          </div>
+
+          <div class="table-wrapper" style="flex: 0 0 auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>CENÁRIO</th>
+                  <th>PÇS / HORA</th>
+                  <th>PÇS / DIA (24H)</th>
+                  <th>HORAS / MÊS</th>
+                  <th>CUSTO MÁQ. / MÊS</th>
+                  <th>CUSTO OP. / MÊS</th>
+                  <th>CUSTO TOTAL / MÊS</th>
+                </tr>
+              </thead>
+              <tbody id="savingTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="chart-box">
+            <canvas id="savingChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 1.3: PLANO DE AÇÃO (R013) COM KPIS DE GOVERNANÇA -->
+    <div id="viewPlanos" class="view-section">
+      <section class="kpi-grid-4">
+        <div class="kpi-card">
+          <span class="kpi-label">% AÇÕES CONCLUÍDAS</span>
+          <span class="kpi-val" id="kpiPaPct" style="color:var(--accent);">0.00%</span>
+          <span class="kpi-sub" id="kpiPaCounts">0 de 0 ações</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">AÇÕES ATRASADAS</span>
+          <span class="kpi-val" id="kpiPaAtrasadas" style="color:var(--danger);">0</span>
+          <span class="kpi-sub">Prazo vencido e não concluído</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING CAPTURADO (R$/MÊS)</span>
+          <span class="kpi-val" id="kpiPaCapturado" style="color:var(--success);">R$ 0</span>
+          <span class="kpi-sub">Concluído ou FTI Atualizada</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING EM ABERTO (R$/MÊS)</span>
+          <span class="kpi-val" id="kpiPaAberto" style="color:var(--warning);">R$ 0</span>
+          <span class="kpi-sub">Pendente / Andamento / Manut.</span>
+        </div>
+      </section>
+
+      <section class="filter-bar" id="barraAutoPlanos">
+        <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (R013):</span>
+
+        <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
+        <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
+
+        <label for="regraAcimaDe">EFIC. &gt; (%):</label>
+        <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
+
+        <label for="regraDesvioMin">DESVIO LENTO &gt; (S):</label>
+        <input type="number" id="regraDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
+
+        <label for="regraMinPecas">VOL. MÍN.:</label>
+        <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
+
+        <label for="regraCliente">CLIENTE:</label>
+        <select id="regraCliente" class="filter-select">
+          <option value="">TODOS</option>
+        </select>
+
+        <label for="regraResp">RESP.:</label>
+        <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
+
+        <button class="btn-auto" onclick="gerarPlanosAutomaticos('R013')">GERAR PLANOS</button>
+      </section>
+
+      <section class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="panel-title">PLANOS DE AÇÃO (R013)</span>
+          <select id="filtroStatusPlano" class="filter-select" onchange="renderizarTabelaPlanos()">
+            <option value="">TODOS OS STATUS</option>
+            <option value="Pendente">PENDENTE</option>
+            <option value="Em Andamento">EM ANDAMENTO</option>
+            <option value="Aguardando Manutenção">AGUARDANDO MANUTENÇÃO</option>
+            <option value="FTI Atualizada">FTI ATUALIZADA</option>
+            <option value="Concluído">CONCLUÍDO</option>
+          </select>
+
+          <button id="btnDelSelR013" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('R013')">EXCLUIR SELECIONADOS (<span id="countSelR013">0</span>)</button>
+          <button id="btnLimparR013" class="btn-danger col-admin-only" onclick="limparTodasAcoes('R013')">LIMPAR TODAS AS AÇÕES</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="col-picker-wrap">
+            <button class="btn-secondary" onclick="toggleMenuColunas('planos')">COLUNAS</button>
+            <div class="col-picker-menu" id="menuColPlanos"></div>
+          </div>
+          <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'R013')">+ NOVO PLANO</button>
+        </div>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="table-wrapper">
+          <table>
+            <thead id="theadPlanos"></thead>
+            <tbody id="planosTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MÓDULO 2: CONSOLIDADO (ANALÍTICO - TEMPO)                             -->
+  <!-- ===================================================================== -->
+  <div id="topConsolidado" class="top-section">
+    <div class="sub-nav-bar">
+      <button class="sub-nav-btn active" id="navConsDet" onclick="mudarSubCons('DET')">DETALHAMENTO</button>
+      <button class="sub-nav-btn" id="navConsCli" onclick="mudarSubCons('CLIENTES')">POR CLIENTE</button>
+      <button class="sub-nav-btn" id="navConsHist" onclick="mudarSubCons('HISTORICO')">HISTÓRICO PRODUTO</button>
+      <button class="sub-nav-btn" id="navConsEvol" onclick="mudarSubCons('EVOLUCAO')">EVOLUÇÃO DA PLANTA</button>
+    </div>
+
+    <!-- SUB 2.1: DETALHAMENTO CONSOLIDADO -->
+    <div id="viewConsDet" class="view-section active">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">REGISTROS NO PERÍODO</span>
+          <span class="kpi-val" id="kpiConsTotal" style="color: var(--accent);">0</span>
+          <span class="kpi-sub" id="kpiConsSemanas">0 semanas incluídas</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">TOTAL PEÇAS PRODUZIDAS</span>
+          <span class="kpi-val" id="kpiConsPecas">0</span>
+          <span class="kpi-sub" id="kpiConsPecasSub">Soma do período</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">EFIC. MÉDIA PONDERADA</span>
+          <span class="kpi-val" id="kpiConsEfic" style="color: var(--accent);">--%</span>
+          <span class="kpi-sub">Ponderada por volume</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ITENS ABAIXO DE 100%</span>
+          <span class="kpi-val" id="kpiConsAbaixo" style="color: var(--danger);">0</span>
+          <span class="kpi-sub">Com volume &ge; corte</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING / PERDA ACUM.</span>
+          <span class="kpi-val" id="kpiConsPerda" style="color: var(--warning);">R$ 0</span>
+          <span class="kpi-sub">Impacto estimado no período</span>
+        </div>
+      </section>
+
+      <section class="filter-bar">
+        <label for="consPreset">PERÍODO:</label>
+        <select id="consPreset" class="filter-select" onchange="aplicarPresetConsolidado()">
+          <option value="TUDO">TUDO (DESDE O INÍCIO)</option>
+          <option value="SEMANA">ÚLTIMA SEMANA</option>
+          <option value="MES">ÚLTIMO MÊS (30D)</option>
+          <option value="TRIMESTRE">ÚLTIMO TRIMESTRE (90D)</option>
+          <option value="SEMESTRE">ÚLTIMO SEMESTRE (180D)</option>
+          <option value="ANO">ÚLTIMO ANO (365D)</option>
+          <option value="CUSTOM">PERSONALIZADO</option>
+        </select>
+
+        <span id="consCustomDates" style="display:none; align-items:center; gap:5px;">
+          <input type="date" id="consDataIni" class="filter-select" onchange="renderizarConsolidado()">
+          <span style="font-size:10px; color:var(--text-muted);">ATÉ</span>
+          <input type="date" id="consDataFim" class="filter-select" onchange="renderizarConsolidado()">
+        </span>
+
+        <label for="consMinPecas">CORTE:</label>
+        <input type="number" id="consMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarConsolidado()">
+
+        <label for="consCliente">CLIENTE:</label>
+        <select id="consCliente" class="filter-select" onchange="renderizarConsolidado()">
+          <option value="">TODOS</option>
+        </select>
+
+        <label for="consMaquina">MÁQ.:</label>
+        <select id="consMaquina" class="filter-select" onchange="renderizarConsolidado()">
+          <option value="">TODAS</option>
+        </select>
+
+        <input type="text" id="consSearchBox" class="search-input" placeholder="Buscar semana, molde, SAP, descrição..." onkeyup="renderizarConsolidado()">
+
+        <div class="col-picker-wrap">
+          <button class="btn-secondary" onclick="toggleMenuColunas('consolidado')">COLUNAS</button>
+          <div class="col-picker-menu" id="menuColConsolidado"></div>
+        </div>
+
+        <button class="btn-secondary" onclick="exportarConsolidadoCSV()">CSV</button>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <span class="panel-title" id="consTableTitle">HISTÓRICO CONSOLIDADO DE PRODUÇÃO (0 REGISTROS)</span>
+          <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead id="theadConsolidado"></thead>
+            <tbody id="consolidadoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 2.2: POR CLIENTE -->
     <div id="viewClientes" class="view-section">
       <div class="split-50">
         <div class="panel">
@@ -974,7 +1388,7 @@
       </div>
     </div>
 
-    <!-- SUB 1.3: HISTÓRICO PRODUTO -->
+    <!-- SUB 2.3: HISTÓRICO PRODUTO -->
     <div id="viewHistorico" class="view-section">
       <section class="filter-bar">
         <label for="histClienteSelect">CLIENTE:</label>
@@ -1026,339 +1440,27 @@
       </div>
     </div>
 
-    <!-- SUB 1.4: SAVINGS (R013) -->
-    <div id="viewSavings" class="view-section">
-      <section class="filter-bar" style="justify-content: space-between;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="btn-group">
-            <button class="btn-tab active" id="subSavSim" onclick="mudarSubAbaSaving('SIM')">SIMULADOR INDIVIDUAL</button>
-            <button class="btn-tab" id="subSavRank" onclick="mudarSubAbaSaving('RANK')">RANKING TODOS OS PRODUTOS (R$)</button>
-          </div>
-
-          <span id="savControlesSim" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-            <label for="savSelectItem">CARREGAR:</label>
-            <select id="savSelectItem" class="filter-select" style="min-width: 240px; max-width: 310px;" onchange="carregarItemParaSaving(this.value)">
-              <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
-            </select>
-            <input type="text" id="savSearchItem" class="search-input" style="max-width: 240px;" placeholder="Filtrar SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
-          </span>
-        </div>
-        <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
-      </section>
-
-      <div id="subViewSavSim" class="savings-subview active">
-        <div class="savings-grid">
-          <div class="panel" style="gap: 9px; overflow-y: auto;">
-            <div class="panel-header" style="margin-bottom: 0;">
-              <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
-              <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
-            </div>
-
-            <div class="sav-group-card">
-              <div class="sav-group-title old">SITUAÇÃO ANTIGA (ATUAL)</div>
-              <div class="sav-row-3">
-                <div class="sav-field">
-                  <label for="savCicloAnt">CICLO (S)</label>
-                  <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
-                </div>
-                <div class="sav-field">
-                  <label for="savCavAnt">CAVIDADES</label>
-                  <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
-                </div>
-                <div class="sav-field">
-                  <label for="savOpAnt">OPERADORES</label>
-                  <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
-                </div>
-              </div>
-            </div>
-
-            <div class="sav-group-card">
-              <div class="sav-group-title new">SITUAÇÃO NOVA (MELHORIA)</div>
-              <div class="sav-row-3">
-                <div class="sav-field">
-                  <label for="savCicloNovo">CICLO (S)</label>
-                  <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
-                </div>
-                <div class="sav-field">
-                  <label for="savCavNovo">CAVIDADES</label>
-                  <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
-                </div>
-                <div class="sav-field">
-                  <label for="savOpNovo">OPERADORES</label>
-                  <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
-                </div>
-              </div>
-            </div>
-
-            <div class="sav-group-card">
-              <div class="sav-group-title">VOLUME E CUSTO</div>
-              <div class="sav-row-2">
-                <div class="sav-field">
-                  <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
-                  <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
-                </div>
-                <div class="sav-field">
-                  <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
-                  <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
-                </div>
-              </div>
-              <div class="sav-fixed-note">
-                Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
-                A <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina selecionada.
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" style="gap: 9px;">
-            <div class="saving-kpi-row">
-              <div class="saving-kpi highlight">
-                <div class="lbl">GANHO TOTAL MENSAL</div>
-                <div class="val" id="resTotalMes">R$ 0,00</div>
-                <div class="sub">Máquina + Mão de Obra</div>
-              </div>
-              <div class="saving-kpi highlight">
-                <div class="lbl">GANHO TOTAL ANUAL</div>
-                <div class="val" id="resTotalAno">R$ 0,00</div>
-                <div class="sub">Projeção 12 meses</div>
-              </div>
-              <div class="saving-kpi">
-                <div class="lbl">GANHO MÁQUINA / MÊS</div>
-                <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
-                <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
-              </div>
-              <div class="saving-kpi">
-                <div class="lbl">DIAS LIBERADOS / ANO</div>
-                <div class="val" id="resDiasAno" style="color:var(--warning)">0,00 d</div>
-                <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
-              </div>
-            </div>
-
-            <div class="table-wrapper" style="flex: 0 0 auto;">
-              <table>
-                <thead>
-                  <tr>
-                    <th>CENÁRIO</th>
-                    <th>PÇS / HORA</th>
-                    <th>PÇS / DIA (24H)</th>
-                    <th>HORAS / MÊS</th>
-                    <th>CUSTO MÁQ. / MÊS</th>
-                    <th>CUSTO OP. / MÊS</th>
-                    <th>CUSTO TOTAL / MÊS</th>
-                  </tr>
-                </thead>
-                <tbody id="savingTableBody"></tbody>
-              </table>
-            </div>
-
-            <div class="chart-box">
-              <canvas id="savingChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="subViewSavRank" class="savings-subview">
-        <section class="filter-bar">
-          <label for="rankSavTipo">CENÁRIO:</label>
-          <select id="rankSavTipo" class="filter-select" onchange="renderizarRankingSavings()">
-            <option value="LENTO">PERDA ATUAL (ABAIXO DE 100%)</option>
-            <option value="TODOS">TODOS OS PRODUTOS DA BASE</option>
-          </select>
-
-          <label for="rankSavMinPecas">CORTE MÍN.:</label>
-          <input type="number" id="rankSavMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarRankingSavings()">
-
-          <input type="text" id="rankSavSearch" class="search-input" placeholder="Buscar máquina, molde, cliente ou SAP..." onkeyup="renderizarRankingSavings()">
-
-          <span id="rankSavResumoTotal" class="pill pill-ok" style="font-size:10px;">TOTAL: R$ 0,00/MÊS</span>
-          <button class="btn-secondary" onclick="exportarRankingSavingsCSV()">CSV</button>
-        </section>
-
-        <div class="panel" style="flex:1;">
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>MÁQUINA</th>
-                  <th>GRUPO / TAXA H</th>
-                  <th>MOLDE</th>
-                  <th>CLIENTE</th>
-                  <th>PRODUTO (SAP)</th>
-                  <th>DESCRIÇÃO</th>
-                  <th>C. PADRÃO</th>
-                  <th>C. LIDO</th>
-                  <th>PROD. MÊS EST.</th>
-                  <th>HORAS/MÊS</th>
-                  <th>GANHO MENSAL</th>
-                  <th>GANHO ANUAL</th>
-                  <th>SIMULAR</th>
-                </tr>
-              </thead>
-              <tbody id="rankSavingsTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUB 1.5: PLANO DE AÇÃO (R013) -->
-    <div id="viewPlanos" class="view-section">
-      <section class="filter-bar" id="barraAutoPlanos">
-        <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (R013):</span>
-
-        <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
-        <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
-
-        <label for="regraAcimaDe">EFIC. &gt; (%):</label>
-        <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
-
-        <label for="regraDesvioMin">DESVIO LENTO &gt; (S):</label>
-        <input type="number" id="regraDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
-
-        <label for="regraMinPecas">VOL. MÍN.:</label>
-        <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
-
-        <label for="regraCliente">CLIENTE:</label>
-        <select id="regraCliente" class="filter-select">
-          <option value="">TODOS</option>
-        </select>
-
-        <label for="regraResp">RESP.:</label>
-        <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
-
-        <button class="btn-auto" onclick="gerarPlanosAutomaticos('R013')">GERAR PLANOS</button>
-      </section>
-
-      <section class="filter-bar" style="justify-content: space-between;">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span class="panel-title">PLANOS DE AÇÃO (R013)</span>
-          <select id="filtroStatusPlano" class="filter-select" onchange="renderizarTabelaPlanos()">
-            <option value="">TODOS OS STATUS</option>
-            <option value="Pendente">PENDENTE</option>
-            <option value="Em Andamento">EM ANDAMENTO</option>
-            <option value="FTI Atualizada">FTI ATUALIZADA</option>
-            <option value="Concluído">CONCLUÍDO</option>
-          </select>
-
-          <button id="btnDelSelR013" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('R013')">EXCLUIR SELECIONADOS (<span id="countSelR013">0</span>)</button>
-          <button id="btnLimparR013" class="btn-danger col-admin-only" onclick="limparTodasAcoes('R013')">LIMPAR TODAS AS AÇÕES</button>
-        </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <div class="col-picker-wrap">
-            <button class="btn-secondary" onclick="toggleMenuColunas('planos')">COLUNAS</button>
-            <div class="col-picker-menu" id="menuColPlanos"></div>
-          </div>
-          <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'R013')">+ NOVO PLANO</button>
-        </div>
-      </section>
-
+    <!-- SUB 2.4: EVOLUÇÃO DA PLANTA -->
+    <div id="viewEvolucao" class="view-section">
       <div class="panel" style="flex:1;">
-        <div class="table-wrapper">
-          <table>
-            <thead id="theadPlanos"></thead>
-            <tbody id="planosTableBody"></tbody>
-          </table>
+        <div class="panel-header">
+          <span class="panel-title">EVOLUÇÃO SEMANAL DA EFICIÊNCIA DE CICLO DA PLANTA (R013)</span>
+          <span style="font-size: 10px; color: var(--text-light);">Eficiência Geral vs. Ponderada por Semana</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="evolucaoPlantaChart"></canvas>
         </div>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MÓDULO 2: CONSOLIDADO (TODO O HISTÓRICO PRODUZIDO)                    -->
-  <!-- ===================================================================== -->
-  <div id="topConsolidado" class="top-section">
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <span class="kpi-label">REGISTROS NO PERÍODO</span>
-        <span class="kpi-val" id="kpiConsTotal" style="color: var(--accent);">0</span>
-        <span class="kpi-sub" id="kpiConsSemanas">0 semanas incluídas</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">TOTAL PEÇAS PRODUZIDAS</span>
-        <span class="kpi-val" id="kpiConsPecas">0</span>
-        <span class="kpi-sub" id="kpiConsRefugo">Refugo: 0 pçs</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">EFIC. MÉDIA PONDERADA</span>
-        <span class="kpi-val" id="kpiConsEfic" style="color: var(--accent);">--%</span>
-        <span class="kpi-sub">Ponderada por volume</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">ITENS ABAIXO DE 100%</span>
-        <span class="kpi-val" id="kpiConsAbaixo" style="color: var(--danger);">0</span>
-        <span class="kpi-sub">Com volume &ge; corte</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">PERDA ESTIMADA ACUM.</span>
-        <span class="kpi-val" id="kpiConsPerda" style="color: var(--warning);">R$ 0</span>
-        <span class="kpi-sub">Impacto estimado no período</span>
-      </div>
-    </section>
-
-    <section class="filter-bar">
-      <label for="consPreset">PERÍODO:</label>
-      <select id="consPreset" class="filter-select" onchange="aplicarPresetConsolidado()">
-        <option value="TUDO">TUDO (DESDE O INÍCIO)</option>
-        <option value="SEMANA">ÚLTIMA SEMANA</option>
-        <option value="MES">ÚLTIMO MÊS (30D)</option>
-        <option value="TRIMESTRE">ÚLTIMO TRIMESTRE (90D)</option>
-        <option value="SEMESTRE">ÚLTIMO SEMESTRE (180D)</option>
-        <option value="ANO">ÚLTIMO ANO (365D)</option>
-        <option value="CUSTOM">PERSONALIZADO</option>
-      </select>
-
-      <span id="consCustomDates" style="display:none; align-items:center; gap:5px;">
-        <input type="date" id="consDataIni" class="filter-select" onchange="renderizarConsolidado()">
-        <span style="font-size:10px; color:var(--text-muted);">ATÉ</span>
-        <input type="date" id="consDataFim" class="filter-select" onchange="renderizarConsolidado()">
-      </span>
-
-      <label for="consMinPecas">CORTE:</label>
-      <input type="number" id="consMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarConsolidado()">
-
-      <label for="consCliente">CLIENTE:</label>
-      <select id="consCliente" class="filter-select" onchange="renderizarConsolidado()">
-        <option value="">TODOS</option>
-      </select>
-
-      <label for="consMaquina">MÁQ.:</label>
-      <select id="consMaquina" class="filter-select" onchange="renderizarConsolidado()">
-        <option value="">TODAS</option>
-      </select>
-
-      <input type="text" id="consSearchBox" class="search-input" placeholder="Buscar semana, molde, SAP, descrição..." onkeyup="renderizarConsolidado()">
-
-      <div class="col-picker-wrap">
-        <button class="btn-secondary" onclick="toggleMenuColunas('consolidado')">COLUNAS</button>
-        <div class="col-picker-menu" id="menuColConsolidado"></div>
-      </div>
-
-      <button class="btn-secondary" onclick="exportarConsolidadoCSV()">CSV</button>
-    </section>
-
-    <div class="panel" style="flex:1;">
-      <div class="panel-header">
-        <span class="panel-title" id="consTableTitle">HISTÓRICO CONSOLIDADO DE PRODUÇÃO (0 REGISTROS)</span>
-        <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
-      </div>
-      <div class="table-wrapper">
-        <table>
-          <thead id="theadConsolidado"></thead>
-          <tbody id="consolidadoTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MÓDULO 3: PLANO DE PRODUÇÃO (PCP)                                     -->
+  <!-- MÓDULO 3: PLANO DE PRODUÇÃO (PROGRAMAÇÃO - FUTURO)                    -->
   <!-- ===================================================================== -->
   <div id="topPcp" class="top-section">
     <div class="sub-nav-bar" style="justify-content: space-between;">
       <div style="display:flex; align-items:center; gap:6px;">
         <button class="sub-nav-btn active" id="navPcp" onclick="mudarSubPcp('PLANO')">PLANO DE PRODUÇÃO</button>
-        <button class="sub-nav-btn" id="navSavingsPcp" onclick="mudarSubPcp('SAVINGS_PCP')">SAVINGS PCP</button>
         <button class="sub-nav-btn" id="navPlanosPcp" onclick="mudarSubPcp('PLANOS_PCP')">AÇÃO PCP (<span id="badgePlanosPcpCount">0</span>)</button>
       </div>
 
@@ -1425,6 +1527,8 @@
           <option value="CRITICO_OBS">COM OBSERVAÇÃO PCP</option>
         </select>
 
+        <button class="btn-auto" onclick="ordenarPcpPorSaving()" title="Ordena do maior para o menor saving no saldo">ORDENAR SAVING (R$)</button>
+
         <input type="text" id="pcpSearchBox" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarTabelaPcp()">
 
         <div class="col-picker-wrap">
@@ -1449,60 +1553,31 @@
       </div>
     </div>
 
-    <!-- SUB 3.2: SAVINGS PCP (EXCLUSIVO DO PLANO SELECIONADO) -->
-    <div id="viewSavingsPcp" class="view-section">
-      <section class="filter-bar">
-        <label for="savPcpFiltroTipo">EXIBIR:</label>
-        <select id="savPcpFiltroTipo" class="filter-select" onchange="renderizarSavingsPcp()">
-          <option value="LENTAS">APENAS OPS MAIS LENTAS QUE PCP</option>
-          <option value="TODAS">TODAS AS OPS COM CICLO LIDO</option>
-        </select>
-
-        <label for="savPcpArea">ÁREA:</label>
-        <select id="savPcpArea" class="filter-select" onchange="renderizarSavingsPcp()">
-          <option value="">TODAS</option>
-        </select>
-
-        <input type="text" id="savPcpSearch" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarSavingsPcp()">
-
-        <span id="savPcpTotalBadge" class="pill pill-ok" style="font-size:10px;">TOTAL: R$ 0,00</span>
-        <button class="btn-secondary" onclick="exportarSavingsPcpCSV()">CSV</button>
+    <!-- SUB 3.2: AÇÃO PCP (COM KPIS DE GOVERNANÇA + FILTROS PADRONIZADOS) -->
+    <div id="viewPlanosPcp" class="view-section">
+      <section class="kpi-grid-4">
+        <div class="kpi-card">
+          <span class="kpi-label">% AÇÕES PCP CONCLUÍDAS</span>
+          <span class="kpi-val" id="kpiPcpPaPct" style="color:var(--accent);">0.00%</span>
+          <span class="kpi-sub" id="kpiPcpPaCounts">0 de 0 ações</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">AÇÕES ATRASADAS</span>
+          <span class="kpi-val" id="kpiPcpPaAtrasadas" style="color:var(--danger);">0</span>
+          <span class="kpi-sub">Prazo vencido e não concluído</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING CAPTURADO (SALDO)</span>
+          <span class="kpi-val" id="kpiPcpPaCapturado" style="color:var(--success);">R$ 0</span>
+          <span class="kpi-sub">Concluído ou FTI Atualizada</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING EM ABERTO (SALDO)</span>
+          <span class="kpi-val" id="kpiPcpPaAberto" style="color:var(--warning);">R$ 0</span>
+          <span class="kpi-sub">Pendente / Andamento / Manut.</span>
+        </div>
       </section>
 
-      <div class="panel" style="flex:1;">
-        <div class="panel-header">
-          <span class="panel-title" id="savPcpTitle">SAVINGS EXCLUSIVOS DO PLANO DE PRODUÇÃO</span>
-          <span style="font-size:10px; color:var(--text-light);">Calculado com Saldo OP + Cav + MOD + Taxa 2025</span>
-        </div>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>ÁREA</th>
-                <th>MÁQUINA</th>
-                <th>GRUPO / TAXA H</th>
-                <th>MOLDE</th>
-                <th>CLIENTE</th>
-                <th>OP</th>
-                <th>SALDO OP</th>
-                <th>CAV</th>
-                <th>MOD</th>
-                <th>C. PCP</th>
-                <th>C. REAL</th>
-                <th>DESVIO</th>
-                <th>SAVING SALDO</th>
-                <th>SIMULAR</th>
-              </tr>
-            </thead>
-            <tbody id="savPcpTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- SUB 3.3: AÇÃO PCP (MESMOS FILTROS DO PLANO AÇÃO) -->
-    <div id="viewPlanosPcp" class="view-section">
       <section class="filter-bar" id="barraAutoPlanosPcp">
         <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (PCP):</span>
 
@@ -1536,6 +1611,7 @@
             <option value="">TODOS OS STATUS</option>
             <option value="Pendente">PENDENTE</option>
             <option value="Em Andamento">EM ANDAMENTO</option>
+            <option value="Aguardando Manutenção">AGUARDANDO MANUTENÇÃO</option>
             <option value="FTI Atualizada">FTI ATUALIZADA</option>
             <option value="Concluído">CONCLUÍDO</option>
           </select>
@@ -1608,6 +1684,7 @@
         { key: 'eficCiclo', label: 'EFIC.', visible: true },
         { key: 'pecasProd', label: 'PÇS', visible: true },
         { key: 'ganhoMensalEst', label: 'R$/MÊS', visible: true },
+        { key: 'flags', label: 'STATUS / PCP', visible: true, noSort: true },
         { key: 'acoes', label: 'AÇÕES', visible: true, noSort: true }
       ],
       consolidado: [
@@ -1622,7 +1699,7 @@
         { key: 'deltaSeg', label: 'DELTA', visible: true },
         { key: 'eficCiclo', label: 'EFIC.', visible: true },
         { key: 'pecasProd', label: 'PÇS PROD.', visible: true },
-        { key: 'pecasRef', label: 'REFUGO', visible: true },
+        { key: 'ganhoMensalEst', label: 'SAVING/MÊS', visible: true },
         { key: 'oee', label: 'OEE', visible: true }
       ],
       pcp: [
@@ -1655,7 +1732,7 @@
         { key: 'efic', label: 'EFIC.', visible: true },
         { key: 'saving', label: 'SAVING/MÊS', visible: true },
         { key: 'cicloAlvo', label: 'ALVO', visible: true },
-        { key: 'acao', label: 'AÇÃO TÉCNICA', visible: true },
+        { key: 'acao', label: 'CAUSA / AÇÃO', visible: true },
         { key: 'responsavel', label: 'RESPONSÁVEL', visible: true },
         { key: 'prazo', label: 'PRAZO', visible: true },
         { key: 'status', label: 'STATUS', visible: true }
@@ -1671,148 +1748,12 @@
         { key: 'desvio', label: 'DESVIO', visible: true },
         { key: 'saving', label: 'SAVING SALDO', visible: true },
         { key: 'cicloAlvo', label: 'ALVO', visible: true },
-        { key: 'acao', label: 'AÇÃO TÉCNICA / PCP', visible: true },
+        { key: 'acao', label: 'CAUSA / AÇÃO PCP', visible: true },
         { key: 'responsavel', label: 'RESPONSÁVEL', visible: true },
         { key: 'prazo', label: 'PRAZO', visible: true },
         { key: 'status', label: 'STATUS', visible: true }
       ]
     };
-
-    function carregarPreferenciasColunas() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('tutiplast_col_prefs') || '{}');
-        Object.keys(COL_CONFIG).forEach(tbl => {
-          if (saved[tbl]) {
-            COL_CONFIG[tbl].forEach(c => {
-              if (typeof saved[tbl][c.key] === 'boolean') c.visible = saved[tbl][c.key];
-            });
-          }
-        });
-      } catch (e) {}
-    }
-
-    function salvarPreferenciasColunas() {
-      const out = {};
-      Object.keys(COL_CONFIG).forEach(tbl => {
-        out[tbl] = {};
-        COL_CONFIG[tbl].forEach(c => { out[tbl][c.key] = c.visible; });
-      });
-      localStorage.setItem('tutiplast_col_prefs', JSON.stringify(out));
-    }
-
-    function renderizarMenusColunas() {
-      const mapIds = {
-        geral: 'menuColGeral',
-        consolidado: 'menuColConsolidado',
-        pcp: 'menuColPcp',
-        planos: 'menuColPlanos',
-        planosPcp: 'menuColPlanosPcp'
-      };
-      Object.keys(mapIds).forEach(tbl => {
-        const el = document.getElementById(mapIds[tbl]);
-        if (!el) return;
-        el.innerHTML = `<div class="col-picker-title">EXIBIR COLUNAS</div>` +
-          COL_CONFIG[tbl].map(c => `
-            <label class="col-picker-item">
-              <input type="checkbox" ${c.visible ? 'checked' : ''} onchange="alternarColuna('${tbl}', '${c.key}', this.checked)">
-              <span>${c.label}</span>
-            </label>
-          `).join('');
-      });
-    }
-
-    function toggleMenuColunas(tbl) {
-      const mapIds = {
-        geral: 'menuColGeral',
-        consolidado: 'menuColConsolidado',
-        pcp: 'menuColPcp',
-        planos: 'menuColPlanos',
-        planosPcp: 'menuColPlanosPcp'
-      };
-      const targetId = mapIds[tbl];
-      document.querySelectorAll('.col-picker-menu').forEach(m => {
-        if (m.id === targetId) m.classList.toggle('open');
-        else m.classList.remove('open');
-      });
-    }
-
-    document.addEventListener('click', function(e) {
-      if (!e.target.closest('.col-picker-wrap')) {
-        document.querySelectorAll('.col-picker-menu').forEach(m => m.classList.remove('open'));
-      }
-    });
-
-    function alternarColuna(tbl, key, isChecked) {
-      const col = COL_CONFIG[tbl].find(c => c.key === key);
-      if (!col) return;
-      col.visible = isChecked;
-      salvarPreferenciasColunas();
-
-      if (tbl === 'geral') aplicarFiltros();
-      else if (tbl === 'consolidado') renderizarConsolidado();
-      else if (tbl === 'pcp') renderizarTabelaPcp();
-      else if (tbl === 'planos') renderizarTabelaPlanos();
-      else if (tbl === 'planosPcp') renderizarTabelaPlanosPcp();
-    }
-
-    const selectedPlanosR013 = new Set();
-    const selectedPlanosPCP = new Set();
-
-    function obterTaxaHoraPorMaquina(maqStr) {
-      const m = String(maqStr || '').match(/^(\d{2,4})/);
-      if (!m) return { grupo: '450-485', taxa: 206.31 };
-      const ton = parseInt(m[1], 10);
-      const exato = TABELA_TAXA_HORA_2025.find(f => ton >= f.min && ton <= f.max);
-      if (exato) return exato;
-      const abaixo = TABELA_TAXA_HORA_2025.filter(f => f.min <= ton);
-      if (abaixo.length > 0) return abaixo[abaixo.length - 1];
-      return TABELA_TAXA_HORA_2025[0];
-    }
-
-    function calcularSavingEstimadoItem(r) {
-      const infoTaxa = obterTaxaHoraPorMaquina(r.maquina);
-      const prodMensalEst = Math.round(r.pecasProd * 4.33);
-      const cicloAnt = r.cicloLido > r.cicloPadrao ? r.cicloLido : r.cicloPadrao;
-      const cicloNovo = r.cicloLido > r.cicloPadrao ? r.cicloPadrao : r.cicloLido;
-      if (cicloAnt <= 0 || cicloNovo <= 0 || prodMensalEst <= 0) {
-        return { grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, prodMensalEst: 0, horasDelta: 0, ganhoMensalEst: 0, ganhoAnualEst: 0 };
-      }
-      const prodHoraAnt = Math.trunc(3600 / cicloAnt) || 1;
-      const prodHoraNovo = Math.trunc(3600 / cicloNovo) || 1;
-      const horasDelta = (prodMensalEst / prodHoraAnt) - (prodMensalEst / prodHoraNovo);
-      const ganhoMensalEst = horasDelta * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO);
-      return {
-        grupo: infoTaxa.grupo,
-        taxa: infoTaxa.taxa,
-        prodMensalEst: prodMensalEst,
-        horasDelta: horasDelta,
-        ganhoMensalEst: Number(ganhoMensalEst.toFixed(2)),
-        ganhoAnualEst: Number((ganhoMensalEst * 12).toFixed(2))
-      };
-    }
-
-    function parseDataPeriodo(periodoStr) {
-      const m = String(periodoStr || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
-      if (!m) return 0;
-      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
-    }
-
-    function obterUltimosCiclosConhecidos() {
-      const mapa = {};
-      const ordenados = [...allRecords].sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
-      ordenados.forEach(r => {
-        const chave = `${normalizarCodigoMaquina(r.maquina)}|${r.codigoSap}`;
-        if (!mapa[chave] || r.pecasProd >= 50 || mapa[chave].pecasProd < 50) {
-          mapa[chave] = { ...r, ...calcularSavingEstimadoItem(r) };
-        }
-      });
-      return Object.values(mapa);
-    }
-
-    const CREDENCIAIS = [
-      { user: 'admin',   pass: 'tutiplast@2026', role: 'ADMIN' },
-      { user: 'tecnico', pass: 'tutiplast',      role: 'VIEWER' }
-    ];
 
     const DE_PARA_CLIENTES = {
       "000": "OBSOLETO / SEM MOLDE", "001": "TUTIPLAST", "002": "REFLECT", "003": "LA EMBALAGENS",
@@ -1887,7 +1828,7 @@
       "287": "ECOMIX MOAGEM TRATAMENTO", "288": "POSITIVO", "289": "SICHUAN XIANGCHENG INTELLIGENT",
       "290": "INSTITUTO 2D", "291": "SÓ FITAS EMBALAGENS", "292": "MP",
       "293": "ITP SYSTEMS CONECTORES", "294": "LOGIPLAS", "295": "ASSOCIACAO CULTURAL MOVIMENTO",
-"296": "ELGIN", "297": "2AE AEREO RODOVIARIO", "298": "CULLIGAN LATAM",
+      "296": "ELGIN", "297": "2AE AEREO RODOVIARIO", "298": "CULLIGAN LATAM",
       "300": "TUTIPLAST", "301": "HONDA TRADING", "302": "DARK COLOR",
       "303": "ALFAPRINT DERPAC GRAFICA", "304": "CASA OLEIRO MANAUS", "305": "PETR AM SOLUÇÕES",
       "306": "PST ELETRONICA", "307": "CAL-COMP", "308": "CMEI MADRE ANA",
@@ -1948,7 +1889,15 @@
       "952": "LUIZ CARLOS GROLLA", "8154": "TASIL ED PEÇAS"
     };
 
+    const CREDENCIAIS = [
+      { user: 'admin',   pass: 'tutiplast@2026', role: 'ADMIN' },
+      { user: 'tecnico', pass: 'tutiplast',      role: 'VIEWER' }
+    ];
+
     let userRole = null;
+    let modoTecnico = false;
+    let agruparPorMaquina = false;
+    let modoGraficoGeral = 'PROD';
     let allRecords = [];
     let allPeriodos = [];
     let allPlanos = [];
@@ -1956,12 +1905,10 @@
     let allPcpRecords = [];
     let activePcpRecords = [];
     let pcpFiltered = [];
-    let savPcpData = [];
     let consolidadoFiltered = [];
     let dataPlanoPcpAtiva = '';
     let activeRecords = [];
     let currentFiltered = [];
-    let rankingSavingsData = [];
     let periodoAtivo = VALOR_ULTIMO_CICLO;
     let modoAtual = 'BELOW';
     let sortCol = 'ganhoMensalEst';
@@ -1973,7 +1920,11 @@
     let chartGeral = null;
     let chartCliente = null;
     let chartHistorico = null;
+    let chartEvolucaoPlanta = null;
     let chartSaving = null;
+
+    const selectedPlanosR013 = new Set();
+    const selectedPlanosPCP = new Set();
 
     window.onload = function() {
       carregarPreferenciasColunas();
@@ -1986,17 +1937,186 @@
       calcularSavings();
     };
 
+    function copiarTexto(txt, label) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const t = document.getElementById('toastCopy');
+        t.innerText = `${label || 'Texto'} copiado: ${txt}`;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 1800);
+      });
+    }
+
+    function carregarPreferenciasColunas() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('tutiplast_col_prefs_v2') || '{}');
+        Object.keys(COL_CONFIG).forEach(tbl => {
+          if (saved[tbl]) {
+            COL_CONFIG[tbl].forEach(c => {
+              if (typeof saved[tbl][c.key] === 'boolean') c.visible = saved[tbl][c.key];
+            });
+          }
+        });
+      } catch (e) {}
+    }
+
+    function salvarPreferenciasColunas() {
+      const out = {};
+      Object.keys(COL_CONFIG).forEach(tbl => {
+        out[tbl] = {};
+        COL_CONFIG[tbl].forEach(c => { out[tbl][c.key] = c.visible; });
+      });
+      localStorage.setItem('tutiplast_col_prefs_v2', JSON.stringify(out));
+    }
+
+    function renderizarMenusColunas() {
+      const mapIds = {
+        geral: 'menuColGeral',
+        consolidado: 'menuColConsolidado',
+        pcp: 'menuColPcp',
+        planos: 'menuColPlanos',
+        planosPcp: 'menuColPlanosPcp'
+      };
+      Object.keys(mapIds).forEach(tbl => {
+        const el = document.getElementById(mapIds[tbl]);
+        if (!el) return;
+        el.innerHTML = `<div class="col-picker-title">EXIBIR COLUNAS</div>` +
+          COL_CONFIG[tbl].map(c => `
+            <label class="col-picker-item">
+              <input type="checkbox" ${c.visible ? 'checked' : ''} onchange="alternarColuna('${tbl}', '${c.key}', this.checked)">
+              <span>${c.label}</span>
+            </label>
+          `).join('');
+      });
+    }
+
+    function toggleMenuColunas(tbl) {
+      const mapIds = {
+        geral: 'menuColGeral',
+        consolidado: 'menuColConsolidado',
+        pcp: 'menuColPcp',
+        planos: 'menuColPlanos',
+        planosPcp: 'menuColPlanosPcp'
+      };
+      const targetId = mapIds[tbl];
+      document.querySelectorAll('.col-picker-menu').forEach(m => {
+        if (m.id === targetId) m.classList.toggle('open');
+        else m.classList.remove('open');
+      });
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.col-picker-wrap')) {
+        document.querySelectorAll('.col-picker-menu').forEach(m => m.classList.remove('open'));
+      }
+    });
+
+    function alternarColuna(tbl, key, isChecked) {
+      const col = COL_CONFIG[tbl].find(c => c.key === key);
+      if (!col) return;
+      col.visible = isChecked;
+      salvarPreferenciasColunas();
+      if (tbl === 'geral') aplicarFiltros();
+      else if (tbl === 'consolidado') renderizarConsolidado();
+      else if (tbl === 'pcp') renderizarTabelaPcp();
+      else if (tbl === 'planos') renderizarTabelaPlanos();
+      else if (tbl === 'planosPcp') renderizarTabelaPlanosPcp();
+    }
+
+    function toggleModoTecnico() {
+      modoTecnico = !modoTecnico;
+      const btn = document.getElementById('btnModoTecnico');
+      btn.innerText = modoTecnico ? 'MODO TÉCNICO: ON' : 'MODO TÉCNICO: OFF';
+      btn.className = modoTecnico ? 'upload-btn' : 'btn-secondary';
+      aplicarFiltros();
+    }
+
+    function toggleAgruparPorMaquina() {
+      agruparPorMaquina = !agruparPorMaquina;
+      const btn = document.getElementById('btnAgruparMaq');
+      btn.className = agruparPorMaquina ? 'upload-btn' : 'btn-secondary';
+      aplicarFiltros();
+    }
+
+    function setModoGraficoGeral(m) {
+      modoGraficoGeral = m;
+      document.getElementById('btnChartProd').classList.toggle('active', m === 'PROD');
+      document.getElementById('btnChartMaq').classList.toggle('active', m === 'MAQ');
+      renderizarGraficoGeral(currentFiltered);
+    }
+
+    function obterTaxaHoraPorMaquina(maqStr) {
+      const m = String(maqStr || '').match(/^(\d{2,4})/);
+      if (!m) return { grupo: '450-485', taxa: 206.31 };
+      const ton = parseInt(m[1], 10);
+      const exato = TABELA_TAXA_HORA_2025.find(f => ton >= f.min && ton <= f.max);
+      if (exato) return exato;
+      const abaixo = TABELA_TAXA_HORA_2025.filter(f => f.min <= ton);
+      if (abaixo.length > 0) return abaixo[abaixo.length - 1];
+      return TABELA_TAXA_HORA_2025[0];
+    }
+
+    function calcularSavingEstimadoItem(r) {
+      const infoTaxa = obterTaxaHoraPorMaquina(r.maquina);
+      const prodMensalEst = Math.round(r.pecasProd * 4.33);
+      const cicloAnt = r.cicloLido > r.cicloPadrao ? r.cicloLido : r.cicloPadrao;
+      const cicloNovo = r.cicloLido > r.cicloPadrao ? r.cicloPadrao : r.cicloLido;
+      if (cicloAnt <= 0 || cicloNovo <= 0 || prodMensalEst <= 0) {
+        return { grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, prodMensalEst: 0, horasDelta: 0, ganhoMensalEst: 0, ganhoAnualEst: 0 };
+      }
+      const prodHoraAnt = Math.trunc(3600 / cicloAnt) || 1;
+      const prodHoraNovo = Math.trunc(3600 / cicloNovo) || 1;
+      const horasDelta = (prodMensalEst / prodHoraAnt) - (prodMensalEst / prodHoraNovo);
+      const ganhoMensalEst = horasDelta * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO);
+      return {
+        grupo: infoTaxa.grupo,
+        taxa: infoTaxa.taxa,
+        prodMensalEst: prodMensalEst,
+        horasDelta: horasDelta,
+        ganhoMensalEst: Number(ganhoMensalEst.toFixed(2)),
+        ganhoAnualEst: Number((ganhoMensalEst * 12).toFixed(2))
+      };
+    }
+
+    function parseDataPeriodo(periodoStr) {
+      const m = String(periodoStr || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!m) return 0;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+    }
+
+    function obterTendenciaItem(maq, sap, cicloLidoAtual) {
+      const maqNorm = normalizarCodigoMaquina(maq);
+      const hist = allRecords
+        .filter(r => normalizarCodigoMaquina(r.maquina) === maqNorm && r.codigoSap === sap && r.pecasProd >= 50)
+        .sort((a, b) => parseDataPeriodo(b.periodo) - parseDataPeriodo(a.periodo));
+      if (hist.length < 2) return 'ESTAVEL';
+      const anterior = hist[1].cicloLido;
+      const diff = cicloLidoAtual - anterior;
+      if (diff > 0.5) return 'PIORANDO';
+      if (diff < -0.5) return 'MELHORANDO';
+      return 'ESTAVEL';
+    }
+
+    function obterUltimosCiclosConhecidos() {
+      const mapa = {};
+      const ordenados = [...allRecords].sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
+      ordenados.forEach(r => {
+        const chave = `${normalizarCodigoMaquina(r.maquina)}|${r.codigoSap}`;
+        if (!mapa[chave] || r.pecasProd >= 50 || mapa[chave].pecasProd < 50) {
+          mapa[chave] = { ...r, ...calcularSavingEstimadoItem(r) };
+        }
+      });
+      return Object.values(mapa);
+    }
+
     function realizarLogin(e) {
       e.preventDefault();
       const u = document.getElementById('loginUser').value.trim().toLowerCase();
       const p = document.getElementById('loginPass').value.trim();
-
       const conta = CREDENCIAIS.find(c => c.user === u && c.pass === p);
       if (!conta) {
         document.getElementById('loginError').style.display = 'block';
         return;
       }
-
       document.getElementById('loginError').style.display = 'none';
       if (document.getElementById('lembrarSessao').checked) {
         localStorage.setItem('tutiplast_ciclo_role', conta.role);
@@ -2015,7 +2135,6 @@
     function aplicarPerfilUsuario(role) {
       userRole = role;
       document.getElementById('loginScreen').style.display = 'none';
-
       const isAdmin = role === 'ADMIN';
       const badge = document.getElementById('roleBadge');
       badge.className = 'role-badge ' + (isAdmin ? 'role-admin' : 'role-viewer');
@@ -2028,6 +2147,12 @@
       document.getElementById('barraAutoPlanos').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('barraAutoPlanosPcp').style.display = isAdmin ? 'flex' : 'none';
 
+      // Para VIEWER, ativa Modo Técnico por padrão para leitura limpa no tablet
+      modoTecnico = !isAdmin;
+      const btnTec = document.getElementById('btnModoTecnico');
+      btnTec.innerText = modoTecnico ? 'MODO TÉCNICO: ON' : 'MODO TÉCNICO: OFF';
+      btnTec.className = modoTecnico ? 'upload-btn' : 'btn-secondary';
+
       document.querySelectorAll('.col-admin-only').forEach(el => {
         if (el.id === 'btnDelSelR013' || el.id === 'btnDelSelPCP') return;
         el.style.display = isAdmin ? '' : 'none';
@@ -2037,30 +2162,20 @@
     async function iniciarSincronizacao() {
       document.getElementById('loader').style.display = 'flex';
       document.getElementById('loaderText').innerText = 'SINCRONIZANDO BASE DE DADOS...';
-
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 9500);
-
-        const response = await fetch(APPS_SCRIPT_URL, {
-          method: 'GET',
-          redirect: 'follow',
-          signal: controller.signal
-        });
+        const response = await fetch(APPS_SCRIPT_URL, { method: 'GET', redirect: 'follow', signal: controller.signal });
         clearTimeout(timeoutId);
-
         const res = await response.json();
         document.getElementById('loader').style.display = 'none';
-
         if (res && res.sucesso) {
           allPlanos = res.planos || [];
           allPlanosPcp = res.planosPcp || [];
           allPcpRecords = res.planoProducao || [];
-
           renderizarTabelaPlanos();
           renderizarTabelaPlanosPcp();
           atualizarSeletorPlanosPcp();
-
           if (res.registros && res.registros.length > 0) {
             allRecords = res.registros.map(sanitizarRegistroSalvo);
             allPeriodos = res.periodos || [];
@@ -2124,114 +2239,69 @@
 
     async function processarLoteArquivos(fileList) {
       const arquivos = Array.from(fileList).filter(f => /\.(xls|xlsx)$/i.test(f.name));
-      if (arquivos.length === 0) {
-        alert('Selecione apenas arquivos .xls ou .xlsx.');
-        return;
-      }
-
+      if (arquivos.length === 0) { alert('Selecione apenas arquivos .xls ou .xlsx.'); return; }
       document.getElementById('dropOverlay').style.display = 'none';
       document.getElementById('loader').style.display = 'flex';
-
       const lotesParaEnviar = [];
-
       for (let idx = 0; idx < arquivos.length; idx++) {
         const file = arquivos[idx];
-        document.getElementById('loaderText').innerText =
-          `PROCESSANDO ARQUIVO ${idx + 1} DE ${arquivos.length}: ${file.name}...`;
-
+        document.getElementById('loaderText').innerText = `PROCESSANDO ARQUIVO ${idx + 1} DE ${arquivos.length}: ${file.name}...`;
         try {
           const buffer = await lerArquivoComoArrayBuffer(file);
-          const data = new Uint8Array(buffer);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: '' });
-
+          const workbook = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+          const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '' });
           const resultado = extrairRegistrosR013(rows);
           const meta = resultado.meta;
-          const periodo = meta.periodo || (`${file.name.replace(/\.(xls|xlsx)$/i, '')}`);
+          const periodo = meta.periodo || file.name.replace(/\.(xls|xlsx)$/i, '');
           meta.periodo = periodo;
           meta.nomeArquivo = file.name;
-
           const registrosSemana = resultado.registros.map(r => ({ ...r, periodo: periodo }));
-
           allRecords = allRecords.filter(r => r.periodo !== periodo).concat(registrosSemana);
           allPeriodos = allPeriodos.filter(p => p.periodo !== periodo).concat([{
-            periodo: periodo,
-            nomeArquivo: file.name,
-            horario: meta.horario,
-            geradoEm: meta.geradoEm,
-            salvoEm: 'Agora',
-            eficCicloGeral: meta.eficCicloGeral,
-            eficCicloPond: meta.eficCicloPond,
-            cicloPadraoGeral: meta.cicloPadraoGeral,
-            cicloLidoGeral: meta.cicloLidoGeral
+            periodo: periodo, nomeArquivo: file.name, horario: meta.horario, geradoEm: meta.geradoEm,
+            salvoEm: 'Agora', eficCicloGeral: meta.eficCicloGeral, eficCicloPond: meta.eficCicloPond,
+            cicloPadraoGeral: meta.cicloPadraoGeral, cicloLidoGeral: meta.cicloLidoGeral
           }]);
-
           lotesParaEnviar.push({ nomeArquivo: file.name, meta: meta, registros: registrosSemana });
         } catch (err) {
           console.error(`Erro no arquivo ${file.name}:`, err);
         }
       }
-
       document.getElementById('loader').style.display = 'none';
-      if (lotesParaEnviar.length === 0) {
-        alert('Não foi possível extrair dados válidos.');
-        return;
-      }
-
+      if (lotesParaEnviar.length === 0) { alert('Não foi possível extrair dados válidos.'); return; }
       atualizarSeletorPeriodos(VALOR_ULTIMO_CICLO);
       popularFiltrosConsolidado();
       renderizarConsolidado();
-
       const badge = document.getElementById('syncBadge');
       badge.style.display = 'inline-block';
       badge.className = 'status-sync sync-saving';
       badge.innerText = `SALVANDO (${lotesParaEnviar.length})...`;
-
       try {
         const resp = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ tipo: 'UPLOAD_LOTE_R013', lotes: lotesParaEnviar })
         });
         const resJson = await resp.json();
-        if (resJson && resJson.sucesso) {
-          badge.className = 'status-sync sync-ok';
-          badge.innerText = `SALVO (${resJson.salvoEm})`;
-        } else {
-          badge.innerText = 'ERRO AO SALVAR';
-        }
-      } catch (postErr) {
-        badge.innerText = 'ERRO DE CONEXÃO';
-      }
+        if (resJson && resJson.sucesso) { badge.className = 'status-sync sync-ok'; badge.innerText = `SALVO (${resJson.salvoEm})`; }
+        else { badge.innerText = 'ERRO AO SALVAR'; }
+      } catch (postErr) { badge.innerText = 'ERRO DE CONEXÃO'; }
     }
 
     function atualizarSeletorPeriodos(periodoPreferido) {
       const sel = document.getElementById('selectPeriodo');
-      const listaPeriodos = allPeriodos.length > 0
-        ? allPeriodos.map(p => p.periodo)
-        : [...new Set(allRecords.map(r => r.periodo))];
-
-      sel.innerHTML = `<option value="${VALOR_ULTIMO_CICLO}">ÚLTIMO CICLO ATUAL</option>` +
-        listaPeriodos.map(p => `<option value="${p}">${p}</option>`).join('');
+      const listaPeriodos = allPeriodos.length > 0 ? allPeriodos.map(p => p.periodo) : [...new Set(allRecords.map(r => r.periodo))];
+      sel.innerHTML = `<option value="${VALOR_ULTIMO_CICLO}">ÚLTIMO CICLO ATUAL</option>` + listaPeriodos.map(p => `<option value="${p}">${p}</option>`).join('');
       periodoAtivo = periodoPreferido || VALOR_ULTIMO_CICLO;
       sel.value = periodoAtivo;
-
       trocarPeriodoAtivo();
       popularFiltrosHistorico();
     }
 
     function trocarPeriodoAtivo() {
       periodoAtivo = document.getElementById('selectPeriodo').value;
-
-      if (periodoAtivo === VALOR_ULTIMO_CICLO) {
-        activeRecords = obterUltimosCiclosConhecidos();
-      } else {
-        activeRecords = allRecords
-          .filter(r => r.periodo === periodoAtivo)
-          .map(r => ({ ...r, ...calcularSavingEstimadoItem(r) }));
-      }
+      activeRecords = periodoAtivo === VALOR_ULTIMO_CICLO
+        ? obterUltimosCiclosConhecidos()
+        : allRecords.filter(r => r.periodo === periodoAtivo).map(r => ({ ...r, ...calcularSavingEstimadoItem(r) }));
 
       const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
       if (metaSemana.salvoEm) {
@@ -2240,14 +2310,11 @@
         badge.className = 'status-sync sync-ok';
         badge.innerText = `SALVO (${metaSemana.salvoEm})`;
       }
-
       popularFiltrosSelect(activeRecords);
       filtrarSelectSaving();
       aplicarFiltros();
       renderizarAnaliseClientes();
-      renderizarRankingSavings();
       renderizarTabelaPcp();
-      renderizarSavingsPcp();
       renderizarTabelaPlanos();
       renderizarTabelaPlanosPcp();
     }
@@ -2255,7 +2322,6 @@
     function mudarAbaTopo(aba) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.top-section').forEach(s => s.classList.remove('active'));
-
       if (aba === 'R013') {
         document.getElementById('navTopR013').classList.add('active');
         document.getElementById('topR013').classList.add('active');
@@ -2263,35 +2329,25 @@
         document.getElementById('navTopConsolidado').classList.add('active');
         document.getElementById('topConsolidado').classList.add('active');
         renderizarConsolidado();
+        renderizarAnaliseClientes();
       } else if (aba === 'PCP') {
         document.getElementById('navTopPcp').classList.add('active');
         document.getElementById('topPcp').classList.add('active');
         renderizarTabelaPcp();
-        renderizarSavingsPcp();
         renderizarTabelaPlanosPcp();
       }
     }
 
     function mudarSubR013(sub) {
-      ['navGeral','navClientes','navHistorico','navSavings','navPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
-      ['viewGeral','viewClientes','viewHistorico','viewSavings','viewPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
-
+      ['navGeral','navSavings','navPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewGeral','viewSavings','viewPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
       if (sub === 'GERAL') {
         document.getElementById('navGeral').classList.add('active');
         document.getElementById('viewGeral').classList.add('active');
-      } else if (sub === 'CLIENTES') {
-        document.getElementById('navClientes').classList.add('active');
-        document.getElementById('viewClientes').classList.add('active');
-        renderizarAnaliseClientes();
-      } else if (sub === 'HISTORICO') {
-        document.getElementById('navHistorico').classList.add('active');
-        document.getElementById('viewHistorico').classList.add('active');
-        renderizarHistoricoProduto();
       } else if (sub === 'SAVINGS') {
         document.getElementById('navSavings').classList.add('active');
         document.getElementById('viewSavings').classList.add('active');
         calcularSavings();
-        renderizarRankingSavings();
       } else if (sub === 'PLANOS') {
         document.getElementById('navPlanos').classList.add('active');
         document.getElementById('viewPlanos').classList.add('active');
@@ -2299,33 +2355,40 @@
       }
     }
 
-    function mudarSubPcp(sub) {
-      ['navPcp','navSavingsPcp','navPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
-      ['viewPcp','viewSavingsPcp','viewPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
+    function mudarSubCons(sub) {
+      ['navConsDet','navConsCli','navConsHist','navConsEvol'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewConsDet','viewClientes','viewHistorico','viewEvolucao'].forEach(id => document.getElementById(id).classList.remove('active'));
+      if (sub === 'DET') {
+        document.getElementById('navConsDet').classList.add('active');
+        document.getElementById('viewConsDet').classList.add('active');
+        renderizarConsolidado();
+      } else if (sub === 'CLIENTES') {
+        document.getElementById('navConsCli').classList.add('active');
+        document.getElementById('viewClientes').classList.add('active');
+        renderizarAnaliseClientes();
+      } else if (sub === 'HISTORICO') {
+        document.getElementById('navConsHist').classList.add('active');
+        document.getElementById('viewHistorico').classList.add('active');
+        renderizarHistoricoProduto();
+      } else if (sub === 'EVOLUCAO') {
+        document.getElementById('navConsEvol').classList.add('active');
+        document.getElementById('viewEvolucao').classList.add('active');
+        renderizarEvolucaoPlanta();
+      }
+    }
 
+    function mudarSubPcp(sub) {
+      ['navPcp','navPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewPcp','viewPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
       if (sub === 'PLANO') {
         document.getElementById('navPcp').classList.add('active');
         document.getElementById('viewPcp').classList.add('active');
         renderizarTabelaPcp();
-      } else if (sub === 'SAVINGS_PCP') {
-        document.getElementById('navSavingsPcp').classList.add('active');
-        document.getElementById('viewSavingsPcp').classList.add('active');
-        renderizarSavingsPcp();
       } else if (sub === 'PLANOS_PCP') {
         document.getElementById('navPlanosPcp').classList.add('active');
         document.getElementById('viewPlanosPcp').classList.add('active');
         renderizarTabelaPlanosPcp();
       }
-    }
-
-    function mudarSubAbaSaving(sub) {
-      document.getElementById('subSavSim').classList.toggle('active', sub === 'SIM');
-      document.getElementById('subSavRank').classList.toggle('active', sub === 'RANK');
-      document.getElementById('subViewSavSim').classList.toggle('active', sub === 'SIM');
-      document.getElementById('subViewSavRank').classList.toggle('active', sub === 'RANK');
-      document.getElementById('savControlesSim').style.display = sub === 'SIM' ? 'inline-flex' : 'none';
-      document.getElementById('btnResetSav').style.display = sub === 'SIM' ? '' : 'none';
-      if (sub === 'RANK') renderizarRankingSavings();
     }
 
     function sanitizarRegistroSalvo(r) {
@@ -2338,9 +2401,7 @@
       let digitsMolde = String(r.moldeFormatado || r.moldeBruto || '').replace(/\D/g, '');
       let moldeFmt = r.moldeFormatado;
       if (digitsMolde.length > 0) {
-        const m6 = digitsMolde.length >= 9
-          ? digitsMolde.slice(0, -4).padStart(6, '0').slice(-6)
-          : digitsMolde.padStart(6, '0').slice(-6);
+        const m6 = digitsMolde.length >= 9 ? digitsMolde.slice(0, -4).padStart(6, '0').slice(-6) : digitsMolde.padStart(6, '0').slice(-6);
         moldeFmt = `${m6.slice(0, 3)}.${m6.slice(3, 6)}`;
       }
       return { ...r, maquina: normalizarCodigoMaquina(maq), moldeFormatado: moldeFmt };
@@ -2349,13 +2410,9 @@
     function formatarMoldeECliente(rawMolde, codigoSap) {
       let digits = String(rawMolde || '').replace(/\D/g, '');
       let molde6 = '';
-      if (digits.length >= 9) {
-        molde6 = digits.slice(0, -4).padStart(6, '0').slice(-6);
-      } else if (digits.length > 0) {
-        molde6 = digits.padStart(6, '0').slice(-6);
-      } else {
-        return { moldeFormatado: '-', cliente: 'NÃO IDENTIFICADO' };
-      }
+      if (digits.length >= 9) molde6 = digits.slice(0, -4).padStart(6, '0').slice(-6);
+      else if (digits.length > 0) molde6 = digits.padStart(6, '0').slice(-6);
+      else return { moldeFormatado: '-', cliente: 'NÃO IDENTIFICADO' };
       const moldeFormatado = `${molde6.slice(0, 3)}.${molde6.slice(3, 6)}`;
       const prefixo3 = molde6.slice(0, 3);
       let cliente = DE_PARA_CLIENTES[prefixo3];
@@ -2391,10 +2448,7 @@
     }
 
     function extrairRegistrosR013(rows) {
-      let meta = {
-        periodo: '', horario: '', geradoEm: '',
-        eficCicloGeral: 0, eficCicloPond: 0, cicloPadraoGeral: 0, cicloLidoGeral: 0
-      };
+      let meta = { periodo: '', horario: '', geradoEm: '', eficCicloGeral: 0, eficCicloPond: 0, cicloPadraoGeral: 0, cicloLidoGeral: 0 };
       for (let i = 0; i < Math.min(8, rows.length); i++) {
         const c0 = String(rows[i][0] || '').trim();
         const c26 = String(rows[i][26] || '').trim();
@@ -2402,7 +2456,6 @@
         if (c0.startsWith('HORÁRIO:')) meta.horario = c0.replace('HORÁRIO:', '').trim();
         if (/\d{2}\/\d{2}\/\d{4}/.test(c26)) meta.geradoEm = c26;
       }
-
       const registros = [];
       let currMaq = '', currMoldeBruto = '', currSap = '', currDesc = '', emTotais = false;
       for (let i = 9; i < rows.length; i++) {
@@ -2418,16 +2471,12 @@
           continue;
         }
         if (isCabecalhoPagina(col0)) continue;
-        if (col0 !== '') {
-          currMaq = normalizarCodigoMaquina(col0);
-          currMoldeBruto = ''; currSap = ''; currDesc = '';
-        }
+        if (col0 !== '') { currMaq = normalizarCodigoMaquina(col0); currMoldeBruto = ''; currSap = ''; currDesc = ''; }
         const colMolde = String(r[8] || '').trim();
         if (colMolde !== '' && colMolde.toUpperCase() !== 'MOLDE') currMoldeBruto = colMolde;
         const cp = parseSegundos(r[9]);
         const cl = parseSegundos(r[11]);
         const efic = parseNumero(r[12]);
-
         const prodLinhaAtual = (String(r[13] || '').trim() + ' ' + String(r[14] || '').trim()).trim();
         let prodLinhaProx = '';
         if (i + 1 < rows.length) {
@@ -2438,12 +2487,10 @@
         }
         const infoProd = extrairSapEDescricao(prodLinhaAtual, prodLinhaProx);
         if (infoProd) { currSap = infoProd.codigoSap; currDesc = infoProd.descricao; }
-
         const pecasPrev = parseNumero(r[18]);
         const pecasProd = parseNumero(r[20]);
         const pecasRef = parseNumero(r[21]);
         const oee = parseNumero(r[25]);
-
         if (currMaq !== '' && cp > 0 && cl > 0) {
           const deltaSeg = Number((cl - cp).toFixed(3));
           const eficCalc = efic > 0 ? Number(efic.toFixed(2)) : Number(((cp / cl) * 100).toFixed(2));
@@ -2545,18 +2592,11 @@
       aplicarFiltros();
     }
 
-    function ordenarPorImpactoFinanceiro() {
-      sortCol = 'ganhoMensalEst';
-      sortAsc = false;
-      aplicarFiltros();
-    }
+    function ordenarPorImpactoFinanceiro() { sortCol = 'ganhoMensalEst'; sortAsc = false; aplicarFiltros(); }
 
     function ordenarPor(col) {
       if (sortCol === col) sortAsc = !sortAsc;
-      else {
-        sortCol = col;
-        sortAsc = ['maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col);
-      }
+      else { sortCol = col; sortAsc = ['maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col); }
       aplicarFiltros();
     }
 
@@ -2570,12 +2610,7 @@
         if (clienteSel && r.cliente !== clienteSel) return false;
         if (maquinaSel && r.maquina !== maquinaSel) return false;
         if (termo) {
-          const match =
-            r.maquina.toLowerCase().includes(termo) ||
-            r.moldeFormatado.toLowerCase().includes(termo) ||
-            r.cliente.toLowerCase().includes(termo) ||
-            r.codigoSap.toLowerCase().includes(termo) ||
-            r.descricao.toLowerCase().includes(termo);
+          const match = r.maquina.toLowerCase().includes(termo) || r.moldeFormatado.toLowerCase().includes(termo) || r.cliente.toLowerCase().includes(termo) || r.codigoSap.toLowerCase().includes(termo) || r.descricao.toLowerCase().includes(termo);
           if (!match) return false;
         }
         return true;
@@ -2586,23 +2621,18 @@
 
       if (semFiltroTexto && metaSemana.eficCicloGeral) {
         document.getElementById('kpiGeral').innerText = `${(metaSemana.eficCicloGeral || 0).toFixed(2)}%`;
-        document.getElementById('kpiPond').innerText =
-          `Pond.: ${(metaSemana.eficCicloPond || 0).toFixed(2)}% | Padrão: ${metaSemana.cicloPadraoGeral || 0}s vs Lido: ${metaSemana.cicloLidoGeral || 0}s`;
+        document.getElementById('kpiPond').innerText = `Pond.: ${(metaSemana.eficCicloPond || 0).toFixed(2)}% | Padrão: ${metaSemana.cicloPadraoGeral || 0}s vs Lido: ${metaSemana.cicloLidoGeral || 0}s`;
       } else {
         const validosKpi = baseContexto.filter(r => r.pecasProd >= minPecas);
         const conjuntoKpi = validosKpi.length > 0 ? validosKpi : baseContexto;
         if (conjuntoKpi.length > 0) {
-          const somaEfic = conjuntoKpi.reduce((a, r) => a + r.eficCiclo, 0);
-          const mediaEfic = somaEfic / conjuntoKpi.length;
+          const mediaEfic = conjuntoKpi.reduce((a, r) => a + r.eficCiclo, 0) / conjuntoKpi.length;
           const totalPcs = conjuntoKpi.reduce((a, r) => a + r.pecasProd, 0);
-          const eficPond = totalPcs > 0
-            ? conjuntoKpi.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPcs
-            : mediaEfic;
+          const eficPond = totalPcs > 0 ? conjuntoKpi.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPcs : mediaEfic;
           const padMedio = conjuntoKpi.reduce((a, r) => a + r.cicloPadrao, 0) / conjuntoKpi.length;
           const lidoMedio = conjuntoKpi.reduce((a, r) => a + r.cicloLido, 0) / conjuntoKpi.length;
           document.getElementById('kpiGeral').innerText = `${mediaEfic.toFixed(2)}%`;
-          document.getElementById('kpiPond').innerText =
-            `Pond.: ${eficPond.toFixed(2)}% | Padrão: ${padMedio.toFixed(2)}s vs Lido: ${lidoMedio.toFixed(2)}s`;
+          document.getElementById('kpiPond').innerText = `Pond.: ${eficPond.toFixed(2)}% | Padrão: ${padMedio.toFixed(2)}s vs Lido: ${lidoMedio.toFixed(2)}s`;
         } else {
           document.getElementById('kpiGeral').innerText = '--%';
           document.getElementById('kpiPond').innerText = 'Nenhum registro no filtro';
@@ -2610,12 +2640,13 @@
       }
 
       const abaixoReais = baseContexto.filter(r => r.eficCiclo < 100 && r.pecasProd >= minPecas);
-      const acimaReais  = baseContexto.filter(r => r.eficCiclo >= 100 && r.pecasProd >= minPecas);
+      const revFti = baseContexto.filter(r => r.eficCiclo > 108 && r.pecasProd >= minPecas);
       const somaPerdaMes = abaixoReais.reduce((acc, r) => acc + (r.ganhoMensalEst || 0), 0);
 
       document.getElementById('kpiAbaixoReais').innerText = abaixoReais.length;
       document.getElementById('kpiAbaixoSub').innerText = `Volume >= ${minPecas} pçs (Lento)`;
-      document.getElementById('kpiAcimaReais').innerText = acimaReais.length;
+      document.getElementById('kpiAcimaReais').innerText = revFti.length;
+      document.getElementById('kpiAcimaSub').innerText = `Acima de 108% (Atualizar FTI)`;
       document.getElementById('kpiPotencialMes').innerText = fmtBRL(somaPerdaMes).replace(',00', '');
 
       if (abaixoReais.length > 0) {
@@ -2641,80 +2672,179 @@
       });
 
       currentFiltered = filtrados;
-      renderizarTabela(filtrados, minPecas);
+      if (agruparPorMaquina) {
+        renderizarTabelaAgrupadaPorMaquina(filtrados);
+      } else {
+        renderizarTabela(filtrados, minPecas);
+      }
       renderizarGraficoGeral(filtrados);
+    }
+
+    function renderizarTabelaAgrupadaPorMaquina(lista) {
+      document.getElementById('tableTitle').innerText = `AGRUPAMENTO POR MÁQUINA`;
+      const mapa = {};
+      lista.forEach(r => {
+        const m = normalizarCodigoMaquina(r.maquina);
+        if (!mapa[m]) mapa[m] = { maquina: m, qtd: 0, somaEfic: 0, pecas: 0, perdaMes: 0, moldes: new Set() };
+        mapa[m].qtd++;
+        mapa[m].somaEfic += r.eficCiclo;
+        mapa[m].pecas += r.pecasProd;
+        mapa[m].perdaMes += (r.ganhoMensalEst || 0);
+        mapa[m].moldes.add(r.moldeFormatado);
+      });
+      const rows = Object.values(mapa).sort((a, b) => b.perdaMes - a.perdaMes);
+      document.getElementById('theadGeral').innerHTML = `<tr><th>MÁQUINA</th><th>MOLDES</th><th>ITENS</th><th>EFIC. MÉDIA</th><th>PEÇAS</th><th>PERDA/MÊS EST.</th><th>VER</th></tr>`;
+      document.getElementById('tableBody').innerHTML = rows.map(m => `
+        <tr>
+          <td><strong>${m.maquina}</strong></td>
+          <td class="td-desc">${Array.from(m.moldes).slice(0, 4).join(', ')}</td>
+          <td>${m.qtd}</td>
+          <td><span class="pill ${(m.somaEfic / m.qtd) < 100 ? 'pill-danger' : 'pill-ok'}">${(m.somaEfic / m.qtd).toFixed(2)}%</span></td>
+          <td>${m.pecas.toLocaleString('pt-BR')}</td>
+          <td style="color:#b45309; font-weight:700;">${fmtBRL(m.perdaMes).replace(',00', '')}</td>
+          <td><button class="btn-action-mini" onclick="document.getElementById('filterMaquina').value='${m.maquina}'; agruparPorMaquina=false; document.getElementById('btnAgruparMaq').className='btn-secondary'; aplicarFiltros();">FILTRAR</button></td>
+        </tr>
+      `).join('');
     }
 
     function renderizarTabela(lista, minPecas) {
       document.getElementById('tableTitle').innerText = `DETALHAMENTO (${lista.length} REGISTROS)`;
       const isAdmin = userRole === 'ADMIN';
-      const cols = COL_CONFIG.geral.filter(c => c.visible);
+      const cols = COL_CONFIG.geral.filter(c => {
+        if (!c.visible) return false;
+        if (modoTecnico && (c.key === 'ganhoMensalEst' || c.key === 'cliente')) return false;
+        return true;
+      });
 
       document.getElementById('theadGeral').innerHTML = `<tr>` + cols.map(c =>
         c.noSort ? `<th>${c.label}</th>` : `<th onclick="ordenarPor('${c.key}')">${c.label}</th>`
       ).join('') + `</tr>`;
 
+      const pcpLibSet = new Set(activePcpRecords.filter(x => x.statusOp === 'LIB').map(x => `${normalizarCodigoMaquina(x.maquina)}|${x.codigoSap}`));
+      const acaoAbertaSet = new Set(allPlanos.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
+
       document.getElementById('tableBody').innerHTML = lista.map((r, idx) => {
+        const maqNorm = normalizarCodigoMaquina(r.maquina);
+        const chave = `${maqNorm}|${r.codigoSap}`;
         let pillClass = r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok';
         if (r.pecasProd < minPecas) pillClass = 'pill-noise';
         const deltaColor = r.deltaSeg > 0 ? '#be123c' : '#047857';
         const deltaPrefix = r.deltaSeg > 0 ? '+' : '';
         const valorMesColor = r.eficCiclo < 100 ? '#b45309' : '#047857';
 
+        const tend = obterTendenciaItem(maqNorm, r.codigoSap, r.cicloLido);
+        const tendHtml = tend === 'PIORANDO' ? `<span class="trend-up" title="Ciclo piorando vs semana anterior">↑</span>` : (tend === 'MELHORANDO' ? `<span class="trend-down" title="Ciclo melhorando vs semana anterior">↓</span>` : `<span class="trend-eq" title="Estável">=</span>`);
+
+        const badges = [];
+        if (pcpLibSet.has(chave)) badges.push(`<span class="pill pill-info">LIB PCP</span>`);
+        if (r.pecasProd >= minPecas && r.pecasProd < 500) badges.push(`<span class="pill pill-noise">AMOSTRA BAIXA</span>`);
+        if (acaoAbertaSet.has(chave)) badges.push(`<span class="pill pill-gray">AÇÃO ABERTA</span>`);
+        if (r.eficCiclo > 108 && r.pecasProd >= minPecas) badges.push(`<span class="pill pill-ok">ATUALIZAR FTI</span>`);
+
         const cellMap = {
-          maquina: `<td><strong>${normalizarCodigoMaquina(r.maquina)}</strong></td>`,
-          moldeFormatado: `<td class="td-molde">${r.moldeFormatado}</td>`,
+          maquina: `<td><strong>${maqNorm}</strong></td>`,
+          moldeFormatado: `<td class="td-molde">${r.moldeFormatado}<button class="btn-copy-mini" onclick="copiarTexto('${r.moldeFormatado}','Molde')">C</button></td>`,
           cliente: `<td class="td-cliente" title="${r.cliente}">${r.cliente}</td>`,
-          codigoSap: `<td class="td-sap">${r.codigoSap}</td>`,
+          codigoSap: `<td class="td-sap">${r.codigoSap}<button class="btn-copy-mini" onclick="copiarTexto('${r.codigoSap}','SAP')">C</button></td>`,
           descricao: `<td class="td-desc" title="${r.descricao}">${r.descricao}</td>`,
           cicloPadrao: `<td>${r.cicloPadrao.toFixed(2)}s</td>`,
-          cicloLido: `<td>${r.cicloLido.toFixed(2)}s</td>`,
+          cicloLido: `<td>${r.cicloLido.toFixed(2)}s${tendHtml}</td>`,
           deltaSeg: `<td style="color:${deltaColor}; font-weight:700;">${deltaPrefix}${r.deltaSeg.toFixed(2)}s</td>`,
           eficCiclo: `<td><span class="pill ${pillClass}">${Number(r.eficCiclo).toFixed(2)}%</span></td>`,
           pecasProd: `<td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>`,
           ganhoMensalEst: `<td style="color:${valorMesColor}; font-weight:700;">${fmtBRL(r.ganhoMensalEst || 0).replace(',00', '')}</td>`,
-          acoes: `<td style="display:flex; gap:4px;"><button class="btn-saving-mini" onclick="simularSavingItem(${idx})" title="Abrir no Simulador">R$</button>${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : ''}</td>`
+          flags: `<td style="display:flex; gap:3px; align-items:center;">${badges.join('') || '-'}</td>`,
+          acoes: `<td style="display:flex; gap:4px;"><button class="btn-secondary" style="padding:2px 6px; font-size:9px;" onclick="abrirDetalheItem(${idx})" title="Detalhes técnicos">INFO</button><button class="btn-saving-mini" onclick="simularSavingItem(${idx})" title="Abrir no Simulador">R$</button>${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : ''}</td>`
         };
-
         return `<tr>` + cols.map(c => cellMap[c.key]).join('') + `</tr>`;
       }).join('');
     }
 
-    function renderizarGraficoGeral(lista) {
-      const top10 = lista.slice(0, 10);
-      const isByImpact = sortCol === 'ganhoMensalEst';
-      const labels = top10.map(r => {
-        const descCurta = r.descricao.length > 20 ? r.descricao.slice(0, 20) + '...' : r.descricao;
-        return `${r.moldeFormatado} - ${descCurta}`;
-      });
-      const valores = top10.map(r => isByImpact ? (r.ganhoMensalEst || 0) : r.eficCiclo);
-      const cores = top10.map(r => r.eficCiclo < 100 ? 'rgba(225, 29, 72, 0.82)' : 'rgba(5, 150, 105, 0.82)');
+    function abrirDetalheItem(idx) {
+      const r = currentFiltered[idx];
+      if (!r) return;
+      const maqNorm = normalizarCodigoMaquina(r.maquina);
+      document.getElementById('detTitulo').innerText = `DETALHES: ${maqNorm} | ${r.moldeFormatado}`;
+      document.getElementById('detSub').innerText = `${r.codigoSap} - ${r.descricao} (${r.cliente})`;
+      document.getElementById('detPadrao').innerText = `${r.cicloPadrao.toFixed(2)}s`;
+      document.getElementById('detLido').innerText = `${r.cicloLido.toFixed(2)}s`;
 
-      document.getElementById('chartTitle').innerText = isByImpact
-        ? 'TOP 10 MAIOR IMPACTO FINANCEIRO (R$/MÊS)'
-        : 'TOP 10 PIORES EFICIÊNCIAS (%)';
+      const pcpMatch = activePcpRecords.find(x => normalizarCodigoMaquina(x.maquina) === maqNorm && x.codigoSap === r.codigoSap) || activePcpRecords.find(x => x.codigoSap === r.codigoSap);
+      document.getElementById('detPcp').innerText = pcpMatch && pcpMatch.cicloPcp > 0 ? `${pcpMatch.cicloPcp.toFixed(1)}s` : 'N/A';
+
+      const ajusteTxt = r.deltaSeg > 0 ? `Tirar ${r.deltaSeg.toFixed(2)}s` : (r.deltaSeg < 0 ? `${Math.abs(r.deltaSeg).toFixed(2)}s mais rápido` : 'No padrão');
+      document.getElementById('detDelta').innerText = ajusteTxt;
+      document.getElementById('detDelta').style.color = r.deltaSeg > 0 ? '#be123c' : '#047857';
+
+      const phPad = Math.trunc(3600 / (r.cicloPadrao || 1));
+      const phLid = Math.trunc(3600 / (r.cicloLido || 1));
+      const diffPh = phLid - phPad;
+      document.getElementById('detPcsHora').innerText = `${diffPh > 0 ? '+' : ''}${diffPh} pçs/h`;
+
+      const tend = obterTendenciaItem(maqNorm, r.codigoSap, r.cicloLido);
+      document.getElementById('detTendencia').innerText = tend;
+
+      const guia = r.eficCiclo < 100
+        ? `Ação recomendada: AJUSTAR PROCESSO. Investigar bico, refrigeração, recalque ou tempo de robô para retornar ao padrão de ${r.cicloPadrao.toFixed(2)}s.`
+        : `Ação recomendada: ATUALIZAR FTI (SAP). O ciclo está mais rápido que o padrão. Validar qualidade da peça antes de atualizar a ficha técnica para ${r.cicloLido.toFixed(2)}s.`;
+      document.getElementById('detAcaoGuia').innerText = guia;
+
+      const histAcoes = allPlanos.concat(allPlanosPcp).filter(p => p.codigoSap === r.codigoSap || p.moldeFormatado === r.moldeFormatado);
+      document.getElementById('detHistoricoAcoes').innerHTML = histAcoes.length > 0
+        ? histAcoes.map(p => `<div style="margin-bottom:4px;"><strong>${p.dataCriacao} [${p.status}]</strong>: ${p.acao}</div>`).join('')
+        : 'Nenhuma ação anterior registrada para este molde/SAP.';
+
+      document.getElementById('modalDetalheItem').style.display = 'flex';
+    }
+
+    function fecharModalDetalhe() {
+      document.getElementById('modalDetalheItem').style.display = 'none';
+    }
+
+    function renderizarGraficoGeral(lista) {
+      let labels = [], valores = [], cores = [];
+      const isByImpact = sortCol === 'ganhoMensalEst';
+      let top10 = [];
+
+      if (modoGraficoGeral === 'MAQ') {
+        const mapa = {};
+        lista.forEach(r => {
+          const m = normalizarCodigoMaquina(r.maquina);
+          if (!mapa[m]) mapa[m] = { label: m, valor: 0, lento: false };
+          mapa[m].valor += isByImpact ? (r.ganhoMensalEst || 0) : 0;
+          if (r.eficCiclo < 100) mapa[m].lento = true;
+        });
+        const arr = Object.values(mapa).sort((a, b) => b.valor - a.valor).slice(0, 10);
+        labels = arr.map(x => `MÁQ. ${x.label}`);
+        valores = arr.map(x => x.valor);
+        cores = arr.map(x => x.lento ? 'rgba(225, 29, 72, 0.82)' : 'rgba(5, 150, 105, 0.82)');
+        document.getElementById('chartTitle').innerText = 'TOP 10 MÁQUINAS POR IMPACTO (R$/MÊS)';
+      } else {
+        top10 = lista.slice(0, 10);
+        labels = top10.map(r => {
+          const descCurta = r.descricao.length > 20 ? r.descricao.slice(0, 20) + '...' : r.descricao;
+          return `${r.moldeFormatado} - ${descCurta}`;
+        });
+        valores = top10.map(r => isByImpact ? (r.ganhoMensalEst || 0) : r.eficCiclo);
+        cores = top10.map(r => r.eficCiclo < 100 ? 'rgba(225, 29, 72, 0.82)' : 'rgba(5, 150, 105, 0.82)');
+        document.getElementById('chartTitle').innerText = isByImpact ? 'TOP 10 MAIOR IMPACTO FINANCEIRO (R$/MÊS)' : 'TOP 10 PIORES EFICIÊNCIAS (%)';
+      }
 
       const maxVal = valores.length > 0 ? Math.max(...valores, 1) : 100;
       const ctx = document.getElementById('cicloChart').getContext('2d');
       if (chartGeral) chartGeral.destroy();
-
       chartGeral = new Chart(ctx, {
         type: 'bar',
-        data: {
-          labels: labels,
-          datasets: [{ data: valores, backgroundColor: cores, borderRadius: 5, barThickness: 20 }]
-        },
+        data: { labels: labels, datasets: [{ data: valores, backgroundColor: cores, borderRadius: 5, barThickness: 20 }] },
         options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
           layout: { padding: { right: 110 } },
           plugins: {
             legend: { display: false },
             datalabels: {
-              anchor: 'end', align: 'right', offset: 6, color: '#0f172a',
-              font: { size: 9.5, weight: '700' },
+              anchor: 'end', align: 'right', offset: 6, color: '#0f172a', font: { size: 9.5, weight: '700' },
               formatter: function(value, context) {
+                if (modoGraficoGeral === 'MAQ') return `${fmtBRL(value).replace(',00', '')}/m`;
                 const item = top10[context.dataIndex];
                 if (!item) return '';
                 if (isByImpact) return `${fmtBRL(item.ganhoMensalEst || 0).replace(',00', '')}/m | ${item.cicloPadrao.toFixed(1)}s -> ${item.cicloLido.toFixed(1)}s`;
@@ -2724,9 +2854,9 @@
           },
           scales: {
             x: {
-              max: isByImpact ? maxVal * 1.2 : Math.ceil(maxVal * 1.15 / 10) * 10,
+              max: isByImpact || modoGraficoGeral === 'MAQ' ? maxVal * 1.2 : Math.ceil(maxVal * 1.15 / 10) * 10,
               grid: { color: '#e2e8f0' },
-              ticks: { color: '#475569', callback: v => isByImpact ? 'R$ ' + Math.round(v).toLocaleString('pt-BR') : v + '%' }
+              ticks: { color: '#475569', callback: v => isByImpact || modoGraficoGeral === 'MAQ' ? 'R$ ' + Math.round(v).toLocaleString('pt-BR') : v + '%' }
             },
             y: { grid: { display: false }, ticks: { color: '#0f172a', font: { size: 9.5, weight: '600' } } }
           }
@@ -2734,7 +2864,7 @@
       });
     }
 
-    // MÓDULO 2: CONSOLIDADO (COM FILTRO DE PERÍODO)
+    // MÓDULO 2: CONSOLIDADO
     function popularFiltrosConsolidado() {
       const clientes = [...new Set(allRecords.map(r => r.cliente))].sort();
       const maquinas = [...new Set(allRecords.map(r => r.maquina))].sort();
@@ -2750,10 +2880,7 @@
 
     function ordenarConsolidadoPor(col) {
       if (consSortCol === col) consSortAsc = !consSortAsc;
-      else {
-        consSortCol = col;
-        consSortAsc = ['periodo', 'maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col);
-      }
+      else { consSortCol = col; consSortAsc = ['periodo', 'maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col); }
       renderizarConsolidado();
     }
 
@@ -2765,14 +2892,9 @@
       const termo = (document.getElementById('consSearchBox').value || '').toLowerCase().trim();
 
       let maxTs = 0;
-      allRecords.forEach(r => {
-        const ts = parseDataPeriodo(r.periodo);
-        if (ts > maxTs) maxTs = ts;
-      });
+      allRecords.forEach(r => { const ts = parseDataPeriodo(r.periodo); if (ts > maxTs) maxTs = ts; });
       const diaMs = 86400000;
-      let tsIni = 0;
-      let tsFim = Infinity;
-
+      let tsIni = 0, tsFim = Infinity;
       if (preset === 'SEMANA') tsIni = maxTs - (7 * diaMs);
       else if (preset === 'MES') tsIni = maxTs - (30 * diaMs);
       else if (preset === 'TRIMESTRE') tsIni = maxTs - (90 * diaMs);
@@ -2793,13 +2915,7 @@
           if (cli && r.cliente !== cli) return false;
           if (maq && r.maquina !== maq) return false;
           if (termo) {
-            const hit =
-              r.periodo.toLowerCase().includes(termo) ||
-              r.maquina.toLowerCase().includes(termo) ||
-              r.moldeFormatado.toLowerCase().includes(termo) ||
-              r.cliente.toLowerCase().includes(termo) ||
-              r.codigoSap.toLowerCase().includes(termo) ||
-              r.descricao.toLowerCase().includes(termo);
+            const hit = r.periodo.toLowerCase().includes(termo) || r.maquina.toLowerCase().includes(termo) || r.moldeFormatado.toLowerCase().includes(termo) || r.cliente.toLowerCase().includes(termo) || r.codigoSap.toLowerCase().includes(termo) || r.descricao.toLowerCase().includes(termo);
             if (!hit) return false;
           }
           return true;
@@ -2815,30 +2931,25 @@
 
       const semanasUnicas = new Set(consolidadoFiltered.map(r => r.periodo)).size;
       const totalPecas = consolidadoFiltered.reduce((a, r) => a + r.pecasProd, 0);
-      const totalRef = consolidadoFiltered.reduce((a, r) => a + r.pecasRef, 0);
       const abaixo = consolidadoFiltered.filter(r => r.eficCiclo < 100);
-      const eficPond = totalPecas > 0
-        ? consolidadoFiltered.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPecas
-        : 0;
+      const eficPond = totalPecas > 0 ? consolidadoFiltered.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPecas : 0;
       const perdaTotal = abaixo.reduce((a, r) => a + (r.ganhoMensalEst || 0), 0);
 
       document.getElementById('kpiConsTotal').innerText = consolidadoFiltered.length.toLocaleString('pt-BR');
       document.getElementById('kpiConsSemanas').innerText = `${semanasUnicas} semanas incluídas`;
       document.getElementById('kpiConsPecas').innerText = totalPecas.toLocaleString('pt-BR');
-      document.getElementById('kpiConsRefugo').innerText = `Refugo: ${totalRef.toLocaleString('pt-BR')} pçs`;
       document.getElementById('kpiConsEfic').innerText = totalPecas > 0 ? `${eficPond.toFixed(2)}%` : '--%';
       document.getElementById('kpiConsAbaixo').innerText = abaixo.length;
       document.getElementById('kpiConsPerda').innerText = fmtBRL(perdaTotal).replace(',00', '');
       document.getElementById('consTableTitle').innerText = `HISTÓRICO CONSOLIDADO DE PRODUÇÃO (${consolidadoFiltered.length} REGISTROS)`;
 
       const cols = COL_CONFIG.consolidado.filter(c => c.visible);
-      document.getElementById('theadConsolidado').innerHTML = `<tr>` + cols.map(c =>
-        `<th onclick="ordenarConsolidadoPor('${c.key}')">${c.label}</th>`
-      ).join('') + `</tr>`;
+      document.getElementById('theadConsolidado').innerHTML = `<tr>` + cols.map(c => `<th onclick="ordenarConsolidadoPor('${c.key}')">${c.label}</th>`).join('') + `</tr>`;
 
       document.getElementById('consolidadoTableBody').innerHTML = consolidadoFiltered.map(r => {
         const deltaColor = r.deltaSeg > 0 ? '#be123c' : '#047857';
         const pillClass = r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok';
+        const savColor = r.eficCiclo < 100 ? '#b45309' : '#047857';
         const cellMap = {
           periodo: `<td><strong>${r.periodo}</strong></td>`,
           maquina: `<td><strong>${normalizarCodigoMaquina(r.maquina)}</strong></td>`,
@@ -2851,7 +2962,7 @@
           deltaSeg: `<td style="color:${deltaColor}; font-weight:700;">${r.deltaSeg > 0 ? '+' : ''}${r.deltaSeg.toFixed(2)}s</td>`,
           eficCiclo: `<td><span class="pill ${pillClass}">${Number(r.eficCiclo).toFixed(2)}%</span></td>`,
           pecasProd: `<td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>`,
-          pecasRef: `<td>${r.pecasRef.toLocaleString('pt-BR')}</td>`,
+          ganhoMensalEst: `<td style="color:${savColor}; font-weight:700;">${fmtBRL(r.ganhoMensalEst || 0).replace(',00', '')}</td>`,
           oee: `<td>${Number(r.oee).toFixed(2)}%</td>`
         };
         return `<tr>` + cols.map(c => cellMap[c.key]).join('') + `</tr>`;
@@ -2860,21 +2971,21 @@
 
     function exportarConsolidadoCSV() {
       if (!consolidadoFiltered.length) return alert('Nenhum registro filtrado para exportar.');
-      const headers = ['Periodo', 'Maquina', 'Molde', 'Cliente', 'SAP', 'Descricao', 'Ciclo_Padrao', 'Ciclo_Lido', 'Delta_s', 'Efic_%', 'Pecas_Prod', 'Refugo', 'OEE_%'];
+      const headers = ['Periodo', 'Maquina', 'Molde', 'Cliente', 'SAP', 'Descricao', 'Ciclo_Padrao', 'Ciclo_Lido', 'Delta_s', 'Efic_%', 'Pecas_Prod', 'Saving_Mes_RS', 'OEE_%'];
       const lines = consolidadoFiltered.map(r => [
         `"${r.periodo}"`, `"${normalizarCodigoMaquina(r.maquina)}"`, `"${r.moldeFormatado}"`, `"${r.cliente}"`, `"${r.codigoSap}"`,
         `"${r.descricao.replace(/"/g, '""')}"`, r.cicloPadrao.toFixed(2).replace('.', ','), r.cicloLido.toFixed(2).replace('.', ','),
         r.deltaSeg.toFixed(2).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
-        r.pecasProd, r.pecasRef, Number(r.oee).toFixed(2).replace('.', ',')
+        r.pecasProd, (r.ganhoMensalEst || 0).toFixed(2).replace('.', ','), Number(r.oee).toFixed(2).replace('.', ',')
       ].join(';'));
-      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
+')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Consolidado_Producao_Ciclos.csv`;
       link.click();
     }
 
-    // SUB 1.2: POR CLIENTE
     function renderizarAnaliseClientes() {
       const minPecas = parseInt(document.getElementById('minPecas').value, 10) || 0;
       const validos = activeRecords.filter(r => r.pecasProd >= minPecas);
@@ -2889,7 +3000,6 @@
         g.pecas += r.pecasProd;
       });
       const listaClientes = Object.values(grupos).map(g => ({ ...g, mediaEfic: Number((g.somaEfic / g.total).toFixed(2)) })).sort((a, b) => a.mediaEfic - b.mediaEfic);
-
       document.getElementById('clienteTableBody').innerHTML = listaClientes.map(c => `
         <tr>
           <td><strong>${c.cliente}</strong></td>
@@ -2902,42 +3012,26 @@
           <td><button class="btn-action-mini" onclick="filtrarClienteNaGeral('${c.cliente}')">VER ITENS</button></td>
         </tr>
       `).join('');
-
       const ctx = document.getElementById('clienteChart').getContext('2d');
       if (chartCliente) chartCliente.destroy();
       chartCliente = new Chart(ctx, {
         type: 'bar',
-        data: {
-          labels: listaClientes.map(c => c.cliente),
-          datasets: [{
-            label: 'Efic. Média (%)',
-            data: listaClientes.map(c => c.mediaEfic),
-            backgroundColor: listaClientes.map(c => c.mediaEfic < 100 ? 'rgba(225, 29, 72, 0.82)' : 'rgba(5, 150, 105, 0.82)'),
-            borderRadius: 5, barThickness: 22
-          }]
-        },
+        data: { labels: listaClientes.map(c => c.cliente), datasets: [{ label: 'Efic. Média (%)', data: listaClientes.map(c => c.mediaEfic), backgroundColor: listaClientes.map(c => c.mediaEfic < 100 ? 'rgba(225, 29, 72, 0.82)' : 'rgba(5, 150, 105, 0.82)'), borderRadius: 5, barThickness: 22 }] },
         options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          layout: { padding: { right: 52 } },
-          plugins: {
-            legend: { display: false },
-            datalabels: { anchor: 'end', align: 'right', color: '#0f172a', font: { size: 10, weight: '700' }, formatter: v => `${Number(v).toFixed(1)}%` }
-          },
-          scales: {
-            x: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => v + '%' } },
-            y: { grid: { display: false }, ticks: { color: '#0f172a', font: { size: 10.5, weight: '600' } } }
-          }
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 52 } },
+          plugins: { legend: { display: false }, datalabels: { anchor: 'end', align: 'right', color: '#0f172a', font: { size: 10, weight: '700' }, formatter: v => `${Number(v).toFixed(1)}%` } },
+          scales: { x: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => v + '%' } }, y: { grid: { display: false }, ticks: { color: '#0f172a', font: { size: 10.5, weight: '600' } } } }
         }
       });
     }
 
     function filtrarClienteNaGeral(cliente) {
+      mudarAbaTopo('R013');
       mudarSubR013('GERAL');
       document.getElementById('filterCliente').value = cliente;
       aplicarFiltros();
     }
 
-    // SUB 1.3: HISTÓRICO
     function popularFiltrosHistorico() {
       const selCli = document.getElementById('histClienteSelect');
       const clientes = [...new Set(allRecords.map(r => r.cliente))].sort();
@@ -2954,8 +3048,7 @@
         const chave = `${r.moldeFormatado}|${r.codigoSap}`;
         if (!mapaItens[chave]) mapaItens[chave] = `${r.moldeFormatado} | ${r.codigoSap} - ${r.descricao} (${r.cliente})`;
       });
-      const chaves = Object.keys(mapaItens).sort();
-      selProd.innerHTML = chaves.map(k => `<option value="${k}">${mapaItens[k]}</option>`).join('');
+      selProd.innerHTML = Object.keys(mapaItens).sort().map(k => `<option value="${k}">${mapaItens[k]}</option>`).join('');
       renderizarHistoricoProduto();
     }
 
@@ -2964,17 +3057,14 @@
       if (!chave) return;
       const [molde, sap] = chave.split('|');
       const minPecasHist = parseInt(document.getElementById('histMinPecas').value, 10) || 0;
-      const registrosItem = allRecords.filter(r => r.moldeFormatado === molde && r.codigoSap === sap);
       const porPeriodo = {};
-      registrosItem.forEach(r => {
+      allRecords.filter(r => r.moldeFormatado === molde && r.codigoSap === sap).forEach(r => {
         if (!porPeriodo[r.periodo] || r.pecasProd > porPeriodo[r.periodo].pecasProd) porPeriodo[r.periodo] = r;
       });
       const serieCompleta = Object.values(porPeriodo).sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
       const serieFiltrada = serieCompleta.filter(r => r.pecasProd >= minPecasHist);
-
       document.getElementById('histSemanasInfo').innerText = `${serieFiltrada.length} de ${serieCompleta.length} semanas`;
       document.getElementById('histCorteInfo').innerText = `Semanas < ${minPecasHist} pçs ocultas`;
-
       document.getElementById('historicoTableBody').innerHTML = serieFiltrada.map(r => `
         <tr>
           <td><strong>${r.periodo}</strong></td>
@@ -2986,7 +3076,6 @@
           <td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>
         </tr>
       `).join('');
-
       const ctx = document.getElementById('historicoChart').getContext('2d');
       if (chartHistorico) chartHistorico.destroy();
       chartHistorico = new Chart(ctx, {
@@ -3001,23 +3090,39 @@
         options: {
           responsive: true, maintainAspectRatio: false,
           plugins: { legend: { labels: { color: '#0f172a', font: { size: 11, weight: '600' } } }, datalabels: { display: false } },
-          scales: {
-            x: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569' } },
-            y: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => v + 's' } }
-          }
+          scales: { x: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569' } }, y: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => v + 's' } } }
         }
       });
     }
 
-    // SUB 1.4: SAVINGS (R013)
+    function renderizarEvolucaoPlanta() {
+      const ordenados = [...allPeriodos].sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
+      const ctx = document.getElementById('evolucaoPlantaChart').getContext('2d');
+      if (chartEvolucaoPlanta) chartEvolucaoPlanta.destroy();
+      chartEvolucaoPlanta = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ordenados.map(p => p.periodo),
+          datasets: [
+            { label: 'Efic. Ciclo Geral (%)', data: ordenados.map(p => p.eficCicloGeral), borderColor: '#0284c7', backgroundColor: 'rgba(2, 132, 199, 0.1)', borderWidth: 2.5, tension: 0.2 },
+            { label: 'Efic. Ciclo Ponderada (%)', data: ordenados.map(p => p.eficCicloPond), borderColor: '#059669', backgroundColor: 'rgba(5, 150, 105, 0.1)', borderWidth: 2.5, tension: 0.2 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#0f172a', font: { size: 11, weight: '600' } } }, datalabels: { display: false } },
+          scales: { x: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569' } }, y: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => v + '%' } } }
+        }
+      });
+    }
+
+    // SIMULADOR DE SAVINGS
     function filtrarSelectSaving() {
       const termo = (document.getElementById('savSearchItem').value || '').toLowerCase().trim();
       const sel = document.getElementById('savSelectItem');
-      const opts = activeRecords
-        .map((r, i) => ({ r, i }))
+      const opts = activeRecords.map((r, i) => ({ r, i }))
         .filter(({ r }) => !termo || r.codigoSap.toLowerCase().includes(termo) || r.moldeFormatado.toLowerCase().includes(termo) || r.descricao.toLowerCase().includes(termo) || r.maquina.toLowerCase().includes(termo))
-        .map(({ r, i }) => `<option value="${i}">${normalizarCodigoMaquina(r.maquina)} | ${r.moldeFormatado} - ${r.descricao.slice(0, 26)}</option>`)
-        .join('');
+        .map(({ r, i }) => `<option value="${i}">${normalizarCodigoMaquina(r.maquina)} | ${r.moldeFormatado} - ${r.descricao.slice(0, 26)}</option>`).join('');
       sel.innerHTML = `<option value="">-- SELECIONAR PRODUTO / MOLDE ${termo ? '(FILTRADO)' : ''} --</option>` + opts;
     }
 
@@ -3027,17 +3132,10 @@
       preencherCamposSaving(item);
       mudarAbaTopo('R013');
       mudarSubR013('SAVINGS');
-      mudarSubAbaSaving('SIM');
     }
 
-    function simularSavingByRank(idx) {
-      const item = rankingSavingsData[idx];
-      if (!item) return;
-      preencherCamposSaving(item);
-      mudarSubAbaSaving('SIM');
-    }
-
-    function simularSavingByPcpObj(it) {
+    function simularSavingByPcp(idx) {
+      const it = pcpFiltered[idx];
       if (!it) return;
       const maqNorm = normalizarCodigoMaquina(it.maquina);
       const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
@@ -3055,15 +3153,6 @@
       calcularSavings();
       mudarAbaTopo('R013');
       mudarSubR013('SAVINGS');
-      mudarSubAbaSaving('SIM');
-    }
-
-    function simularSavingByPcp(idx) {
-      simularSavingByPcpObj(pcpFiltered[idx]);
-    }
-
-    function simularSavingBySavPcp(idx) {
-      simularSavingByPcpObj(savPcpData[idx]);
     }
 
     function carregarItemParaSaving(idxStr) {
@@ -3099,9 +3188,7 @@
       calcularSavings();
     }
 
-    function fmtBRL(v) {
-      return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
+    function fmtBRL(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 
     function calcularSavings() {
       const cicloAnt = parseFloat(document.getElementById('savCicloAnt').value) || 1;
@@ -3126,7 +3213,6 @@
       const custoOpAnt = (CUSTO_OP_HORA_FIXO * horasAnt) * opAnt;
       const custoOpNovo = (CUSTO_OP_HORA_FIXO * horasNovo) * opNovo;
       const ganhoOpMes = custoOpAnt - custoOpNovo;
-
       const ganhoTotalMes = ganhoMaqMes + ganhoOpMes;
 
       document.getElementById('resTotalMes').innerText = fmtBRL(ganhoTotalMes);
@@ -3157,7 +3243,6 @@
           <td style="color:#047857; font-weight:800;">${fmtBRL(ganhoTotalMes)}</td>
         </tr>
       `;
-
       const ctx = document.getElementById('savingChart').getContext('2d');
       if (chartSaving) chartSaving.destroy();
       chartSaving = new Chart(ctx, {
@@ -3171,70 +3256,10 @@
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#0f172a', font: { size: 11, weight: '600' } } },
-            datalabels: { anchor: 'end', align: 'top', color: '#0f172a', font: { size: 9.5, weight: '700' }, formatter: v => 'R$ ' + Math.round(v).toLocaleString('pt-BR') }
-          },
-          scales: {
-            x: { grid: { display: false }, ticks: { color: '#0f172a', font: { size: 10, weight: '700' } } },
-            y: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => 'R$ ' + v.toLocaleString('pt-BR') } }
-          }
+          plugins: { legend: { labels: { color: '#0f172a', font: { size: 11, weight: '600' } } }, datalabels: { anchor: 'end', align: 'top', color: '#0f172a', font: { size: 9.5, weight: '700' }, formatter: v => 'R$ ' + Math.round(v).toLocaleString('pt-BR') } },
+          scales: { x: { grid: { display: false }, ticks: { color: '#0f172a', font: { size: 10, weight: '700' } } }, y: { grid: { color: '#e2e8f0' }, ticks: { color: '#475569', callback: v => 'R$ ' + v.toLocaleString('pt-BR') } } }
         }
       });
-    }
-
-    function renderizarRankingSavings() {
-      const tipo = document.getElementById('rankSavTipo').value;
-      const minVol = parseInt(document.getElementById('rankSavMinPecas').value, 10) || 0;
-      const termo = (document.getElementById('rankSavSearch').value || '').toLowerCase().trim();
-
-      rankingSavingsData = activeRecords
-        .filter(r => {
-          if (r.pecasProd < minVol) return false;
-          if (tipo === 'LENTO' && r.eficCiclo >= 100) return false;
-          if (termo) return r.maquina.toLowerCase().includes(termo) || r.moldeFormatado.toLowerCase().includes(termo) || r.cliente.toLowerCase().includes(termo) || r.codigoSap.toLowerCase().includes(termo) || r.descricao.toLowerCase().includes(termo);
-          return true;
-        })
-        .sort((a, b) => (b.ganhoMensalEst || 0) - (a.ganhoMensalEst || 0));
-
-      const totalMes = rankingSavingsData.reduce((acc, r) => acc + (r.ganhoMensalEst || 0), 0);
-      document.getElementById('rankSavResumoTotal').innerText = `TOTAL (${rankingSavingsData.length} ITENS): ${fmtBRL(totalMes)}/MÊS`;
-
-      document.getElementById('rankSavingsTableBody').innerHTML = rankingSavingsData.map((r, i) => `
-        <tr>
-          <td><strong>#${i + 1}</strong></td>
-          <td><strong>${normalizarCodigoMaquina(r.maquina)}</strong></td>
-          <td><span class="pill pill-info">${r.grupo} (R$ ${r.taxa.toFixed(0)})</span></td>
-          <td class="td-molde">${r.moldeFormatado}</td>
-          <td class="td-cliente">${r.cliente}</td>
-          <td class="td-sap">${r.codigoSap}</td>
-          <td class="td-desc" title="${r.descricao}">${r.descricao}</td>
-          <td>${r.cicloPadrao.toFixed(2)}s</td>
-          <td>${r.cicloLido.toFixed(2)}s</td>
-          <td>${(r.prodMensalEst || 0).toLocaleString('pt-BR')}</td>
-          <td>${(r.horasDelta || 0).toFixed(2)} h</td>
-          <td style="color:#047857; font-weight:700;">${fmtBRL(r.ganhoMensalEst || 0)}</td>
-          <td style="color:#0369a1; font-weight:700;">${fmtBRL(r.ganhoAnualEst || 0)}</td>
-          <td><button class="btn-saving-mini" onclick="simularSavingByRank(${i})">SIMULAR</button></td>
-        </tr>
-      `).join('');
-    }
-
-    function exportarRankingSavingsCSV() {
-      if (!rankingSavingsData.length) return alert('Nenhum item no ranking para exportar.');
-      const headers = ['Pos', 'Maquina', 'Grupo', 'Taxa_Hora', 'Molde', 'Cliente', 'SAP', 'Descricao', 'Ciclo_Padrao', 'Ciclo_Lido', 'Prod_Mes_Est', 'Horas_Mes', 'Ganho_Mensal_RS', 'Ganho_Anual_RS'];
-      const lines = rankingSavingsData.map((r, i) => [
-        i + 1, `"${normalizarCodigoMaquina(r.maquina)}"`, `"${r.grupo}"`, r.taxa.toFixed(2).replace('.', ','),
-        `"${r.moldeFormatado}"`, `"${r.cliente}"`, `"${r.codigoSap}"`, `"${r.descricao.replace(/"/g, '""')}"`,
-        r.cicloPadrao.toFixed(2).replace('.', ','), r.cicloLido.toFixed(2).replace('.', ','),
-        r.prodMensalEst || 0, (r.horasDelta || 0).toFixed(2).replace('.', ','),
-        (r.ganhoMensalEst || 0).toFixed(2).replace('.', ','), (r.ganhoAnualEst || 0).toFixed(2).replace('.', ',')
-      ].join(';'));
-      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Ranking_Savings_${periodoAtivo.replace(/\//g, '-')}.csv`;
-      link.click();
     }
 
     // MÓDULO 3: PLANO DE PRODUÇÃO (PCP)
@@ -3287,11 +3312,7 @@
         const workbook = XLSX.read(new Uint8Array(buffer), { type: 'array' });
         const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { header: 1, defval: '' });
         const extraido = extrairPlanoProducaoXls(rows, file.name);
-        if (extraido.itens.length === 0) {
-          document.getElementById('loader').style.display = 'none';
-          alert('Nenhuma OP encontrada neste arquivo .xls.');
-          return;
-        }
+        if (extraido.itens.length === 0) { document.getElementById('loader').style.display = 'none'; alert('Nenhuma OP encontrada neste arquivo .xls.'); return; }
         allPcpRecords = allPcpRecords.filter(p => p.dataPlano !== extraido.dataEmissao).concat(extraido.itens);
         atualizarSeletorPlanosPcp(extraido.dataEmissao);
         document.getElementById('loader').style.display = 'none';
@@ -3326,20 +3347,17 @@
       activePcpRecords = allPcpRecords.filter(p => p.dataPlano === dataPlanoPcpAtiva);
       popularFiltrosPcp();
       renderizarTabelaPcp();
-      renderizarSavingsPcp();
       renderizarTabelaPlanosPcp();
     }
 
     function popularFiltrosPcp() {
       const selArea = document.getElementById('pcpFilterArea');
-      const selSavArea = document.getElementById('savPcpArea');
       const selDataProg = document.getElementById('pcpFilterDataProg');
       const selRegraPcpCli = document.getElementById('regraPcpCliente');
       const areas = [...new Set(activePcpRecords.map(p => p.area))].sort();
       const clientes = [...new Set(activePcpRecords.map(p => p.cliente))].sort();
       const datasProg = [...new Set(activePcpRecords.map(p => p.dataProg).filter(d => d !== '-'))].sort((a, b) => parseDataBrParaTimestamp(a) - parseDataBrParaTimestamp(b));
       selArea.innerHTML = `<option value="">TODAS (${areas.length})</option>` + areas.map(a => `<option value="${a}">${a}</option>`).join('');
-      selSavArea.innerHTML = `<option value="">TODAS (${areas.length})</option>` + areas.map(a => `<option value="${a}">${a}</option>`).join('');
       selRegraPcpCli.innerHTML = `<option value="">TODOS</option>` + clientes.map(c => `<option value="${c}">${c}</option>`).join('');
       selDataProg.innerHTML = `<option value="">TODAS (${datasProg.length})</option>` + datasProg.map(d => `<option value="${d}">${d}</option>`).join('');
     }
@@ -3347,8 +3365,7 @@
     function enriquecerPcpComUltimosCiclos() {
       const baseUltimos = obterUltimosCiclosConhecidos();
       return activePcpRecords.map(it => {
-        const match = baseUltimos.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina)
-          || baseUltimos.find(r => r.codigoSap === it.codigoSap);
+        const match = baseUltimos.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina) || baseUltimos.find(r => r.codigoSap === it.codigoSap);
         const cicloLidoReal = match ? match.cicloLido : 0;
         const desvioSeg = (cicloLidoReal > 0 && it.cicloPcp > 0) ? Number((cicloLidoReal - it.cicloPcp).toFixed(3)) : 0;
         const eficPcp = (cicloLidoReal > 0 && it.cicloPcp > 0) ? Number(((it.cicloPcp / cicloLidoReal) * 100).toFixed(2)) : 0;
@@ -3369,23 +3386,19 @@
       renderizarTabelaPcp();
     }
 
+    function ordenarPcpPorSaving() { pcpSortCol = 'savingSaldoOp'; pcpSortAsc = false; renderizarTabelaPcp(); }
+
     function renderizarTabelaPcp() {
       const titleEl = document.getElementById('pcpTableTitle');
-      if (activePcpRecords.length === 0) {
-        titleEl.innerText = 'CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (0 OPS)';
-        document.getElementById('pcpTableBody').innerHTML = '';
-        return;
-      }
-
+      if (activePcpRecords.length === 0) { titleEl.innerText = 'CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (0 OPS)'; document.getElementById('pcpTableBody').innerHTML = ''; return; }
       const dataProgSel = document.getElementById('pcpFilterDataProg').value;
       const areaSel = document.getElementById('pcpFilterArea').value;
       const statusSel = document.getElementById('pcpFilterStatus').value;
       const desvioSel = document.getElementById('pcpFilterDesvio').value;
       const termo = document.getElementById('pcpSearchBox').value.toLowerCase().trim();
-
       const enriquecidos = enriquecerPcpComUltimosCiclos();
-
       const opsLentas = enriquecidos.filter(x => x.cicloLidoReal > 0 && x.desvioSeg > 0.2);
+
       document.getElementById('kpiPcpTotal').innerText = enriquecidos.length;
       document.getElementById('kpiPcpLibPlan').innerText = `LIB: ${enriquecidos.filter(x => x.statusOp === 'LIB').length} | PLAN: ${enriquecidos.filter(x => x.statusOp === 'PLAN').length}`;
       document.getElementById('kpiPcpSaldo').innerText = enriquecidos.reduce((a, x) => a + (x.saldoOp || 0), 0).toLocaleString('pt-BR');
@@ -3407,22 +3420,16 @@
         }
         return true;
       });
-
       pcpFiltered.sort((a, b) => {
         if (pcpSortCol === 'dataProg') return pcpSortAsc ? parseDataBrParaTimestamp(a.dataProg) - parseDataBrParaTimestamp(b.dataProg) : parseDataBrParaTimestamp(b.dataProg) - parseDataBrParaTimestamp(a.dataProg);
         let vA = a[pcpSortCol], vB = b[pcpSortCol];
         if (typeof vA === 'string') return pcpSortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
         return pcpSortAsc ? vA - vB : vB - vA;
       });
-
       titleEl.innerText = `CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (${pcpFiltered.length} DE ${activePcpRecords.length} OPS)`;
-
       const isAdmin = userRole === 'ADMIN';
       const cols = COL_CONFIG.pcp.filter(c => c.visible);
-      document.getElementById('theadPcp').innerHTML = `<tr>` + cols.map(c =>
-        c.noSort ? `<th>${c.label}</th>` : `<th onclick="ordenarPcpPor('${c.key}')">${c.label}</th>`
-      ).join('') + `</tr>`;
-
+      document.getElementById('theadPcp').innerHTML = `<tr>` + cols.map(c => c.noSort ? `<th>${c.label}</th>` : `<th onclick="ordenarPcpPor('${c.key}')">${c.label}</th>`).join('') + `</tr>`;
       document.getElementById('pcpTableBody').innerHTML = pcpFiltered.map((it, idx) => {
         let desvioHtml = '<span style="color:var(--text-light)">-</span>';
         if (it.cicloLidoReal > 0 && it.cicloPcp > 0) {
@@ -3453,71 +3460,6 @@
       }).join('');
     }
 
-    // SUB 3.2: SAVINGS PCP
-    function renderizarSavingsPcp() {
-      const tipo = document.getElementById('savPcpFiltroTipo').value;
-      const area = document.getElementById('savPcpArea').value;
-      const termo = (document.getElementById('savPcpSearch').value || '').toLowerCase().trim();
-
-      const base = enriquecerPcpComUltimosCiclos();
-      savPcpData = base
-        .filter(it => {
-          if (it.cicloLidoReal <= 0 || it.cicloPcp <= 0) return false;
-          if (tipo === 'LENTAS' && it.desvioSeg <= 0.2) return false;
-          if (area && it.area !== area) return false;
-          if (termo) {
-            const hit = it.maquina.toLowerCase().includes(termo) || it.moldeFormatado.toLowerCase().includes(termo) || it.cliente.toLowerCase().includes(termo) || it.codigoSap.toLowerCase().includes(termo) || it.op.includes(termo);
-            if (!hit) return false;
-          }
-          return true;
-        })
-        .sort((a, b) => b.savingSaldoOp - a.savingSaldoOp);
-
-      const total = savPcpData.reduce((a, x) => a + (x.savingSaldoOp > 0 ? x.savingSaldoOp : 0), 0);
-      document.getElementById('savPcpTotalBadge').innerText = `TOTAL (${savPcpData.length} OPS): ${fmtBRL(total)}`;
-      document.getElementById('savPcpTitle').innerText = `SAVINGS EXCLUSIVOS DO PLANO DE PRODUÇÃO (${dataPlanoPcpAtiva || '-'})`;
-
-      document.getElementById('savPcpTableBody').innerHTML = savPcpData.map((it, i) => {
-        const dCls = it.desvioSeg > 0.2 ? 'pill-danger' : (it.desvioSeg < -0.2 ? 'pill-ok' : 'pill-info');
-        const savColor = it.savingSaldoOp > 0 ? '#047857' : '#64748b';
-        return `
-          <tr>
-            <td><strong>#${i + 1}</strong></td>
-            <td><strong>${it.area}</strong></td>
-            <td><strong>${it.maquina}</strong></td>
-            <td><span class="pill pill-info">${it.grupo} (R$ ${it.taxa.toFixed(0)})</span></td>
-            <td class="td-molde">${it.moldeFormatado}</td>
-            <td class="td-cliente">${it.cliente}</td>
-            <td><strong>${it.op}</strong></td>
-            <td>${it.saldoOp.toLocaleString('pt-BR')}</td>
-            <td>${it.cav}</td>
-            <td>${it.mod}</td>
-            <td>${it.cicloPcp.toFixed(1)}s</td>
-            <td>${it.cicloLidoReal.toFixed(2)}s</td>
-            <td><span class="pill ${dCls}">${it.desvioSeg > 0 ? '+' : ''}${it.desvioSeg.toFixed(2)}s</span></td>
-            <td style="color:${savColor}; font-weight:700;">${fmtBRL(Math.abs(it.savingSaldoOp))}</td>
-            <td><button class="btn-saving-mini" onclick="simularSavingBySavPcp(${i})">SIMULAR</button></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function exportarSavingsPcpCSV() {
-      if (!savPcpData.length) return alert('Nenhuma OP no Savings PCP para exportar.');
-      const headers = ['Pos', 'Area', 'Maquina', 'Grupo', 'Taxa_Hora', 'Molde', 'Cliente', 'OP', 'Saldo_OP', 'Cav', 'MOD', 'Ciclo_PCP', 'Ciclo_Real', 'Desvio_s', 'Saving_Saldo_RS'];
-      const lines = savPcpData.map((it, i) => [
-        i + 1, `"${it.area}"`, `"${it.maquina}"`, `"${it.grupo}"`, it.taxa.toFixed(2).replace('.', ','),
-        `"${it.moldeFormatado}"`, `"${it.cliente}"`, `"${it.op}"`, it.saldoOp, it.cav, it.mod,
-        it.cicloPcp.toFixed(2).replace('.', ','), it.cicloLidoReal.toFixed(2).replace('.', ','),
-        it.desvioSeg.toFixed(2).replace('.', ','), it.savingSaldoOp.toFixed(2).replace('.', ',')
-      ].join(';'));
-      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Savings_PCP_${dataPlanoPcpAtiva.replace(/\//g, '-')}.csv`;
-      link.click();
-    }
-
     function exportarPcpCSV() {
       if (!pcpFiltered.length) return alert('Nenhuma OP filtrada para exportar.');
       const headers = ['Data_Plano', 'Data_Prog', 'Area', 'Maquina', 'Molde', 'Cliente', 'SAP', 'OP', 'Status', 'Saldo_OP', 'Cav', 'MOD', 'Ciclo_PCP', 'Ciclo_Lido', 'Desvio_s', 'Saving_Saldo_RS', 'Obs'];
@@ -3526,14 +3468,15 @@
         `"${it.statusOp}"`, it.saldoOp, it.cav, it.mod, it.cicloPcp.toFixed(2).replace('.', ','), it.cicloLidoReal.toFixed(2).replace('.', ','),
         it.desvioSeg.toFixed(2).replace('.', ','), it.savingSaldoOp.toFixed(2).replace('.', ','), `"${(it.observacoes || '').replace(/"/g, '""')}"`
       ].join(';'));
-      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
+')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Plano_Producao_Ciclos_Savings_${dataPlanoPcpAtiva.replace(/\//g, '-')}.csv`;
       link.click();
     }
 
-    // PLANOS DE AÇÃO (R013 E PCP)
+    // PLANOS DE AÇÃO (R013 E PCP) COM KPIS DE GOVERNANÇA
     function extrairCiclosDoPlano(cicloAtualStr) {
       const s = String(cicloAtualStr || '');
       const mPad = s.match(/Padr[ãa]o:\s*([\d\.]+s?)/i);
@@ -3560,23 +3503,44 @@
 
     function calcularSavingParaPlanoR013(p) {
       const maqNorm = normalizarCodigoMaquina(p.maquina);
-      const match = activeRecords.find(r => normalizarCodigoMaquina(r.maquina) === maqNorm && r.codigoSap === p.codigoSap)
-        || activeRecords.find(r => r.codigoSap === p.codigoSap);
+      const match = activeRecords.find(r => normalizarCodigoMaquina(r.maquina) === maqNorm && r.codigoSap === p.codigoSap) || activeRecords.find(r => r.codigoSap === p.codigoSap);
       if (match) return { valor: match.ganhoMensalEst || 0, isLento: match.eficCiclo < 100 };
       return null;
     }
 
     function calcularSavingParaPlanoPcp(p) {
       const maqNorm = normalizarCodigoMaquina(p.maquina);
-      const itPcp = activePcpRecords.find(x => normalizarCodigoMaquina(x.maquina) === maqNorm && x.codigoSap === p.codigoSap)
-        || activePcpRecords.find(x => x.codigoSap === p.codigoSap);
+      const itPcp = activePcpRecords.find(x => normalizarCodigoMaquina(x.maquina) === maqNorm && x.codigoSap === p.codigoSap) || activePcpRecords.find(x => x.codigoSap === p.codigoSap);
       const { pcpNum, realNum } = extrairCiclosDoPlanoPcp(p.cicloAtual);
       if (!itPcp || pcpNum <= 0 || realNum <= 0 || itPcp.saldoOp <= 0) return null;
       const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
       const phPcp = Math.trunc((3600 / pcpNum) * (itPcp.cav || 1)) || 1;
       const phReal = Math.trunc((3600 / realNum) * (itPcp.cav || 1)) || 1;
-      const saving = ((itPcp.saldoOp / phReal) - (itPcp.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (itPcp.mod || 1));
-      return Number(saving.toFixed(2));
+      return Number((((itPcp.saldoOp / phReal) - (itPcp.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (itPcp.mod || 1))).toFixed(2));
+    }
+
+    function atualizarKpisGovernanca(lista, origem) {
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+      const total = lista.length;
+      const concluidas = lista.filter(p => p.status === 'Concluído' || p.status === 'FTI Atualizada');
+      const atrasadas = lista.filter(p => {
+        if (p.status === 'Concluído' || p.status === 'FTI Atualizada' || !p.prazo) return false;
+        return new Date(p.prazo + 'T00:00:00') < hoje;
+      });
+      let capturado = 0, aberto = 0;
+      lista.forEach(p => {
+        const isDone = p.status === 'Concluído' || p.status === 'FTI Atualizada';
+        const val = origem === 'R013' ? (calcularSavingParaPlanoR013(p)?.valor || 0) : Math.abs(calcularSavingParaPlanoPcp(p) || 0);
+        if (isDone) capturado += val; else aberto += val;
+      });
+      const pct = total > 0 ? (concluidas.length / total) * 100 : 0;
+      const pref = origem === 'R013' ? 'kpiPa' : 'kpiPcpPa';
+      document.getElementById(pref + 'Pct').innerText = `${pct.toFixed(2)}%`;
+      document.getElementById(pref + 'Counts').innerText = `${concluidas.length} de ${total} ações`;
+      document.getElementById(pref + 'Atrasadas').innerText = atrasadas.length;
+      document.getElementById(pref + 'Capturado').innerText = fmtBRL(capturado).replace(',00', '');
+      document.getElementById(pref + 'Aberto').innerText = fmtBRL(aberto).replace(',00', '');
     }
 
     function atualizarBotoesSelecao(origem) {
@@ -3600,13 +3564,10 @@
       const filtro = document.getElementById(isPcp ? 'filtroStatusPlanoPcp' : 'filtroStatusPlano').value;
       const base = isPcp ? allPlanosPcp : allPlanos;
       const visiveis = filtro ? base.filter(p => p.status === filtro) : base;
-
       set.clear();
       if (checked) visiveis.forEach(p => set.add(p.id));
       atualizarBotoesSelecao(origem);
-
-      if (isPcp) renderizarTabelaPlanosPcp();
-      else renderizarTabelaPlanos();
+      if (isPcp) renderizarTabelaPlanosPcp(); else renderizarTabelaPlanos();
     }
 
     async function excluirSelecionados(origem) {
@@ -3614,26 +3575,12 @@
       const isPcp = origem === 'PCP';
       const set = isPcp ? selectedPlanosPCP : selectedPlanosR013;
       const ids = Array.from(set);
-      if (ids.length === 0) return;
-
-      if (!confirm(`Deseja excluir as ${ids.length} ações selecionadas?`)) return;
-
-      if (isPcp) {
-        allPlanosPcp = allPlanosPcp.filter(p => !set.has(p.id));
-        set.clear();
-        renderizarTabelaPlanosPcp();
-      } else {
-        allPlanos = allPlanos.filter(p => !set.has(p.id));
-        set.clear();
-        renderizarTabelaPlanos();
-      }
+      if (ids.length === 0 || !confirm(`Deseja excluir as ${ids.length} ações selecionadas?`)) return;
+      if (isPcp) { allPlanosPcp = allPlanosPcp.filter(p => !set.has(p.id)); set.clear(); renderizarTabelaPlanosPcp(); }
+      else { allPlanos = allPlanos.filter(p => !set.has(p.id)); set.clear(); renderizarTabelaPlanos(); }
       atualizarBotoesSelecao(origem);
-
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ tipo: isPcp ? 'EXCLUIR_LOTE_PLANOS_PCP' : 'EXCLUIR_LOTE_PLANOS', ids: ids })
-        });
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: isPcp ? 'EXCLUIR_LOTE_PLANOS_PCP' : 'EXCLUIR_LOTE_PLANOS', ids: ids }) });
       } catch (e) {}
     }
 
@@ -3641,33 +3588,19 @@
       if (userRole !== 'ADMIN') return;
       const isPcp = origem === 'PCP';
       const total = isPcp ? allPlanosPcp.length : allPlanos.length;
-      if (total === 0) { alert('Não há ações para limpar.'); return; }
-
-      if (!confirm(`ATENÇÃO: deseja apagar TODAS as ${total} ações de ${isPcp ? 'AÇÃO PCP' : 'PLANO AÇÃO (R013)'}? Esta ação não pode ser desfeita.`)) return;
-
-      if (isPcp) {
-        allPlanosPcp = [];
-        selectedPlanosPCP.clear();
-        renderizarTabelaPlanosPcp();
-      } else {
-        allPlanos = [];
-        selectedPlanosR013.clear();
-        renderizarTabelaPlanos();
-      }
+      if (total === 0) return alert('Não há ações para limpar.');
+      if (!confirm(`ATENÇÃO: deseja apagar TODAS as ${total} ações? Esta ação não pode ser desfeita.`)) return;
+      if (isPcp) { allPlanosPcp = []; selectedPlanosPCP.clear(); renderizarTabelaPlanosPcp(); }
+      else { allPlanos = []; selectedPlanosR013.clear(); renderizarTabelaPlanos(); }
       atualizarBotoesSelecao(origem);
-
       try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ tipo: isPcp ? 'LIMPAR_PLANOS_PCP' : 'LIMPAR_PLANOS' })
-        });
+        await fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: isPcp ? 'LIMPAR_PLANOS_PCP' : 'LIMPAR_PLANOS' }) });
       } catch (e) {}
     }
 
     async function gerarPlanosAutomaticos(origem = 'R013') {
       if (userRole !== 'ADMIN') return;
       const hoje = new Date().toLocaleDateString('pt-BR');
-
       if (origem === 'R013') {
         const limAbaixo = parseFloat(document.getElementById('regraAbaixoDe').value) || 0;
         const limAcima = parseFloat(document.getElementById('regraAcimaDe').value) || 999;
@@ -3676,7 +3609,6 @@
         const cliFiltro = document.getElementById('regraCliente').value;
         const respPadrao = document.getElementById('regraResp').value.trim() || 'Engenharia de Processos';
         if (activeRecords.length === 0) return alert('Nenhuma base carregada.');
-
         const candidatos = activeRecords.filter(r => {
           if (r.pecasProd < minVol) return false;
           if (cliFiltro && r.cliente !== cliFiltro) return false;
@@ -3684,8 +3616,7 @@
           const porDesvio = desvioMin > 0 && r.deltaSeg > desvioMin;
           return desvioMin > 0 ? porDesvio : porEfic;
         });
-
-        const chavesAbertas = new Set(allPlanos.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
+        const chavesAbertas = new Set(allPlanos.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
         const novos = [];
         candidatos.forEach(r => {
           const maqNorm = normalizarCodigoMaquina(r.maquina);
@@ -3699,7 +3630,7 @@
             dataCriacao: hoje, maquina: maqNorm, moldeFormatado: r.moldeFormatado, cliente: r.cliente, codigoSap: r.codigoSap, descricao: r.descricao,
             cicloAtual: `Padrão: ${r.cicloPadrao}s | Lido: ${r.cicloLido}s (${eficFmt}%)`,
             cicloAlvo: isLento ? `${r.cicloPadrao}s` : `${r.cicloLido}s`,
-            acao: isLento ? `[AUTO] Ciclo lento (${eficFmt}%). Auditar processo para atingir ${r.cicloPadrao}s.` : `[AUTO] Ciclo > 100% (${eficFmt}%). Validar peça e atualizar FTI no SAP para ${r.cicloLido}s.`,
+            acao: isLento ? `[Ajuste de Processo] Ciclo lento (${eficFmt}%). Auditar processo para atingir ${r.cicloPadrao}s.` : `[Atualização de FTI (SAP)] Ciclo > 100% (${eficFmt}%). Validar peça e atualizar FTI para ${r.cicloLido}s.`,
             responsavel: respPadrao, prazo: '', status: 'Pendente'
           });
         });
@@ -3716,19 +3647,15 @@
         const cliFiltro = document.getElementById('regraPcpCliente').value;
         const respPadrao = document.getElementById('regraPcpResp').value.trim() || 'Engenharia / PCP';
         if (activePcpRecords.length === 0) return alert('Importe um arquivo .xls do Plano de Produção primeiro.');
-
         const enriquecidos = enriquecerPcpComUltimosCiclos();
-        const chavesAbertas = new Set(allPlanosPcp.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
+        const chavesAbertas = new Set(allPlanosPcp.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
         const novos = [];
-
         enriquecidos.forEach(it => {
           if (it.saldoOp < minSaldo) return;
           if (cliFiltro && it.cliente !== cliFiltro) return;
           const porEfic = it.eficPcp > 0 && (it.eficPcp < limAbaixo || it.eficPcp > limAcima);
           const porDesvio = desvioMin > 0 && it.desvioSeg > desvioMin;
-          const incluir = desvioMin > 0 ? porDesvio : porEfic;
-          if (!incluir) return;
-
+          if (!(desvioMin > 0 ? porDesvio : porEfic)) return;
           const chave = `${it.maquina}|${it.codigoSap}`;
           if (chavesAbertas.has(chave)) return;
           chavesAbertas.add(chave);
@@ -3737,11 +3664,10 @@
             dataCriacao: hoje, maquina: it.maquina, moldeFormatado: it.moldeFormatado, cliente: it.cliente, codigoSap: it.codigoSap, descricao: it.descricao,
             cicloAtual: `PCP: ${it.cicloPcp}s | Real: ${it.cicloLidoReal || '-'}s (OP ${it.op})`,
             cicloAlvo: `${it.cicloPcp}s`,
-            acao: `[AUTO PCP] Desvio ${it.desvioSeg > 0 ? '+' : ''}${it.desvioSeg.toFixed(2)}s em relação ao programado (${it.cicloPcp}s). ${it.observacoes}`,
+            acao: `[Ajuste de Processo] Desvio ${it.desvioSeg > 0 ? '+' : ''}${it.desvioSeg.toFixed(2)}s em relação ao programado (${it.cicloPcp}s). ${it.observacoes}`,
             responsavel: respPadrao, prazo: '', status: 'Pendente'
           });
         });
-
         if (novos.length === 0) return alert('Nenhum novo item crítico do PCP sem plano aberto.');
         if (!confirm(`Gerar ${novos.length} planos de ação exclusivos para o PCP?`)) return;
         allPlanosPcp = [...allPlanosPcp, ...novos];
@@ -3767,6 +3693,7 @@
       document.getElementById('paDesc').value = item.descricao;
       document.getElementById('paCicloAtual').value = `Padrão: ${item.cicloPadrao}s | Lido: ${item.cicloLido}s (${eficFmt}%)`;
       document.getElementById('paCicloAlvo').value = `${item.cicloPadrao}s`;
+      document.getElementById('paCausa').value = item.eficCiclo >= 100 ? 'Atualização de FTI (SAP)' : 'Ajuste de Processo';
       document.getElementById('paAcao').value = '';
       document.getElementById('paResponsavel').value = '';
       document.getElementById('paPrazo').value = '';
@@ -3789,6 +3716,7 @@
       document.getElementById('paDesc').value = it.descricao;
       document.getElementById('paCicloAtual').value = `PCP: ${it.cicloPcp}s | Real: ${it.cicloLidoReal || '-'}s (OP ${it.op})`;
       document.getElementById('paCicloAlvo').value = `${it.cicloPcp}s`;
+      document.getElementById('paCausa').value = 'Ajuste de Processo';
       document.getElementById('paAcao').value = it.observacoes ? `Prioridade PCP (${it.observacoes}): estabilizar ciclo.` : '';
       document.getElementById('paResponsavel').value = '';
       document.getElementById('paPrazo').value = '';
@@ -3816,13 +3744,14 @@
       document.getElementById('modalPlano').style.display = 'flex';
     }
 
-    function fecharModalPlano() {
-      document.getElementById('modalPlano').style.display = 'none';
-    }
+    function fecharModalPlano() { document.getElementById('modalPlano').style.display = 'none'; }
 
     async function confirmarSalvarPlano() {
       if (userRole !== 'ADMIN') return;
       const destino = document.getElementById('paDestino').value;
+      const causa = document.getElementById('paCausa').value;
+      let acaoTxt = document.getElementById('paAcao').value.trim();
+      if (causa && !acaoTxt.startsWith('[')) acaoTxt = `[${causa}] ${acaoTxt}`;
       const plano = {
         id: document.getElementById('paId').value || (destino === 'PCP' ? 'PCP-' : 'PA-') + Date.now(),
         dataCriacao: new Date().toLocaleDateString('pt-BR'),
@@ -3833,7 +3762,7 @@
         descricao: document.getElementById('paDesc').value,
         cicloAtual: document.getElementById('paCicloAtual').value,
         cicloAlvo: document.getElementById('paCicloAlvo').value,
-        acao: document.getElementById('paAcao').value,
+        acao: acaoTxt,
         responsavel: document.getElementById('paResponsavel').value,
         prazo: document.getElementById('paPrazo').value,
         status: document.getElementById('paStatus').value
@@ -3847,8 +3776,7 @@
     }
 
     async function excluirPlano(id, destino = 'R013') {
-      if (userRole !== 'ADMIN') return;
-      if (!confirm('Deseja excluir este plano de ação?')) return;
+      if (userRole !== 'ADMIN' || !confirm('Deseja excluir este plano de ação?')) return;
       if (destino === 'PCP') { allPlanosPcp = allPlanosPcp.filter(p => p.id !== id); selectedPlanosPCP.delete(id); renderizarTabelaPlanosPcp(); }
       else { allPlanos = allPlanos.filter(p => p.id !== id); selectedPlanosR013.delete(id); renderizarTabelaPlanos(); }
       atualizarBotoesSelecao(destino);
@@ -3859,30 +3787,24 @@
 
     function renderizarTabelaPlanos() {
       document.getElementById('badgePlanosCount').innerText = allPlanos.length;
+      atualizarKpisGovernanca(allPlanos, 'R013');
       const isAdmin = userRole === 'ADMIN';
       const filtro = document.getElementById('filtroStatusPlano').value;
       const lista = filtro ? allPlanos.filter(p => p.status === filtro) : allPlanos;
       const cols = COL_CONFIG.planos.filter(c => c.visible);
       const allChecked = lista.length > 0 && lista.every(p => selectedPlanosR013.has(p.id));
-
       document.getElementById('theadPlanos').innerHTML = `<tr>` +
         (isAdmin ? `<th style="width:28px;"><input type="checkbox" class="chk-row" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllPlanos('R013', this.checked)"></th>` : '') +
-        cols.map(c => `<th>${c.label}</th>`).join('') +
-        (isAdmin ? `<th>OPÇÕES</th>` : '') +
-      `</tr>`;
-
+        cols.map(c => `<th>${c.label}</th>`).join('') + (isAdmin ? `<th>OPÇÕES</th>` : '') + `</tr>`;
       document.getElementById('planosTableBody').innerHTML = lista.map(p => {
         let badge = 'pill-noise';
         if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
         else if (p.status === 'Pendente') badge = 'pill-danger';
+        else if (p.status === 'Aguardando Manutenção') badge = 'pill-gray';
         const { padrao, lido, eficNum, eficFmt } = extrairCiclosDoPlano(p.cicloAtual);
         const eficClass = eficNum === null ? 'pill-info' : (eficNum < 100 ? 'pill-danger' : 'pill-ok');
-
         const savObj = calcularSavingParaPlanoR013(p);
-        const savHtml = savObj
-          ? `<span style="color:${savObj.isLento ? '#b45309' : '#047857'}; font-weight:700;">${fmtBRL(savObj.valor).replace(',00', '')}</span>`
-          : `<span style="color:var(--text-light);">-</span>`;
-
+        const savHtml = savObj ? `<span style="color:${savObj.isLento ? '#b45309' : '#047857'}; font-weight:700;">${fmtBRL(savObj.valor).replace(',00', '')}</span>` : `<span style="color:var(--text-light);">-</span>`;
         const cellMap = {
           dataCriacao: `<td>${p.dataCriacao}</td>`,
           maquina: `<td><strong>${normalizarCodigoMaquina(p.maquina)}</strong></td>`,
@@ -3899,48 +3821,39 @@
           prazo: `<td>${p.prazo || '-'}</td>`,
           status: `<td><span class="pill ${badge}">${p.status.toUpperCase()}</span></td>`
         };
-
         return `<tr>` +
           (isAdmin ? `<td><input type="checkbox" class="chk-row" ${selectedPlanosR013.has(p.id) ? 'checked' : ''} onchange="toggleSelectPlano('R013', '${p.id}', this.checked)"></td>` : '') +
           cols.map(c => cellMap[c.key]).join('') +
-          (isAdmin ? `<td style="display:flex; gap:4px;"><button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "R013")'>EDITAR</button><button class="btn-del-mini" onclick="excluirPlano('${p.id}', 'R013')">X</button></td>` : '') +
-        `</tr>`;
+          (isAdmin ? `<td style="display:flex; gap:4px;"><button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "R013")'>EDITAR</button><button class="btn-del-mini" onclick="excluirPlano('${p.id}', 'R013')">X</button></td>` : '') + `</tr>`;
       }).join('');
       atualizarBotoesSelecao('R013');
     }
 
     function renderizarTabelaPlanosPcp() {
       document.getElementById('badgePlanosPcpCount').innerText = allPlanosPcp.length;
+      atualizarKpisGovernanca(allPlanosPcp, 'PCP');
       const isAdmin = userRole === 'ADMIN';
       const filtro = document.getElementById('filtroStatusPlanoPcp').value;
       const lista = filtro ? allPlanosPcp.filter(p => p.status === filtro) : allPlanosPcp;
       const cols = COL_CONFIG.planosPcp.filter(c => c.visible);
       const allChecked = lista.length > 0 && lista.every(p => selectedPlanosPCP.has(p.id));
-
       document.getElementById('theadPlanosPcp').innerHTML = `<tr>` +
         (isAdmin ? `<th style="width:28px;"><input type="checkbox" class="chk-row" ${allChecked ? 'checked' : ''} onchange="toggleSelectAllPlanos('PCP', this.checked)"></th>` : '') +
-        cols.map(c => `<th>${c.label}</th>`).join('') +
-        (isAdmin ? `<th>OPÇÕES</th>` : '') +
-      `</tr>`;
-
+        cols.map(c => `<th>${c.label}</th>`).join('') + (isAdmin ? `<th>OPÇÕES</th>` : '') + `</tr>`;
       document.getElementById('planosPcpTableBody').innerHTML = lista.map(p => {
         let badge = 'pill-noise';
         if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
         else if (p.status === 'Pendente') badge = 'pill-danger';
-
+        else if (p.status === 'Aguardando Manutenção') badge = 'pill-gray';
         const { pcpStr, realStr, desvioNum } = extrairCiclosDoPlanoPcp(p.cicloAtual);
         let desvioHtml = '<span style="color:var(--text-light);">-</span>';
         if (desvioNum !== null) {
           const dClass = desvioNum > 0.2 ? 'pill-danger' : (desvioNum < -0.2 ? 'pill-ok' : 'pill-info');
           desvioHtml = `<span class="pill ${dClass}">${desvioNum > 0 ? '+' : ''}${desvioNum.toFixed(2)}s</span>`;
         }
-
         const savingVal = calcularSavingParaPlanoPcp(p);
         const savColor = savingVal > 0 ? '#b45309' : (savingVal < 0 ? '#047857' : '#64748b');
-        const savHtml = savingVal !== null
-          ? `<span style="color:${savColor}; font-weight:700;">${fmtBRL(Math.abs(savingVal))}</span>`
-          : `<span style="color:var(--text-light);">-</span>`;
-
+        const savHtml = savingVal !== null ? `<span style="color:${savColor}; font-weight:700;">${fmtBRL(Math.abs(savingVal))}</span>` : `<span style="color:var(--text-light);">-</span>`;
         const cellMap = {
           dataCriacao: `<td>${p.dataCriacao}</td>`,
           maquina: `<td><strong>${normalizarCodigoMaquina(p.maquina)}</strong></td>`,
@@ -3957,12 +3870,10 @@
           prazo: `<td>${p.prazo || '-'}</td>`,
           status: `<td><span class="pill ${badge}">${p.status.toUpperCase()}</span></td>`
         };
-
         return `<tr>` +
           (isAdmin ? `<td><input type="checkbox" class="chk-row" ${selectedPlanosPCP.has(p.id) ? 'checked' : ''} onchange="toggleSelectPlano('PCP', '${p.id}', this.checked)"></td>` : '') +
           cols.map(c => cellMap[c.key]).join('') +
-          (isAdmin ? `<td style="display:flex; gap:4px;"><button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "PCP")'>EDITAR</button><button class="btn-del-mini" onclick="excluirPlano('${p.id}', 'PCP')">X</button></td>` : '') +
-        `</tr>`;
+          (isAdmin ? `<td style="display:flex; gap:4px;"><button class="btn-action-mini" onclick='abrirModalPlano(${JSON.stringify(p)}, "PCP")'>EDITAR</button><button class="btn-del-mini" onclick="excluirPlano('${p.id}', 'PCP')">X</button></td>` : '') + `</tr>`;
       }).join('');
       atualizarBotoesSelecao('PCP');
     }
@@ -3977,7 +3888,8 @@
         r.deltaSeg.toFixed(3).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
         r.pecasProd, (r.ganhoMensalEst || 0).toFixed(2).replace('.', ',')
       ].join(';'));
-      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['﻿' + [headers.join(';'), ...lines].join('
+')], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.download = `Eficiencia_Ciclo_${periodoAtivo.replace(/\//g, '-')}.csv`;

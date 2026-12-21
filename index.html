@@ -1183,6 +1183,9 @@
       <label for="regraAcimaDe">EFIC. &gt; (%):</label>
       <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
 
+      <label for="regraDesvioMin">DESVIO LENTO &gt; (S):</label>
+      <input type="number" id="regraDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
+
       <label for="regraMinPecas">VOL. MÍN.:</label>
       <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
 
@@ -1447,6 +1450,7 @@
         { key: 'padrao', label: 'C. PADRÃO', visible: true },
         { key: 'lido', label: 'C. LIDO', visible: true },
         { key: 'efic', label: 'EFIC.', visible: true },
+        { key: 'saving', label: 'SAVING/MÊS', visible: true },
         { key: 'cicloAlvo', label: 'ALVO', visible: true },
         { key: 'acao', label: 'AÇÃO TÉCNICA', visible: true },
         { key: 'responsavel', label: 'RESPONSÁVEL', visible: true },
@@ -1459,7 +1463,10 @@
         { key: 'moldeFormatado', label: 'MOLDE', visible: true },
         { key: 'cliente', label: 'CLIENTE', visible: true },
         { key: 'codigoSap', label: 'SAP', visible: true },
-        { key: 'cicloAtual', label: 'CICLO PCP / REAL', visible: true },
+        { key: 'cicloPcp', label: 'C. PCP', visible: true },
+        { key: 'cicloReal', label: 'C. REAL', visible: true },
+        { key: 'desvio', label: 'DESVIO', visible: true },
+        { key: 'saving', label: 'SAVING SALDO', visible: true },
         { key: 'cicloAlvo', label: 'ALVO', visible: true },
         { key: 'acao', label: 'AÇÃO TÉCNICA / PCP', visible: true },
         { key: 'responsavel', label: 'RESPONSÁVEL', visible: true },
@@ -1993,16 +2000,14 @@
         badge.innerText = `SALVO (${metaSemana.salvoEm})`;
       }
 
-      document.getElementById('kpiGeral').innerText = `${(metaSemana.eficCicloGeral || 0).toFixed(2)}%`;
-      document.getElementById('kpiPond').innerText =
-        `Pond.: ${(metaSemana.eficCicloPond || 0).toFixed(2)}% | Padrão: ${metaSemana.cicloPadraoGeral || 0}s vs Lido: ${metaSemana.cicloLidoGeral || 0}s`;
-
       popularFiltrosSelect(activeRecords);
       filtrarSelectSaving();
       aplicarFiltros();
       renderizarAnaliseClientes();
       renderizarRankingSavings();
       renderizarTabelaPcp();
+      renderizarTabelaPlanos();
+      renderizarTabelaPlanosPcp();
     }
 
     function mudarAbaPrincipal(aba) {
@@ -2288,8 +2293,52 @@
       const maquinaSel = document.getElementById('filterMaquina').value;
       const termo = document.getElementById('searchBox').value.toLowerCase().trim();
 
-      const abaixoReais = activeRecords.filter(r => r.eficCiclo < 100 && r.pecasProd >= minPecas);
-      const acimaReais  = activeRecords.filter(r => r.eficCiclo >= 100 && r.pecasProd >= minPecas);
+      // Base filtrada por Cliente / Máquina / Busca (para atualizar todos os KPIs dinamicamente)
+      const baseContexto = activeRecords.filter(r => {
+        if (clienteSel && r.cliente !== clienteSel) return false;
+        if (maquinaSel && r.maquina !== maquinaSel) return false;
+        if (termo) {
+          const match =
+            r.maquina.toLowerCase().includes(termo) ||
+            r.moldeFormatado.toLowerCase().includes(termo) ||
+            r.cliente.toLowerCase().includes(termo) ||
+            r.codigoSap.toLowerCase().includes(termo) ||
+            r.descricao.toLowerCase().includes(termo);
+          if (!match) return false;
+        }
+        return true;
+      });
+
+      const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
+      const semFiltroTexto = !clienteSel && !maquinaSel && !termo;
+
+      if (semFiltroTexto && metaSemana.eficCicloGeral) {
+        document.getElementById('kpiGeral').innerText = `${(metaSemana.eficCicloGeral || 0).toFixed(2)}%`;
+        document.getElementById('kpiPond').innerText =
+          `Pond.: ${(metaSemana.eficCicloPond || 0).toFixed(2)}% | Padrão: ${metaSemana.cicloPadraoGeral || 0}s vs Lido: ${metaSemana.cicloLidoGeral || 0}s`;
+      } else {
+        const validosKpi = baseContexto.filter(r => r.pecasProd >= minPecas);
+        const conjuntoKpi = validosKpi.length > 0 ? validosKpi : baseContexto;
+        if (conjuntoKpi.length > 0) {
+          const somaEfic = conjuntoKpi.reduce((a, r) => a + r.eficCiclo, 0);
+          const mediaEfic = somaEfic / conjuntoKpi.length;
+          const totalPcs = conjuntoKpi.reduce((a, r) => a + r.pecasProd, 0);
+          const eficPond = totalPcs > 0
+            ? conjuntoKpi.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPcs
+            : mediaEfic;
+          const padMedio = conjuntoKpi.reduce((a, r) => a + r.cicloPadrao, 0) / conjuntoKpi.length;
+          const lidoMedio = conjuntoKpi.reduce((a, r) => a + r.cicloLido, 0) / conjuntoKpi.length;
+          document.getElementById('kpiGeral').innerText = `${mediaEfic.toFixed(2)}%`;
+          document.getElementById('kpiPond').innerText =
+            `Pond.: ${eficPond.toFixed(2)}% | Padrão: ${padMedio.toFixed(2)}s vs Lido: ${lidoMedio.toFixed(2)}s`;
+        } else {
+          document.getElementById('kpiGeral').innerText = '--%';
+          document.getElementById('kpiPond').innerText = 'Nenhum registro no filtro';
+        }
+      }
+
+      const abaixoReais = baseContexto.filter(r => r.eficCiclo < 100 && r.pecasProd >= minPecas);
+      const acimaReais  = baseContexto.filter(r => r.eficCiclo >= 100 && r.pecasProd >= minPecas);
       const somaPerdaMes = abaixoReais.reduce((acc, r) => acc + (r.ganhoMensalEst || 0), 0);
 
       document.getElementById('kpiAbaixoReais').innerText = abaixoReais.length;
@@ -2306,21 +2355,10 @@
         document.getElementById('kpiPiorRitmoSub').innerText = 'Nenhum item abaixo de 100%';
       }
 
-      let filtrados = activeRecords.filter(r => {
+      let filtrados = baseContexto.filter(r => {
         if (modoAtual === 'BELOW' && !(r.eficCiclo < 100 && r.pecasProd >= minPecas)) return false;
         if (modoAtual === 'ABOVE' && !(r.eficCiclo >= 100 && r.pecasProd >= minPecas)) return false;
         if (modoAtual === 'NOISE' && !(r.pecasProd < minPecas)) return false;
-        if (clienteSel && r.cliente !== clienteSel) return false;
-        if (maquinaSel && r.maquina !== maquinaSel) return false;
-        if (termo) {
-          const match =
-            r.maquina.toLowerCase().includes(termo) ||
-            r.moldeFormatado.toLowerCase().includes(termo) ||
-            r.cliente.toLowerCase().includes(termo) ||
-            r.codigoSap.toLowerCase().includes(termo) ||
-            r.descricao.toLowerCase().includes(termo);
-          if (!match) return false;
-        }
         return true;
       });
 
@@ -2867,6 +2905,7 @@
       activePcpRecords = allPcpRecords.filter(p => p.dataPlano === dataPlanoPcpAtiva);
       popularFiltrosPcp();
       renderizarTabelaPcp();
+      renderizarTabelaPlanosPcp();
     }
 
     function popularFiltrosPcp() {
@@ -2995,7 +3034,7 @@
       link.click();
     }
 
-    // ABAS 5 E 7: PLANOS DE AÇÃO (EXCLUSÃO MÚLTIPLA + LIMPAR TUDO + SELETOR DE COLUNAS)
+    // ABAS 5 E 7: PLANOS DE AÇÃO (EXCLUSÃO MÚLTIPLA + LIMPAR TUDO + SELETOR DE COLUNAS + SAVINGS)
     function extrairCiclosDoPlano(cicloAtualStr) {
       const s = String(cicloAtualStr || '');
       const mPad = s.match(/Padr[ãa]o:\s*([\d\.]+s?)/i);
@@ -3006,6 +3045,39 @@
       const eficNum = mEfic ? parseFloat(mEfic[1]) : null;
       const eficFmt = eficNum !== null && !isNaN(eficNum) ? `${eficNum.toFixed(2)}%` : '-';
       return { padrao, lido, eficNum, eficFmt };
+    }
+
+    function extrairCiclosDoPlanoPcp(cicloAtualStr) {
+      const s = String(cicloAtualStr || '');
+      const mPcp = s.match(/PCP:\s*([\d\.]+s?)/i);
+      const mReal = s.match(/Real:\s*([\d\.]+s?)/i);
+      const pcpStr = mPcp ? mPcp[1] : '-';
+      const realStr = mReal ? mReal[1] : '-';
+      const pcpNum = mPcp ? parseFloat(mPcp[1]) : 0;
+      const realNum = mReal ? parseFloat(mReal[1]) : 0;
+      const desvioNum = (pcpNum > 0 && realNum > 0) ? (realNum - pcpNum) : null;
+      return { pcpStr, realStr, pcpNum, realNum, desvioNum };
+    }
+
+    function calcularSavingParaPlanoR013(p) {
+      const maqNorm = normalizarCodigoMaquina(p.maquina);
+      const match = activeRecords.find(r => normalizarCodigoMaquina(r.maquina) === maqNorm && r.codigoSap === p.codigoSap)
+        || activeRecords.find(r => r.codigoSap === p.codigoSap);
+      if (match) return { valor: match.ganhoMensalEst || 0, isLento: match.eficCiclo < 100 };
+      return null;
+    }
+
+    function calcularSavingParaPlanoPcp(p) {
+      const maqNorm = normalizarCodigoMaquina(p.maquina);
+      const itPcp = activePcpRecords.find(x => normalizarCodigoMaquina(x.maquina) === maqNorm && x.codigoSap === p.codigoSap)
+        || activePcpRecords.find(x => x.codigoSap === p.codigoSap);
+      const { pcpNum, realNum } = extrairCiclosDoPlanoPcp(p.cicloAtual);
+      if (!itPcp || pcpNum <= 0 || realNum <= 0 || itPcp.saldoOp <= 0) return null;
+      const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
+      const phPcp = Math.trunc((3600 / pcpNum) * (itPcp.cav || 1)) || 1;
+      const phReal = Math.trunc((3600 / realNum) * (itPcp.cav || 1)) || 1;
+      const saving = ((itPcp.saldoOp / phReal) - (itPcp.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (itPcp.mod || 1));
+      return Number(saving.toFixed(2));
     }
 
     function atualizarBotoesSelecao(origem) {
@@ -3100,12 +3172,20 @@
       if (origem === 'R013') {
         const limAbaixo = parseFloat(document.getElementById('regraAbaixoDe').value) || 0;
         const limAcima = parseFloat(document.getElementById('regraAcimaDe').value) || 999;
+        const desvioMin = parseFloat(document.getElementById('regraDesvioMin').value) || 0;
         const minVol = parseInt(document.getElementById('regraMinPecas').value, 10) || 0;
         const cliFiltro = document.getElementById('regraCliente').value;
         const respPadrao = document.getElementById('regraResp').value.trim() || 'Engenharia de Processos';
         if (activeRecords.length === 0) return alert('Nenhuma semana carregada.');
 
-        const candidatos = activeRecords.filter(r => r.pecasProd >= minVol && (!cliFiltro || r.cliente === cliFiltro) && (r.eficCiclo < limAbaixo || r.eficCiclo > limAcima));
+        const candidatos = activeRecords.filter(r => {
+          if (r.pecasProd < minVol) return false;
+          if (cliFiltro && r.cliente !== cliFiltro) return false;
+          const porEfic = r.eficCiclo < limAbaixo || r.eficCiclo > limAcima;
+          const porDesvio = desvioMin > 0 && r.deltaSeg > desvioMin;
+          return desvioMin > 0 ? porDesvio : porEfic;
+        });
+
         const chavesAbertas = new Set(allPlanos.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
         const novos = [];
         candidatos.forEach(r => {
@@ -3296,6 +3376,11 @@
         const { padrao, lido, eficNum, eficFmt } = extrairCiclosDoPlano(p.cicloAtual);
         const eficClass = eficNum === null ? 'pill-info' : (eficNum < 100 ? 'pill-danger' : 'pill-ok');
 
+        const savObj = calcularSavingParaPlanoR013(p);
+        const savHtml = savObj
+          ? `<span style="color:${savObj.isLento ? '#b45309' : '#047857'}; font-weight:700;">${fmtBRL(savObj.valor).replace(',00', '')}</span>`
+          : `<span style="color:var(--text-light);">-</span>`;
+
         const cellMap = {
           dataCriacao: `<td>${p.dataCriacao}</td>`,
           maquina: `<td><strong>${normalizarCodigoMaquina(p.maquina)}</strong></td>`,
@@ -3305,6 +3390,7 @@
           padrao: `<td>${padrao}</td>`,
           lido: `<td>${lido}</td>`,
           efic: `<td><span class="pill ${eficClass}">${eficFmt}</span></td>`,
+          saving: `<td>${savHtml}</td>`,
           cicloAlvo: `<td><strong>${p.cicloAlvo}</strong></td>`,
           acao: `<td class="td-desc" title="${p.acao}">${p.acao}</td>`,
           responsavel: `<td>${p.responsavel}</td>`,
@@ -3340,13 +3426,29 @@
         if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
         else if (p.status === 'Pendente') badge = 'pill-danger';
 
+        const { pcpStr, realStr, desvioNum } = extrairCiclosDoPlanoPcp(p.cicloAtual);
+        let desvioHtml = '<span style="color:var(--text-light);">-</span>';
+        if (desvioNum !== null) {
+          const dClass = desvioNum > 0.2 ? 'pill-danger' : (desvioNum < -0.2 ? 'pill-ok' : 'pill-info');
+          desvioHtml = `<span class="pill ${dClass}">${desvioNum > 0 ? '+' : ''}${desvioNum.toFixed(2)}s</span>`;
+        }
+
+        const savingVal = calcularSavingParaPlanoPcp(p);
+        const savColor = savingVal > 0 ? '#b45309' : (savingVal < 0 ? '#047857' : '#64748b');
+        const savHtml = savingVal !== null
+          ? `<span style="color:${savColor}; font-weight:700;">${fmtBRL(Math.abs(savingVal))}</span>`
+          : `<span style="color:var(--text-light);">-</span>`;
+
         const cellMap = {
           dataCriacao: `<td>${p.dataCriacao}</td>`,
           maquina: `<td><strong>${normalizarCodigoMaquina(p.maquina)}</strong></td>`,
           moldeFormatado: `<td class="td-molde">${p.moldeFormatado}</td>`,
           cliente: `<td>${p.cliente}</td>`,
           codigoSap: `<td class="td-sap">${p.codigoSap}</td>`,
-          cicloAtual: `<td>${p.cicloAtual}</td>`,
+          cicloPcp: `<td>${pcpStr}</td>`,
+          cicloReal: `<td>${realStr}</td>`,
+          desvio: `<td>${desvioHtml}</td>`,
+          saving: `<td>${savHtml}</td>`,
           cicloAlvo: `<td><strong>${p.cicloAlvo}</strong></td>`,
           acao: `<td class="td-desc" title="${p.acao}">${p.acao}</td>`,
           responsavel: `<td>${p.responsavel}</td>`,

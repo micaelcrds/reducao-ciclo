@@ -102,7 +102,7 @@
       text-align: center;
     }
 
-    /* HEADER ORGANIZADO E LIMPO */
+    /* HEADER ORGANIZADO */
     header {
       display: flex;
       justify-content: space-between;
@@ -157,9 +157,9 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 5px 8px;
-      font-size: 9.5px;
-      font-weight: 700;
+      padding: 5px 12px;
+      font-size: 10px;
+      font-weight: 800;
       text-transform: uppercase;
       border-radius: 6px;
       cursor: pointer;
@@ -168,6 +168,38 @@
     }
     .nav-btn:hover { color: var(--text-main); background: var(--bg-hover); }
     .nav-btn.active { background: var(--accent); color: #ffffff; }
+
+    /* SUB-NAVEGAÇÃO */
+    .sub-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .sub-nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .sub-nav-btn:hover { color: var(--text-main); background: var(--bg-card); }
+    .sub-nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border-color: #7dd3fc;
+    }
 
     .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
@@ -311,14 +343,14 @@
     }
     .btn-del-mini:hover { background: var(--danger); color: #ffffff; }
 
-    .view-section {
+    .top-section, .view-section {
       display: none;
       flex-direction: column;
       flex: 1;
       min-height: 0;
       gap: 8px;
     }
-    .view-section.active { display: flex; }
+    .top-section.active, .view-section.active { display: flex; }
 
     .kpi-grid {
       display: grid;
@@ -364,7 +396,7 @@
       outline: none;
     }
     .filter-select:focus, .search-input:focus, .num-input:focus { border-color: var(--accent); background: #fff; }
-    .num-input { width: 54px; text-align: center; font-weight: 700; }
+    .num-input { width: 56px; text-align: center; font-weight: 700; }
     .search-input { flex: 1; min-width: 130px; }
 
     .btn-group {
@@ -773,7 +805,7 @@
     </div>
   </div>
 
-  <!-- HEADER -->
+  <!-- HEADER PRINCIPAL (3 MÓDULOS) -->
   <header>
     <div class="brand">
       <img src="logo.png" alt="TUTIPLAST" class="company-logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
@@ -784,18 +816,14 @@
     </div>
 
     <nav class="nav-views">
-      <button class="nav-btn active" id="navGeral" onclick="mudarAbaPrincipal('GERAL')">GERAL &amp; FOCO</button>
-      <button class="nav-btn" id="navClientes" onclick="mudarAbaPrincipal('CLIENTES')">POR CLIENTE</button>
-      <button class="nav-btn" id="navHistorico" onclick="mudarAbaPrincipal('HISTORICO')">HISTÓRICO</button>
-      <button class="nav-btn" id="navSavings" onclick="mudarAbaPrincipal('SAVINGS')">SAVINGS</button>
-      <button class="nav-btn" id="navPlanos" onclick="mudarAbaPrincipal('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
-      <button class="nav-btn" id="navPcp" onclick="mudarAbaPrincipal('PCP')">PLANO PRODUÇÃO</button>
-      <button class="nav-btn" id="navPlanosPcp" onclick="mudarAbaPrincipal('PLANOS_PCP')">AÇÃO PCP (<span id="badgePlanosPcpCount">0</span>)</button>
+      <button class="nav-btn active" id="navTopR013" onclick="mudarAbaTopo('R013')">R013 / GERAL</button>
+      <button class="nav-btn" id="navTopConsolidado" onclick="mudarAbaTopo('CONSOLIDADO')">CONSOLIDADO</button>
+      <button class="nav-btn" id="navTopPcp" onclick="mudarAbaTopo('PCP')">PLANO PRODUÇÃO</button>
     </nav>
 
     <div class="header-actions">
-      <div class="semana-box" title="Selecione o período semanal">
-        <label for="selectPeriodo">SEM.</label>
+      <div class="semana-box" title="Selecione o período ou o último ciclo atual">
+        <label for="selectPeriodo">BASE:</label>
         <select id="selectPeriodo" onchange="trocarPeriodoAtivo()"></select>
       </div>
 
@@ -807,363 +835,429 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- ABA 1: GERAL & FOCO                                                   -->
+  <!-- MÓDULO 1: R013 / GERAL                                                -->
   <!-- ===================================================================== -->
-  <div id="viewGeral" class="view-section active">
-    <section class="kpi-grid">
-      <div class="kpi-card">
-        <span class="kpi-label">EFIC. CICLO GERAL</span>
-        <span class="kpi-val" id="kpiGeral" style="color: var(--accent);">--%</span>
-        <span class="kpi-sub" id="kpiPond">Ponderada: --%</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">ABAIXO DE 100% (CRÍTICO)</span>
-        <span class="kpi-val" id="kpiAbaixoReais" style="color: var(--danger);">0</span>
-        <span class="kpi-sub" id="kpiAbaixoSub">Ciclo lido mais lento</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">ACIMA DE 100% (ATUALIZAR FTI)</span>
-        <span class="kpi-val" id="kpiAcimaReais" style="color: var(--success);">0</span>
-        <span class="kpi-sub">Ciclo mais rápido que padrão</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">POTENCIAL PERDA / MÊS (&lt; 100%)</span>
-        <span class="kpi-val" id="kpiPotencialMes" style="color: var(--warning);">R$ 0</span>
-        <span class="kpi-sub">Soma estimada (pçs x 4,33)</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">PIOR RITMO REAL (&lt; 100%)</span>
-        <span class="kpi-val" id="kpiPiorRitmo" style="color: var(--danger);">--</span>
-        <span class="kpi-sub" id="kpiPiorRitmoSub">Máquina / Molde</span>
-      </div>
-    </section>
-
-    <section class="filter-bar">
-      <div class="btn-group">
-        <button class="btn-tab active-danger" id="tabBelow" onclick="setModo('BELOW')">ABAIXO 100%</button>
-        <button class="btn-tab" id="tabAbove" onclick="setModo('ABOVE')">ACIMA 100% (FTI)</button>
-        <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">RUÍDO (&lt; CORTE)</button>
-        <button class="btn-tab" id="tabAll" onclick="setModo('ALL')">TODOS</button>
-      </div>
-
-      <button class="btn-auto" onclick="ordenarPorImpactoFinanceiro()" title="Ordena do maior para o menor ganho mensal em R$">IMPACTO (R$)</button>
-
-      <label for="minPecas">CORTE:</label>
-      <input type="number" id="minPecas" class="num-input" value="150" min="0" step="50" onchange="aplicarFiltros()">
-
-      <label for="filterCliente">CLIENTE:</label>
-      <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()">
-        <option value="">TODOS</option>
-      </select>
-
-      <label for="filterMaquina">MÁQ.:</label>
-      <select id="filterMaquina" class="filter-select" onchange="aplicarFiltros()">
-        <option value="">TODAS</option>
-      </select>
-
-      <input type="text" id="searchBox" class="search-input" placeholder="Buscar molde, SAP, descrição..." onkeyup="aplicarFiltros()">
-
-      <div class="col-picker-wrap">
-        <button class="btn-secondary" onclick="toggleMenuColunas('geral')">COLUNAS</button>
-        <div class="col-picker-menu" id="menuColGeral"></div>
-      </div>
-
-      <button class="btn-secondary" onclick="limparFiltros()">LIMPAR</button>
-      <button class="btn-secondary" onclick="exportarCSV()">CSV</button>
-    </section>
-
-    <main class="main-grid">
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
-          <span style="font-size: 10px; color: var(--text-light);" id="chartSubMeta">Molde + Descrição + Tempo</span>
-        </div>
-        <div class="chart-box">
-          <canvas id="cicloChart"></canvas>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title" id="tableTitle">DETALHAMENTO POR MÁQUINA / MOLDE</span>
-          <span style="font-size: 10px; color: var(--text-light);">Clique na coluna para ordenar</span>
-        </div>
-        <div class="table-wrapper">
-          <table>
-            <thead id="theadGeral"></thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ABA 2: POR CLIENTE                                                    -->
-  <!-- ===================================================================== -->
-  <div id="viewClientes" class="view-section">
-    <div class="split-50">
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">EFICIÊNCIA MÉDIA DE CICLO POR CLIENTE</span>
-          <span style="font-size: 10px; color: var(--text-light);">Vermelho &lt; 100% | Verde &ge; 100%</span>
-        </div>
-        <div class="chart-box">
-          <canvas id="clienteChart"></canvas>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">CONSOLIDADO POR CLIENTE</span>
-        </div>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>CLIENTE</th>
-                <th>MOLDES ATIVOS</th>
-                <th>ABAIXO 100%</th>
-                <th>ACIMA 100%</th>
-                <th>EFIC. MÉDIA</th>
-                <th>PIOR EFICIÊNCIA</th>
-                <th>TOTAL PEÇAS</th>
-                <th>FILTRO</th>
-              </tr>
-            </thead>
-            <tbody id="clienteTableBody"></tbody>
-          </table>
-        </div>
-      </div>
+  <div id="topR013" class="top-section active">
+    <div class="sub-nav-bar">
+      <button class="sub-nav-btn active" id="navGeral" onclick="mudarSubR013('GERAL')">GERAL &amp; FOCO</button>
+      <button class="sub-nav-btn" id="navClientes" onclick="mudarSubR013('CLIENTES')">POR CLIENTE</button>
+      <button class="sub-nav-btn" id="navHistorico" onclick="mudarSubR013('HISTORICO')">HISTÓRICO</button>
+      <button class="sub-nav-btn" id="navSavings" onclick="mudarSubR013('SAVINGS')">SAVINGS</button>
+      <button class="sub-nav-btn" id="navPlanos" onclick="mudarSubR013('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- ABA 3: HISTÓRICO PRODUTO                                              -->
-  <!-- ===================================================================== -->
-  <div id="viewHistorico" class="view-section">
-    <section class="filter-bar">
-      <label for="histClienteSelect">CLIENTE:</label>
-      <select id="histClienteSelect" class="filter-select" onchange="popularSelectProdutosHistorico()">
-        <option value="">TODOS OS CLIENTES</option>
-      </select>
-
-      <label for="histProdutoSelect">PRODUTO / MOLDE:</label>
-      <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 480px;" onchange="renderizarHistoricoProduto()"></select>
-
-      <label for="histMinPecas">CORTE MÍN. (PÇS):</label>
-      <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()">
-
-      <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas</span>
-    </section>
-
-    <div class="split-50">
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">EVOLUÇÃO SEMANAL: CICLO PADRÃO VS. CICLO LIDO (S)</span>
-          <span style="font-size: 10px; color: var(--text-light);" id="histCorteInfo">Ruídos &lt; 150 pçs filtrados</span>
+    <!-- SUB 1.1: GERAL & FOCO -->
+    <div id="viewGeral" class="view-section active">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">EFIC. CICLO GERAL</span>
+          <span class="kpi-val" id="kpiGeral" style="color: var(--accent);">--%</span>
+          <span class="kpi-sub" id="kpiPond">Ponderada: --%</span>
         </div>
-        <div class="chart-box">
-          <canvas id="historicoChart"></canvas>
+        <div class="kpi-card">
+          <span class="kpi-label">ABAIXO DE 100% (CRÍTICO)</span>
+          <span class="kpi-val" id="kpiAbaixoReais" style="color: var(--danger);">0</span>
+          <span class="kpi-sub" id="kpiAbaixoSub">Ciclo lido mais lento</span>
         </div>
-      </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ACIMA DE 100% (ATUALIZAR FTI)</span>
+          <span class="kpi-val" id="kpiAcimaReais" style="color: var(--success);">0</span>
+          <span class="kpi-sub">Ciclo mais rápido que padrão</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">POTENCIAL PERDA / MÊS (&lt; 100%)</span>
+          <span class="kpi-val" id="kpiPotencialMes" style="color: var(--warning);">R$ 0</span>
+          <span class="kpi-sub">Soma estimada (pçs x 4,33)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">PIOR RITMO REAL (&lt; 100%)</span>
+          <span class="kpi-val" id="kpiPiorRitmo" style="color: var(--danger);">--</span>
+          <span class="kpi-sub" id="kpiPiorRitmoSub">Máquina / Molde</span>
+        </div>
+      </section>
 
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">LINHA DO TEMPO DO ITEM</span>
-        </div>
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>PERÍODO / SEMANA</th>
-                <th>MÁQUINA</th>
-                <th>C. PADRÃO</th>
-                <th>C. LIDO</th>
-                <th>DELTA (S)</th>
-                <th>EFIC. CICLO</th>
-                <th>PÇS PROD.</th>
-              </tr>
-            </thead>
-            <tbody id="historicoTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ABA 4: SAVINGS                                                        -->
-  <!-- ===================================================================== -->
-  <div id="viewSavings" class="view-section">
-    <section class="filter-bar" style="justify-content: space-between;">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <section class="filter-bar">
         <div class="btn-group">
-          <button class="btn-tab active" id="subSavSim" onclick="mudarSubAbaSaving('SIM')">SIMULADOR INDIVIDUAL</button>
-          <button class="btn-tab" id="subSavRank" onclick="mudarSubAbaSaving('RANK')">RANKING TODOS OS PRODUTOS (R$)</button>
+          <button class="btn-tab active-danger" id="tabBelow" onclick="setModo('BELOW')">ABAIXO 100%</button>
+          <button class="btn-tab" id="tabAbove" onclick="setModo('ABOVE')">ACIMA 100% (FTI)</button>
+          <button class="btn-tab" id="tabNoise" onclick="setModo('NOISE')">RUÍDO (&lt; CORTE)</button>
+          <button class="btn-tab" id="tabAll" onclick="setModo('ALL')">TODOS</button>
         </div>
 
-        <span id="savControlesSim" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
-          <label for="savSelectItem">CARREGAR:</label>
-          <select id="savSelectItem" class="filter-select" style="min-width: 240px; max-width: 310px;" onchange="carregarItemParaSaving(this.value)">
-            <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
-          </select>
-          <input type="text" id="savSearchItem" class="search-input" style="max-width: 240px;" placeholder="Filtrar SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
-        </span>
-      </div>
-      <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
-    </section>
+        <button class="btn-auto" onclick="ordenarPorImpactoFinanceiro()" title="Ordena do maior para o menor ganho mensal em R$">IMPACTO (R$)</button>
 
-    <div id="subViewSavSim" class="savings-subview active">
-      <div class="savings-grid">
-        <div class="panel" style="gap: 9px; overflow-y: auto;">
-          <div class="panel-header" style="margin-bottom: 0;">
-            <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
-            <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
+        <label for="minPecas">CORTE:</label>
+        <input type="number" id="minPecas" class="num-input" value="150" min="0" step="50" onchange="aplicarFiltros()">
+
+        <label for="filterCliente">CLIENTE:</label>
+        <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()">
+          <option value="">TODOS</option>
+        </select>
+
+        <label for="filterMaquina">MÁQ.:</label>
+        <select id="filterMaquina" class="filter-select" onchange="aplicarFiltros()">
+          <option value="">TODAS</option>
+        </select>
+
+        <input type="text" id="searchBox" class="search-input" placeholder="Buscar molde, SAP, descrição..." onkeyup="aplicarFiltros()">
+
+        <div class="col-picker-wrap">
+          <button class="btn-secondary" onclick="toggleMenuColunas('geral')">COLUNAS</button>
+          <div class="col-picker-menu" id="menuColGeral"></div>
+        </div>
+
+        <button class="btn-secondary" onclick="limparFiltros()">LIMPAR</button>
+        <button class="btn-secondary" onclick="exportarCSV()">CSV</button>
+      </section>
+
+      <main class="main-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
+            <span style="font-size: 10px; color: var(--text-light);" id="chartSubMeta">Molde + Descrição + Tempo</span>
           </div>
-
-          <div class="sav-group-card">
-            <div class="sav-group-title old">SITUAÇÃO ANTIGA (ATUAL)</div>
-            <div class="sav-row-3">
-              <div class="sav-field">
-                <label for="savCicloAnt">CICLO (S)</label>
-                <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
-              </div>
-              <div class="sav-field">
-                <label for="savCavAnt">CAVIDADES</label>
-                <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
-              </div>
-              <div class="sav-field">
-                <label for="savOpAnt">OPERADORES</label>
-                <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
-              </div>
-            </div>
-          </div>
-
-          <div class="sav-group-card">
-            <div class="sav-group-title new">SITUAÇÃO NOVA (MELHORIA)</div>
-            <div class="sav-row-3">
-              <div class="sav-field">
-                <label for="savCicloNovo">CICLO (S)</label>
-                <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
-              </div>
-              <div class="sav-field">
-                <label for="savCavNovo">CAVIDADES</label>
-                <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
-              </div>
-              <div class="sav-field">
-                <label for="savOpNovo">OPERADORES</label>
-                <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
-              </div>
-            </div>
-          </div>
-
-          <div class="sav-group-card">
-            <div class="sav-group-title">VOLUME E CUSTO</div>
-            <div class="sav-row-2">
-              <div class="sav-field">
-                <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
-                <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
-              </div>
-              <div class="sav-field">
-                <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
-                <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
-              </div>
-            </div>
-            <div class="sav-fixed-note">
-              Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
-              A <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina selecionada.
-            </div>
+          <div class="chart-box">
+            <canvas id="cicloChart"></canvas>
           </div>
         </div>
 
-        <div class="panel" style="gap: 9px;">
-          <div class="saving-kpi-row">
-            <div class="saving-kpi highlight">
-              <div class="lbl">GANHO TOTAL MENSAL</div>
-              <div class="val" id="resTotalMes">R$ 0,00</div>
-              <div class="sub">Máquina + Mão de Obra</div>
-            </div>
-            <div class="saving-kpi highlight">
-              <div class="lbl">GANHO TOTAL ANUAL</div>
-              <div class="val" id="resTotalAno">R$ 0,00</div>
-              <div class="sub">Projeção 12 meses</div>
-            </div>
-            <div class="saving-kpi">
-              <div class="lbl">GANHO MÁQUINA / MÊS</div>
-              <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
-              <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
-            </div>
-            <div class="saving-kpi">
-              <div class="lbl">DIAS LIBERADOS / ANO</div>
-              <div class="val" id="resDiasAno" style="color:var(--warning)">0,00 d</div>
-              <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
-            </div>
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title" id="tableTitle">DETALHAMENTO POR MÁQUINA / MOLDE</span>
+            <span style="font-size: 10px; color: var(--text-light);">Clique na coluna para ordenar</span>
           </div>
+          <div class="table-wrapper">
+            <table>
+              <thead id="theadGeral"></thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
 
-          <div class="table-wrapper" style="flex: 0 0 auto;">
+    <!-- SUB 1.2: POR CLIENTE -->
+    <div id="viewClientes" class="view-section">
+      <div class="split-50">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">EFICIÊNCIA MÉDIA DE CICLO POR CLIENTE</span>
+            <span style="font-size: 10px; color: var(--text-light);">Vermelho &lt; 100% | Verde &ge; 100%</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="clienteChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">CONSOLIDADO POR CLIENTE</span>
+          </div>
+          <div class="table-wrapper">
             <table>
               <thead>
                 <tr>
-                  <th>CENÁRIO</th>
-                  <th>PÇS / HORA</th>
-                  <th>PÇS / DIA (24H)</th>
-                  <th>HORAS / MÊS</th>
-                  <th>CUSTO MÁQ. / MÊS</th>
-                  <th>CUSTO OP. / MÊS</th>
-                  <th>CUSTO TOTAL / MÊS</th>
+                  <th>CLIENTE</th>
+                  <th>MOLDES ATIVOS</th>
+                  <th>ABAIXO 100%</th>
+                  <th>ACIMA 100%</th>
+                  <th>EFIC. MÉDIA</th>
+                  <th>PIOR EFICIÊNCIA</th>
+                  <th>TOTAL PEÇAS</th>
+                  <th>FILTRO</th>
                 </tr>
               </thead>
-              <tbody id="savingTableBody"></tbody>
+              <tbody id="clienteTableBody"></tbody>
             </table>
-          </div>
-
-          <div class="chart-box">
-            <canvas id="savingChart"></canvas>
           </div>
         </div>
       </div>
     </div>
 
-    <div id="subViewSavRank" class="savings-subview">
+    <!-- SUB 1.3: HISTÓRICO PRODUTO -->
+    <div id="viewHistorico" class="view-section">
       <section class="filter-bar">
-        <label for="rankSavTipo">CENÁRIO:</label>
-        <select id="rankSavTipo" class="filter-select" onchange="renderizarRankingSavings()">
-          <option value="LENTO">PERDA ATUAL (ABAIXO DE 100%)</option>
-          <option value="TODOS">TODOS OS PRODUTOS DA SEMANA</option>
+        <label for="histClienteSelect">CLIENTE:</label>
+        <select id="histClienteSelect" class="filter-select" onchange="popularSelectProdutosHistorico()">
+          <option value="">TODOS OS CLIENTES</option>
         </select>
 
-        <label for="rankSavMinPecas">CORTE MÍN.:</label>
-        <input type="number" id="rankSavMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarRankingSavings()">
+        <label for="histProdutoSelect">PRODUTO / MOLDE:</label>
+        <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 480px;" onchange="renderizarHistoricoProduto()"></select>
 
-        <input type="text" id="rankSavSearch" class="search-input" placeholder="Buscar máquina, molde, cliente ou SAP..." onkeyup="renderizarRankingSavings()">
+        <label for="histMinPecas">CORTE MÍN. (PÇS):</label>
+        <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()">
 
-        <span id="rankSavResumoTotal" class="pill pill-ok" style="font-size:10px;">TOTAL: R$ 0,00/MÊS</span>
-        <button class="btn-secondary" onclick="exportarRankingSavingsCSV()">CSV</button>
+        <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas</span>
+      </section>
+
+      <div class="split-50">
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">EVOLUÇÃO SEMANAL: CICLO PADRÃO VS. CICLO LIDO (S)</span>
+            <span style="font-size: 10px; color: var(--text-light);" id="histCorteInfo">Ruídos &lt; 150 pçs filtrados</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="historicoChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">LINHA DO TEMPO DO ITEM</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>PERÍODO / SEMANA</th>
+                  <th>MÁQUINA</th>
+                  <th>C. PADRÃO</th>
+                  <th>C. LIDO</th>
+                  <th>DELTA (S)</th>
+                  <th>EFIC. CICLO</th>
+                  <th>PÇS PROD.</th>
+                </tr>
+              </thead>
+              <tbody id="historicoTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 1.4: SAVINGS (R013) -->
+    <div id="viewSavings" class="view-section">
+      <section class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="btn-group">
+            <button class="btn-tab active" id="subSavSim" onclick="mudarSubAbaSaving('SIM')">SIMULADOR INDIVIDUAL</button>
+            <button class="btn-tab" id="subSavRank" onclick="mudarSubAbaSaving('RANK')">RANKING TODOS OS PRODUTOS (R$)</button>
+          </div>
+
+          <span id="savControlesSim" style="display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <label for="savSelectItem">CARREGAR:</label>
+            <select id="savSelectItem" class="filter-select" style="min-width: 240px; max-width: 310px;" onchange="carregarItemParaSaving(this.value)">
+              <option value="">-- SELECIONAR PRODUTO / MOLDE --</option>
+            </select>
+            <input type="text" id="savSearchItem" class="search-input" style="max-width: 240px;" placeholder="Filtrar SAP, molde ou descrição..." oninput="filtrarSelectSaving()">
+          </span>
+        </div>
+        <button id="btnResetSav" class="btn-secondary" onclick="resetarExemploPlanilha()">RESTAURAR EXEMPLO EXCEL</button>
+      </section>
+
+      <div id="subViewSavSim" class="savings-subview active">
+        <div class="savings-grid">
+          <div class="panel" style="gap: 9px; overflow-y: auto;">
+            <div class="panel-header" style="margin-bottom: 0;">
+              <span class="panel-title">PARÂMETROS DA SIMULAÇÃO</span>
+              <span id="savMaqTag" class="pill pill-info" style="display:none;">MÁQ.: --</span>
+            </div>
+
+            <div class="sav-group-card">
+              <div class="sav-group-title old">SITUAÇÃO ANTIGA (ATUAL)</div>
+              <div class="sav-row-3">
+                <div class="sav-field">
+                  <label for="savCicloAnt">CICLO (S)</label>
+                  <input type="number" id="savCicloAnt" class="sav-input" value="55" step="0.1" min="1" oninput="calcularSavings()">
+                </div>
+                <div class="sav-field">
+                  <label for="savCavAnt">CAVIDADES</label>
+                  <input type="number" id="savCavAnt" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+                </div>
+                <div class="sav-field">
+                  <label for="savOpAnt">OPERADORES</label>
+                  <input type="number" id="savOpAnt" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+                </div>
+              </div>
+            </div>
+
+            <div class="sav-group-card">
+              <div class="sav-group-title new">SITUAÇÃO NOVA (MELHORIA)</div>
+              <div class="sav-row-3">
+                <div class="sav-field">
+                  <label for="savCicloNovo">CICLO (S)</label>
+                  <input type="number" id="savCicloNovo" class="sav-input" value="52" step="0.1" min="1" oninput="calcularSavings()">
+                </div>
+                <div class="sav-field">
+                  <label for="savCavNovo">CAVIDADES</label>
+                  <input type="number" id="savCavNovo" class="sav-input" value="2" step="1" min="1" oninput="calcularSavings()">
+                </div>
+                <div class="sav-field">
+                  <label for="savOpNovo">OPERADORES</label>
+                  <input type="number" id="savOpNovo" class="sav-input" value="1" step="0.5" min="0" oninput="calcularSavings()">
+                </div>
+              </div>
+            </div>
+
+            <div class="sav-group-card">
+              <div class="sav-group-title">VOLUME E CUSTO</div>
+              <div class="sav-row-2">
+                <div class="sav-field">
+                  <label for="savProdMensal">PRODUÇÃO MENSAL (PÇS)</label>
+                  <input type="number" id="savProdMensal" class="sav-input" value="22424" step="100" min="1" oninput="calcularSavings()">
+                </div>
+                <div class="sav-field">
+                  <label for="savCustoMaq">CUSTO MÁQUINA-HORA (R$)</label>
+                  <input type="number" id="savCustoMaq" class="sav-input" value="206.31" step="0.01" min="0" oninput="calcularSavings()">
+                </div>
+              </div>
+              <div class="sav-fixed-note">
+                Custo operador-hora fixo: <strong>R$ 39,09/h</strong> (Injeção 2025).<br>
+                A <strong>Taxa Hora s/ Op. 2025</strong> é preenchida automaticamente pelo grupo da máquina selecionada.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="gap: 9px;">
+            <div class="saving-kpi-row">
+              <div class="saving-kpi highlight">
+                <div class="lbl">GANHO TOTAL MENSAL</div>
+                <div class="val" id="resTotalMes">R$ 0,00</div>
+                <div class="sub">Máquina + Mão de Obra</div>
+              </div>
+              <div class="saving-kpi highlight">
+                <div class="lbl">GANHO TOTAL ANUAL</div>
+                <div class="val" id="resTotalAno">R$ 0,00</div>
+                <div class="sub">Projeção 12 meses</div>
+              </div>
+              <div class="saving-kpi">
+                <div class="lbl">GANHO MÁQUINA / MÊS</div>
+                <div class="val" id="resMaqMes" style="color:var(--accent)">R$ 0,00</div>
+                <div class="sub" id="resMaqAno">Ano: R$ 0,00</div>
+              </div>
+              <div class="saving-kpi">
+                <div class="lbl">DIAS LIBERADOS / ANO</div>
+                <div class="val" id="resDiasAno" style="color:var(--warning)">0,00 d</div>
+                <div class="sub" id="resHorasDelta">Delta: 0,0 h/mês</div>
+              </div>
+            </div>
+
+            <div class="table-wrapper" style="flex: 0 0 auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CENÁRIO</th>
+                    <th>PÇS / HORA</th>
+                    <th>PÇS / DIA (24H)</th>
+                    <th>HORAS / MÊS</th>
+                    <th>CUSTO MÁQ. / MÊS</th>
+                    <th>CUSTO OP. / MÊS</th>
+                    <th>CUSTO TOTAL / MÊS</th>
+                  </tr>
+                </thead>
+                <tbody id="savingTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="chart-box">
+              <canvas id="savingChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="subViewSavRank" class="savings-subview">
+        <section class="filter-bar">
+          <label for="rankSavTipo">CENÁRIO:</label>
+          <select id="rankSavTipo" class="filter-select" onchange="renderizarRankingSavings()">
+            <option value="LENTO">PERDA ATUAL (ABAIXO DE 100%)</option>
+            <option value="TODOS">TODOS OS PRODUTOS DA BASE</option>
+          </select>
+
+          <label for="rankSavMinPecas">CORTE MÍN.:</label>
+          <input type="number" id="rankSavMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarRankingSavings()">
+
+          <input type="text" id="rankSavSearch" class="search-input" placeholder="Buscar máquina, molde, cliente ou SAP..." onkeyup="renderizarRankingSavings()">
+
+          <span id="rankSavResumoTotal" class="pill pill-ok" style="font-size:10px;">TOTAL: R$ 0,00/MÊS</span>
+          <button class="btn-secondary" onclick="exportarRankingSavingsCSV()">CSV</button>
+        </section>
+
+        <div class="panel" style="flex:1;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>MÁQUINA</th>
+                  <th>GRUPO / TAXA H</th>
+                  <th>MOLDE</th>
+                  <th>CLIENTE</th>
+                  <th>PRODUTO (SAP)</th>
+                  <th>DESCRIÇÃO</th>
+                  <th>C. PADRÃO</th>
+                  <th>C. LIDO</th>
+                  <th>PROD. MÊS EST.</th>
+                  <th>HORAS/MÊS</th>
+                  <th>GANHO MENSAL</th>
+                  <th>GANHO ANUAL</th>
+                  <th>SIMULAR</th>
+                </tr>
+              </thead>
+              <tbody id="rankSavingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 1.5: PLANO DE AÇÃO (R013) -->
+    <div id="viewPlanos" class="view-section">
+      <section class="filter-bar" id="barraAutoPlanos">
+        <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (R013):</span>
+
+        <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
+        <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
+
+        <label for="regraAcimaDe">EFIC. &gt; (%):</label>
+        <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
+
+        <label for="regraDesvioMin">DESVIO LENTO &gt; (S):</label>
+        <input type="number" id="regraDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
+
+        <label for="regraMinPecas">VOL. MÍN.:</label>
+        <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
+
+        <label for="regraCliente">CLIENTE:</label>
+        <select id="regraCliente" class="filter-select">
+          <option value="">TODOS</option>
+        </select>
+
+        <label for="regraResp">RESP.:</label>
+        <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
+
+        <button class="btn-auto" onclick="gerarPlanosAutomaticos('R013')">GERAR PLANOS</button>
+      </section>
+
+      <section class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="panel-title">PLANOS DE AÇÃO (R013)</span>
+          <select id="filtroStatusPlano" class="filter-select" onchange="renderizarTabelaPlanos()">
+            <option value="">TODOS OS STATUS</option>
+            <option value="Pendente">PENDENTE</option>
+            <option value="Em Andamento">EM ANDAMENTO</option>
+            <option value="FTI Atualizada">FTI ATUALIZADA</option>
+            <option value="Concluído">CONCLUÍDO</option>
+          </select>
+
+          <button id="btnDelSelR013" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('R013')">EXCLUIR SELECIONADOS (<span id="countSelR013">0</span>)</button>
+          <button id="btnLimparR013" class="btn-danger col-admin-only" onclick="limparTodasAcoes('R013')">LIMPAR TODAS AS AÇÕES</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="col-picker-wrap">
+            <button class="btn-secondary" onclick="toggleMenuColunas('planos')">COLUNAS</button>
+            <div class="col-picker-menu" id="menuColPlanos"></div>
+          </div>
+          <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'R013')">+ NOVO PLANO</button>
+        </div>
       </section>
 
       <div class="panel" style="flex:1;">
         <div class="table-wrapper">
           <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>MÁQUINA</th>
-                <th>GRUPO / TAXA H</th>
-                <th>MOLDE</th>
-                <th>CLIENTE</th>
-                <th>PRODUTO (SAP)</th>
-                <th>DESCRIÇÃO</th>
-                <th>C. PADRÃO</th>
-                <th>C. LIDO</th>
-                <th>PROD. MÊS EST.</th>
-                <th>HORAS/MÊS</th>
-                <th>GANHO MENSAL</th>
-                <th>GANHO ANUAL</th>
-                <th>SIMULAR</th>
-              </tr>
-            </thead>
-            <tbody id="rankSavingsTableBody"></tbody>
+            <thead id="theadPlanos"></thead>
+            <tbody id="planosTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1171,206 +1265,300 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 5: PLANO DE AÇÃO (R013)                                           -->
+  <!-- MÓDULO 2: CONSOLIDADO (TODO O HISTÓRICO PRODUZIDO)                    -->
   <!-- ===================================================================== -->
-  <div id="viewPlanos" class="view-section">
-    <section class="filter-bar" id="barraAutoPlanos">
-      <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (R013):</span>
-
-      <label for="regraAbaixoDe">EFIC. &lt; (%):</label>
-      <input type="number" id="regraAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
-
-      <label for="regraAcimaDe">EFIC. &gt; (%):</label>
-      <input type="number" id="regraAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
-
-      <label for="regraDesvioMin">DESVIO LENTO &gt; (S):</label>
-      <input type="number" id="regraDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
-
-      <label for="regraMinPecas">VOL. MÍN.:</label>
-      <input type="number" id="regraMinPecas" class="num-input" value="100" min="0" step="10">
-
-      <label for="regraCliente">CLIENTE:</label>
-      <select id="regraCliente" class="filter-select">
-        <option value="">TODOS</option>
-      </select>
-
-      <label for="regraResp">RESP.:</label>
-      <input type="text" id="regraResp" class="filter-select" value="Engenharia de Processos" style="width: 145px;">
-
-      <button class="btn-auto" onclick="gerarPlanosAutomaticos('R013')">GERAR PLANOS</button>
-    </section>
-
-    <section class="filter-bar" style="justify-content: space-between;">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span class="panel-title">PLANOS DE AÇÃO (R013)</span>
-        <select id="filtroStatusPlano" class="filter-select" onchange="renderizarTabelaPlanos()">
-          <option value="">TODOS OS STATUS</option>
-          <option value="Pendente">PENDENTE</option>
-          <option value="Em Andamento">EM ANDAMENTO</option>
-          <option value="FTI Atualizada">FTI ATUALIZADA</option>
-          <option value="Concluído">CONCLUÍDO</option>
-        </select>
-
-        <button id="btnDelSelR013" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('R013')">EXCLUIR SELECIONADOS (<span id="countSelR013">0</span>)</button>
-        <button id="btnLimparR013" class="btn-danger col-admin-only" onclick="limparTodasAcoes('R013')">LIMPAR TODAS AS AÇÕES</button>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <div class="col-picker-wrap">
-          <button class="btn-secondary" onclick="toggleMenuColunas('planos')">COLUNAS</button>
-          <div class="col-picker-menu" id="menuColPlanos"></div>
-        </div>
-        <button id="btnNovoPlanoAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'R013')">+ NOVO PLANO</button>
-      </div>
-    </section>
-
-    <div class="panel" style="flex:1;">
-      <div class="table-wrapper">
-        <table>
-          <thead id="theadPlanos"></thead>
-          <tbody id="planosTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- ABA 6: PLANO DE PRODUÇÃO                                              -->
-  <!-- ===================================================================== -->
-  <div id="viewPcp" class="view-section">
+  <div id="topConsolidado" class="top-section">
     <section class="kpi-grid">
       <div class="kpi-card">
-        <span class="kpi-label">OPS PROGRAMADAS</span>
-        <span class="kpi-val" id="kpiPcpTotal" style="color: var(--accent);">0</span>
-        <span class="kpi-sub" id="kpiPcpLibPlan">LIB: 0 | PLAN: 0</span>
+        <span class="kpi-label">REGISTROS NO PERÍODO</span>
+        <span class="kpi-val" id="kpiConsTotal" style="color: var(--accent);">0</span>
+        <span class="kpi-sub" id="kpiConsSemanas">0 semanas incluídas</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">SALDO TOTAL (PÇS)</span>
-        <span class="kpi-val" id="kpiPcpSaldo">0</span>
-        <span class="kpi-sub" id="kpiPcpPlanejado">Planejado: 0 pçs</span>
+        <span class="kpi-label">TOTAL PEÇAS PRODUZIDAS</span>
+        <span class="kpi-val" id="kpiConsPecas">0</span>
+        <span class="kpi-sub" id="kpiConsRefugo">Refugo: 0 pçs</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">OPS MAIS LENTAS QUE PCP</span>
-        <span class="kpi-val" id="kpiPcpLentas" style="color: var(--danger);">0</span>
-        <span class="kpi-sub">Ciclo Lido &gt; Ciclo PCP</span>
+        <span class="kpi-label">EFIC. MÉDIA PONDERADA</span>
+        <span class="kpi-val" id="kpiConsEfic" style="color: var(--accent);">--%</span>
+        <span class="kpi-sub">Ponderada por volume</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">SAVING NO SALDO (OPS LENTAS)</span>
-        <span class="kpi-val" id="kpiPcpSaving" style="color: var(--success);">R$ 0,00</span>
-        <span class="kpi-sub">Usando Cav + MOD + Taxa 2025</span>
+        <span class="kpi-label">ITENS ABAIXO DE 100%</span>
+        <span class="kpi-val" id="kpiConsAbaixo" style="color: var(--danger);">0</span>
+        <span class="kpi-sub">Com volume &ge; corte</span>
       </div>
       <div class="kpi-card">
-        <span class="kpi-label">ALERTAS DE PCP</span>
-        <span class="kpi-val" id="kpiPcpAlertas" style="color: var(--warning);">0</span>
-        <span class="kpi-sub">Com observação registrada</span>
+        <span class="kpi-label">PERDA ESTIMADA ACUM.</span>
+        <span class="kpi-val" id="kpiConsPerda" style="color: var(--warning);">R$ 0</span>
+        <span class="kpi-sub">Impacto estimado no período</span>
       </div>
     </section>
 
     <section class="filter-bar">
-      <label for="selectDataPlanoPcp">PLANO:</label>
-      <select id="selectDataPlanoPcp" class="filter-select" style="font-weight:700; color:var(--accent);" onchange="trocarPlanoPcpAtivo()"></select>
+      <label for="consPreset">PERÍODO:</label>
+      <select id="consPreset" class="filter-select" onchange="aplicarPresetConsolidado()">
+        <option value="TUDO">TUDO (DESDE O INÍCIO)</option>
+        <option value="SEMANA">ÚLTIMA SEMANA</option>
+        <option value="MES">ÚLTIMO MÊS (30D)</option>
+        <option value="TRIMESTRE">ÚLTIMO TRIMESTRE (90D)</option>
+        <option value="SEMESTRE">ÚLTIMO SEMESTRE (180D)</option>
+        <option value="ANO">ÚLTIMO ANO (365D)</option>
+        <option value="CUSTOM">PERSONALIZADO</option>
+      </select>
 
-      <label for="pcpFilterDataProg">DATA PROG.:</label>
-      <select id="pcpFilterDataProg" class="filter-select" onchange="renderizarTabelaPcp()">
+      <span id="consCustomDates" style="display:none; align-items:center; gap:5px;">
+        <input type="date" id="consDataIni" class="filter-select" onchange="renderizarConsolidado()">
+        <span style="font-size:10px; color:var(--text-muted);">ATÉ</span>
+        <input type="date" id="consDataFim" class="filter-select" onchange="renderizarConsolidado()">
+      </span>
+
+      <label for="consMinPecas">CORTE:</label>
+      <input type="number" id="consMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarConsolidado()">
+
+      <label for="consCliente">CLIENTE:</label>
+      <select id="consCliente" class="filter-select" onchange="renderizarConsolidado()">
+        <option value="">TODOS</option>
+      </select>
+
+      <label for="consMaquina">MÁQ.:</label>
+      <select id="consMaquina" class="filter-select" onchange="renderizarConsolidado()">
         <option value="">TODAS</option>
       </select>
 
-      <label for="pcpFilterArea">ÁREA:</label>
-      <select id="pcpFilterArea" class="filter-select" onchange="renderizarTabelaPcp()">
-        <option value="">TODAS</option>
-      </select>
-
-      <label for="pcpFilterStatus">STATUS:</label>
-      <select id="pcpFilterStatus" class="filter-select" onchange="renderizarTabelaPcp()">
-        <option value="">TODOS</option>
-        <option value="LIB">LIB</option>
-        <option value="PLAN">PLAN</option>
-      </select>
-
-      <label for="pcpFilterDesvio">CICLO:</label>
-      <select id="pcpFilterDesvio" class="filter-select" onchange="renderizarTabelaPcp()">
-        <option value="">TODOS</option>
-        <option value="LENTO">REAL MAIS LENTO QUE PCP</option>
-        <option value="RAPIDO">REAL MAIS RÁPIDO QUE PCP</option>
-        <option value="CRITICO_OBS">COM OBSERVAÇÃO PCP</option>
-      </select>
-
-      <input type="text" id="pcpSearchBox" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarTabelaPcp()">
+      <input type="text" id="consSearchBox" class="search-input" placeholder="Buscar semana, molde, SAP, descrição..." onkeyup="renderizarConsolidado()">
 
       <div class="col-picker-wrap">
-        <button class="btn-secondary" onclick="toggleMenuColunas('pcp')">COLUNAS</button>
-        <div class="col-picker-menu" id="menuColPcp"></div>
+        <button class="btn-secondary" onclick="toggleMenuColunas('consolidado')">COLUNAS</button>
+        <div class="col-picker-menu" id="menuColConsolidado"></div>
       </div>
 
-      <button id="btnImportarPcpAdmin" class="upload-btn" onclick="document.getElementById('pcpXlsInput').click()">PLANO (.XLS)</button>
-      <button class="btn-secondary" onclick="exportarPcpCSV()">CSV</button>
+      <button class="btn-secondary" onclick="exportarConsolidadoCSV()">CSV</button>
     </section>
 
     <div class="panel" style="flex:1;">
       <div class="panel-header">
-        <span class="panel-title" id="pcpTableTitle">CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (0 OPS)</span>
-        <span style="font-size: 10px; color: var(--text-light);">Clique nos cabeçalhos para ordenar</span>
+        <span class="panel-title" id="consTableTitle">HISTÓRICO CONSOLIDADO DE PRODUÇÃO (0 REGISTROS)</span>
+        <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
       </div>
       <div class="table-wrapper">
         <table>
-          <thead id="theadPcp"></thead>
-          <tbody id="pcpTableBody"></tbody>
+          <thead id="theadConsolidado"></thead>
+          <tbody id="consolidadoTableBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ABA 7: AÇÃO PCP (EXCLUSIVA DO PLANO DE PRODUÇÃO)                      -->
+  <!-- MÓDULO 3: PLANO DE PRODUÇÃO (PCP)                                     -->
   <!-- ===================================================================== -->
-  <div id="viewPlanosPcp" class="view-section">
-    <section class="filter-bar" id="barraAutoPlanosPcp">
-      <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (PCP):</span>
+  <div id="topPcp" class="top-section">
+    <div class="sub-nav-bar" style="justify-content: space-between;">
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="sub-nav-btn active" id="navPcp" onclick="mudarSubPcp('PLANO')">PLANO DE PRODUÇÃO</button>
+        <button class="sub-nav-btn" id="navSavingsPcp" onclick="mudarSubPcp('SAVINGS_PCP')">SAVINGS PCP</button>
+        <button class="sub-nav-btn" id="navPlanosPcp" onclick="mudarSubPcp('PLANOS_PCP')">AÇÃO PCP (<span id="badgePlanosPcpCount">0</span>)</button>
+      </div>
 
-      <label for="regraPcpDesvioMin">DESVIO LENTO &gt; (S):</label>
-      <input type="number" id="regraPcpDesvioMin" class="num-input" value="1.5" min="0" step="0.5">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <label for="selectDataPlanoPcp" style="font-size:9.5px; font-weight:700; color:var(--text-muted);">PLANO:</label>
+        <select id="selectDataPlanoPcp" class="filter-select" style="font-weight:700; color:var(--accent);" onchange="trocarPlanoPcpAtivo()"></select>
+        <button id="btnImportarPcpAdmin" class="upload-btn" onclick="document.getElementById('pcpXlsInput').click()">PLANO (.XLS)</button>
+      </div>
+    </div>
 
-      <label for="regraPcpApenasAlerta">CRITÉRIO:</label>
-      <select id="regraPcpApenasAlerta" class="filter-select">
-        <option value="DESVIO_OU_OBS">DESVIO DE CICLO OU ALERTA PCP</option>
-        <option value="APENAS_DESVIO">APENAS DESVIO DE CICLO</option>
-        <option value="APENAS_OBS">APENAS COM ALERTA PCP</option>
-      </select>
+    <!-- SUB 3.1: PLANO DE PRODUÇÃO -->
+    <div id="viewPcp" class="view-section active">
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">OPS PROGRAMADAS</span>
+          <span class="kpi-val" id="kpiPcpTotal" style="color: var(--accent);">0</span>
+          <span class="kpi-sub" id="kpiPcpLibPlan">LIB: 0 | PLAN: 0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SALDO TOTAL (PÇS)</span>
+          <span class="kpi-val" id="kpiPcpSaldo">0</span>
+          <span class="kpi-sub" id="kpiPcpPlanejado">Planejado: 0 pçs</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">OPS MAIS LENTAS QUE PCP</span>
+          <span class="kpi-val" id="kpiPcpLentas" style="color: var(--danger);">0</span>
+          <span class="kpi-sub">Ciclo Lido &gt; Ciclo PCP</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">SAVING NO SALDO (OPS LENTAS)</span>
+          <span class="kpi-val" id="kpiPcpSaving" style="color: var(--success);">R$ 0,00</span>
+          <span class="kpi-sub">Usando Cav + MOD + Taxa 2025</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ALERTAS DE PCP</span>
+          <span class="kpi-val" id="kpiPcpAlertas" style="color: var(--warning);">0</span>
+          <span class="kpi-sub">Com observação registrada</span>
+        </div>
+      </section>
 
-      <label for="regraPcpResp">RESP.:</label>
-      <input type="text" id="regraPcpResp" class="filter-select" value="Engenharia / PCP" style="width: 145px;">
-
-      <button class="btn-auto" onclick="gerarPlanosAutomaticos('PCP')">GERAR AÇÕES PCP</button>
-    </section>
-
-    <section class="filter-bar" style="justify-content: space-between;">
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span class="panel-title">PLANOS DE AÇÃO EXCLUSIVOS (PCP)</span>
-        <select id="filtroStatusPlanoPcp" class="filter-select" onchange="renderizarTabelaPlanosPcp()">
-          <option value="">TODOS OS STATUS</option>
-          <option value="Pendente">PENDENTE</option>
-          <option value="Em Andamento">EM ANDAMENTO</option>
-          <option value="FTI Atualizada">FTI ATUALIZADA</option>
-          <option value="Concluído">CONCLUÍDO</option>
+      <section class="filter-bar">
+        <label for="pcpFilterDataProg">DATA PROG.:</label>
+        <select id="pcpFilterDataProg" class="filter-select" onchange="renderizarTabelaPcp()">
+          <option value="">TODAS</option>
         </select>
 
-        <button id="btnDelSelPCP" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('PCP')">EXCLUIR SELECIONADOS (<span id="countSelPCP">0</span>)</button>
-        <button id="btnLimparPCP" class="btn-danger col-admin-only" onclick="limparTodasAcoes('PCP')">LIMPAR TODAS AS AÇÕES</button>
-      </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <div class="col-picker-wrap">
-          <button class="btn-secondary" onclick="toggleMenuColunas('planosPcp')">COLUNAS</button>
-          <div class="col-picker-menu" id="menuColPlanosPcp"></div>
-        </div>
-        <button id="btnNovoPlanoPcpAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'PCP')">+ NOVA AÇÃO PCP</button>
-      </div>
-    </section>
+        <label for="pcpFilterArea">ÁREA:</label>
+        <select id="pcpFilterArea" class="filter-select" onchange="renderizarTabelaPcp()">
+          <option value="">TODAS</option>
+        </select>
 
-    <div class="panel" style="flex:1;">
-      <div class="table-wrapper">
-        <table>
-          <thead id="theadPlanosPcp"></thead>
-          <tbody id="planosPcpTableBody"></tbody>
-        </table>
+        <label for="pcpFilterStatus">STATUS:</label>
+        <select id="pcpFilterStatus" class="filter-select" onchange="renderizarTabelaPcp()">
+          <option value="">TODOS</option>
+          <option value="LIB">LIB</option>
+          <option value="PLAN">PLAN</option>
+        </select>
+
+        <label for="pcpFilterDesvio">CICLO:</label>
+        <select id="pcpFilterDesvio" class="filter-select" onchange="renderizarTabelaPcp()">
+          <option value="">TODOS</option>
+          <option value="LENTO">REAL MAIS LENTO QUE PCP</option>
+          <option value="RAPIDO">REAL MAIS RÁPIDO QUE PCP</option>
+          <option value="CRITICO_OBS">COM OBSERVAÇÃO PCP</option>
+        </select>
+
+        <input type="text" id="pcpSearchBox" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarTabelaPcp()">
+
+        <div class="col-picker-wrap">
+          <button class="btn-secondary" onclick="toggleMenuColunas('pcp')">COLUNAS</button>
+          <div class="col-picker-menu" id="menuColPcp"></div>
+        </div>
+
+        <button class="btn-secondary" onclick="exportarPcpCSV()">CSV</button>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <span class="panel-title" id="pcpTableTitle">CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (0 OPS)</span>
+          <span style="font-size: 10px; color: var(--text-light);">Clique nos cabeçalhos para ordenar</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead id="theadPcp"></thead>
+            <tbody id="pcpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 3.2: SAVINGS PCP (EXCLUSIVO DO PLANO SELECIONADO) -->
+    <div id="viewSavingsPcp" class="view-section">
+      <section class="filter-bar">
+        <label for="savPcpFiltroTipo">EXIBIR:</label>
+        <select id="savPcpFiltroTipo" class="filter-select" onchange="renderizarSavingsPcp()">
+          <option value="LENTAS">APENAS OPS MAIS LENTAS QUE PCP</option>
+          <option value="TODAS">TODAS AS OPS COM CICLO LIDO</option>
+        </select>
+
+        <label for="savPcpArea">ÁREA:</label>
+        <select id="savPcpArea" class="filter-select" onchange="renderizarSavingsPcp()">
+          <option value="">TODAS</option>
+        </select>
+
+        <input type="text" id="savPcpSearch" class="search-input" placeholder="Buscar máquina, molde, OP, cliente..." onkeyup="renderizarSavingsPcp()">
+
+        <span id="savPcpTotalBadge" class="pill pill-ok" style="font-size:10px;">TOTAL: R$ 0,00</span>
+        <button class="btn-secondary" onclick="exportarSavingsPcpCSV()">CSV</button>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <span class="panel-title" id="savPcpTitle">SAVINGS EXCLUSIVOS DO PLANO DE PRODUÇÃO</span>
+          <span style="font-size:10px; color:var(--text-light);">Calculado com Saldo OP + Cav + MOD + Taxa 2025</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ÁREA</th>
+                <th>MÁQUINA</th>
+                <th>GRUPO / TAXA H</th>
+                <th>MOLDE</th>
+                <th>CLIENTE</th>
+                <th>OP</th>
+                <th>SALDO OP</th>
+                <th>CAV</th>
+                <th>MOD</th>
+                <th>C. PCP</th>
+                <th>C. REAL</th>
+                <th>DESVIO</th>
+                <th>SAVING SALDO</th>
+                <th>SIMULAR</th>
+              </tr>
+            </thead>
+            <tbody id="savPcpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 3.3: AÇÃO PCP (MESMOS FILTROS DO PLANO AÇÃO) -->
+    <div id="viewPlanosPcp" class="view-section">
+      <section class="filter-bar" id="barraAutoPlanosPcp">
+        <span style="font-size:10px; font-weight:800; color:var(--accent); text-transform:uppercase;">GERAÇÃO AUTOMÁTICA (PCP):</span>
+
+        <label for="regraPcpAbaixoDe">EFIC. &lt; (%):</label>
+        <input type="number" id="regraPcpAbaixoDe" class="num-input" value="92" min="0" max="100" step="1">
+
+        <label for="regraPcpAcimaDe">EFIC. &gt; (%):</label>
+        <input type="number" id="regraPcpAcimaDe" class="num-input" value="110" min="100" max="300" step="1">
+
+        <label for="regraPcpDesvioMin">DESVIO LENTO &gt; (S):</label>
+        <input type="number" id="regraPcpDesvioMin" class="num-input" value="0" min="0" step="0.5" title="0 = ignora o filtro de desvio em segundos">
+
+        <label for="regraPcpMinSaldo">SALDO MÍN.:</label>
+        <input type="number" id="regraPcpMinSaldo" class="num-input" value="100" min="0" step="50">
+
+        <label for="regraPcpCliente">CLIENTE:</label>
+        <select id="regraPcpCliente" class="filter-select">
+          <option value="">TODOS</option>
+        </select>
+
+        <label for="regraPcpResp">RESP.:</label>
+        <input type="text" id="regraPcpResp" class="filter-select" value="Engenharia / PCP" style="width: 145px;">
+
+        <button class="btn-auto" onclick="gerarPlanosAutomaticos('PCP')">GERAR AÇÕES PCP</button>
+      </section>
+
+      <section class="filter-bar" style="justify-content: space-between;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="panel-title">PLANOS DE AÇÃO EXCLUSIVOS (PCP)</span>
+          <select id="filtroStatusPlanoPcp" class="filter-select" onchange="renderizarTabelaPlanosPcp()">
+            <option value="">TODOS OS STATUS</option>
+            <option value="Pendente">PENDENTE</option>
+            <option value="Em Andamento">EM ANDAMENTO</option>
+            <option value="FTI Atualizada">FTI ATUALIZADA</option>
+            <option value="Concluído">CONCLUÍDO</option>
+          </select>
+
+          <button id="btnDelSelPCP" class="btn-danger col-admin-only" style="display:none;" onclick="excluirSelecionados('PCP')">EXCLUIR SELECIONADOS (<span id="countSelPCP">0</span>)</button>
+          <button id="btnLimparPCP" class="btn-danger col-admin-only" onclick="limparTodasAcoes('PCP')">LIMPAR TODAS AS AÇÕES</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="col-picker-wrap">
+            <button class="btn-secondary" onclick="toggleMenuColunas('planosPcp')">COLUNAS</button>
+            <div class="col-picker-menu" id="menuColPlanosPcp"></div>
+          </div>
+          <button id="btnNovoPlanoPcpAdmin" class="upload-btn" onclick="abrirModalPlano(null, 'PCP')">+ NOVA AÇÃO PCP</button>
+        </div>
+      </section>
+
+      <div class="panel" style="flex:1;">
+        <div class="table-wrapper">
+          <table>
+            <thead id="theadPlanosPcp"></thead>
+            <tbody id="planosPcpTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -1382,6 +1570,7 @@
 
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKaPDsh4el6aHkmBxzNmJiWGzxXDCssTjmnkNqo7hdWJ8Pt2SKmimJNtT4-jZ3r-4AJA/exec';
     const CUSTO_OP_HORA_FIXO = 39.09;
+    const VALOR_ULTIMO_CICLO = '__ULTIMO_CICLO__';
 
     const TABELA_TAXA_HORA_2025 = [
       { min: 20,   max: 65,   grupo: '20-65',   taxa: 89.79 },
@@ -1406,7 +1595,6 @@
       { min: 1600, max: 1650, grupo: '1600',    taxa: 634.34 }
     ];
 
-    // CONFIGURAÇÃO DE COLUNAS VISÍVEIS (SELETOR POR TABELA)
     const COL_CONFIG = {
       geral: [
         { key: 'maquina', label: 'MÁQ.', visible: true },
@@ -1421,6 +1609,21 @@
         { key: 'pecasProd', label: 'PÇS', visible: true },
         { key: 'ganhoMensalEst', label: 'R$/MÊS', visible: true },
         { key: 'acoes', label: 'AÇÕES', visible: true, noSort: true }
+      ],
+      consolidado: [
+        { key: 'periodo', label: 'PERÍODO', visible: true },
+        { key: 'maquina', label: 'MÁQ.', visible: true },
+        { key: 'moldeFormatado', label: 'MOLDE', visible: true },
+        { key: 'cliente', label: 'CLIENTE', visible: true },
+        { key: 'codigoSap', label: 'SAP', visible: true },
+        { key: 'descricao', label: 'DESCRIÇÃO', visible: true },
+        { key: 'cicloPadrao', label: 'PADRÃO', visible: true },
+        { key: 'cicloLido', label: 'LIDO', visible: true },
+        { key: 'deltaSeg', label: 'DELTA', visible: true },
+        { key: 'eficCiclo', label: 'EFIC.', visible: true },
+        { key: 'pecasProd', label: 'PÇS PROD.', visible: true },
+        { key: 'pecasRef', label: 'REFUGO', visible: true },
+        { key: 'oee', label: 'OEE', visible: true }
       ],
       pcp: [
         { key: 'dataProg', label: 'DATA', visible: true },
@@ -1500,6 +1703,7 @@
     function renderizarMenusColunas() {
       const mapIds = {
         geral: 'menuColGeral',
+        consolidado: 'menuColConsolidado',
         pcp: 'menuColPcp',
         planos: 'menuColPlanos',
         planosPcp: 'menuColPlanosPcp'
@@ -1518,7 +1722,13 @@
     }
 
     function toggleMenuColunas(tbl) {
-      const mapIds = { geral: 'menuColGeral', pcp: 'menuColPcp', planos: 'menuColPlanos', planosPcp: 'menuColPlanosPcp' };
+      const mapIds = {
+        geral: 'menuColGeral',
+        consolidado: 'menuColConsolidado',
+        pcp: 'menuColPcp',
+        planos: 'menuColPlanos',
+        planosPcp: 'menuColPlanosPcp'
+      };
       const targetId = mapIds[tbl];
       document.querySelectorAll('.col-picker-menu').forEach(m => {
         if (m.id === targetId) m.classList.toggle('open');
@@ -1539,6 +1749,7 @@
       salvarPreferenciasColunas();
 
       if (tbl === 'geral') aplicarFiltros();
+      else if (tbl === 'consolidado') renderizarConsolidado();
       else if (tbl === 'pcp') renderizarTabelaPcp();
       else if (tbl === 'planos') renderizarTabelaPlanos();
       else if (tbl === 'planosPcp') renderizarTabelaPlanosPcp();
@@ -1578,6 +1789,24 @@
         ganhoMensalEst: Number(ganhoMensalEst.toFixed(2)),
         ganhoAnualEst: Number((ganhoMensalEst * 12).toFixed(2))
       };
+    }
+
+    function parseDataPeriodo(periodoStr) {
+      const m = String(periodoStr || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (!m) return 0;
+      return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime();
+    }
+
+    function obterUltimosCiclosConhecidos() {
+      const mapa = {};
+      const ordenados = [...allRecords].sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
+      ordenados.forEach(r => {
+        const chave = `${normalizarCodigoMaquina(r.maquina)}|${r.codigoSap}`;
+        if (!mapa[chave] || r.pecasProd >= 50 || mapa[chave].pecasProd < 50) {
+          mapa[chave] = { ...r, ...calcularSavingEstimadoItem(r) };
+        }
+      });
+      return Object.values(mapa);
     }
 
     const CREDENCIAIS = [
@@ -1658,7 +1887,7 @@
       "287": "ECOMIX MOAGEM TRATAMENTO", "288": "POSITIVO", "289": "SICHUAN XIANGCHENG INTELLIGENT",
       "290": "INSTITUTO 2D", "291": "SÓ FITAS EMBALAGENS", "292": "MP",
       "293": "ITP SYSTEMS CONECTORES", "294": "LOGIPLAS", "295": "ASSOCIACAO CULTURAL MOVIMENTO",
-      "296": "ELGIN", "297": "2AE AEREO RODOVIARIO", "298": "CULLIGAN LATAM",
+"296": "ELGIN", "297": "2AE AEREO RODOVIARIO", "298": "CULLIGAN LATAM",
       "300": "TUTIPLAST", "301": "HONDA TRADING", "302": "DARK COLOR",
       "303": "ALFAPRINT DERPAC GRAFICA", "304": "CASA OLEIRO MANAUS", "305": "PETR AM SOLUÇÕES",
       "306": "PST ELETRONICA", "307": "CAL-COMP", "308": "CMEI MADRE ANA",
@@ -1727,14 +1956,18 @@
     let allPcpRecords = [];
     let activePcpRecords = [];
     let pcpFiltered = [];
+    let savPcpData = [];
+    let consolidadoFiltered = [];
     let dataPlanoPcpAtiva = '';
     let activeRecords = [];
     let currentFiltered = [];
     let rankingSavingsData = [];
-    let periodoAtivo = '';
+    let periodoAtivo = VALOR_ULTIMO_CICLO;
     let modoAtual = 'BELOW';
     let sortCol = 'ganhoMensalEst';
     let sortAsc = false;
+    let consSortCol = 'pecasProd';
+    let consSortAsc = false;
     let pcpSortCol = 'savingSaldoOp';
     let pcpSortAsc = false;
     let chartGeral = null;
@@ -1831,7 +2064,9 @@
           if (res.registros && res.registros.length > 0) {
             allRecords = res.registros.map(sanitizarRegistroSalvo);
             allPeriodos = res.periodos || [];
-            atualizarSeletorPeriodos();
+            atualizarSeletorPeriodos(VALOR_ULTIMO_CICLO);
+            popularFiltrosConsolidado();
+            renderizarConsolidado();
           } else if (allPcpRecords.length === 0) {
             exibirTelaVazia();
           }
@@ -1898,7 +2133,6 @@
       document.getElementById('loader').style.display = 'flex';
 
       const lotesParaEnviar = [];
-      let ultimoPeriodoProcessado = '';
 
       for (let idx = 0; idx < arquivos.length; idx++) {
         const file = arquivos[idx];
@@ -1934,7 +2168,6 @@
           }]);
 
           lotesParaEnviar.push({ nomeArquivo: file.name, meta: meta, registros: registrosSemana });
-          ultimoPeriodoProcessado = periodo;
         } catch (err) {
           console.error(`Erro no arquivo ${file.name}:`, err);
         }
@@ -1946,7 +2179,9 @@
         return;
       }
 
-      atualizarSeletorPeriodos(ultimoPeriodoProcessado);
+      atualizarSeletorPeriodos(VALOR_ULTIMO_CICLO);
+      popularFiltrosConsolidado();
+      renderizarConsolidado();
 
       const badge = document.getElementById('syncBadge');
       badge.style.display = 'inline-block';
@@ -1978,8 +2213,9 @@
         ? allPeriodos.map(p => p.periodo)
         : [...new Set(allRecords.map(r => r.periodo))];
 
-      sel.innerHTML = listaPeriodos.map(p => `<option value="${p}">${p}</option>`).join('');
-      periodoAtivo = periodoPreferido || listaPeriodos[listaPeriodos.length - 1] || '';
+      sel.innerHTML = `<option value="${VALOR_ULTIMO_CICLO}">ÚLTIMO CICLO ATUAL</option>` +
+        listaPeriodos.map(p => `<option value="${p}">${p}</option>`).join('');
+      periodoAtivo = periodoPreferido || VALOR_ULTIMO_CICLO;
       sel.value = periodoAtivo;
 
       trocarPeriodoAtivo();
@@ -1988,9 +2224,14 @@
 
     function trocarPeriodoAtivo() {
       periodoAtivo = document.getElementById('selectPeriodo').value;
-      activeRecords = allRecords
-        .filter(r => r.periodo === periodoAtivo)
-        .map(r => ({ ...r, ...calcularSavingEstimadoItem(r) }));
+
+      if (periodoAtivo === VALOR_ULTIMO_CICLO) {
+        activeRecords = obterUltimosCiclosConhecidos();
+      } else {
+        activeRecords = allRecords
+          .filter(r => r.periodo === periodoAtivo)
+          .map(r => ({ ...r, ...calcularSavingEstimadoItem(r) }));
+      }
 
       const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
       if (metaSemana.salvoEm) {
@@ -2006,39 +2247,71 @@
       renderizarAnaliseClientes();
       renderizarRankingSavings();
       renderizarTabelaPcp();
+      renderizarSavingsPcp();
       renderizarTabelaPlanos();
       renderizarTabelaPlanosPcp();
     }
 
-    function mudarAbaPrincipal(aba) {
+    function mudarAbaTopo(aba) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.top-section').forEach(s => s.classList.remove('active'));
 
-      if (aba === 'GERAL') {
+      if (aba === 'R013') {
+        document.getElementById('navTopR013').classList.add('active');
+        document.getElementById('topR013').classList.add('active');
+      } else if (aba === 'CONSOLIDADO') {
+        document.getElementById('navTopConsolidado').classList.add('active');
+        document.getElementById('topConsolidado').classList.add('active');
+        renderizarConsolidado();
+      } else if (aba === 'PCP') {
+        document.getElementById('navTopPcp').classList.add('active');
+        document.getElementById('topPcp').classList.add('active');
+        renderizarTabelaPcp();
+        renderizarSavingsPcp();
+        renderizarTabelaPlanosPcp();
+      }
+    }
+
+    function mudarSubR013(sub) {
+      ['navGeral','navClientes','navHistorico','navSavings','navPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewGeral','viewClientes','viewHistorico','viewSavings','viewPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
+
+      if (sub === 'GERAL') {
         document.getElementById('navGeral').classList.add('active');
         document.getElementById('viewGeral').classList.add('active');
-      } else if (aba === 'CLIENTES') {
+      } else if (sub === 'CLIENTES') {
         document.getElementById('navClientes').classList.add('active');
         document.getElementById('viewClientes').classList.add('active');
         renderizarAnaliseClientes();
-      } else if (aba === 'HISTORICO') {
+      } else if (sub === 'HISTORICO') {
         document.getElementById('navHistorico').classList.add('active');
         document.getElementById('viewHistorico').classList.add('active');
         renderizarHistoricoProduto();
-      } else if (aba === 'SAVINGS') {
+      } else if (sub === 'SAVINGS') {
         document.getElementById('navSavings').classList.add('active');
         document.getElementById('viewSavings').classList.add('active');
         calcularSavings();
         renderizarRankingSavings();
-      } else if (aba === 'PLANOS') {
+      } else if (sub === 'PLANOS') {
         document.getElementById('navPlanos').classList.add('active');
         document.getElementById('viewPlanos').classList.add('active');
         renderizarTabelaPlanos();
-      } else if (aba === 'PCP') {
+      }
+    }
+
+    function mudarSubPcp(sub) {
+      ['navPcp','navSavingsPcp','navPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewPcp','viewSavingsPcp','viewPlanosPcp'].forEach(id => document.getElementById(id).classList.remove('active'));
+
+      if (sub === 'PLANO') {
         document.getElementById('navPcp').classList.add('active');
         document.getElementById('viewPcp').classList.add('active');
         renderizarTabelaPcp();
-      } else if (aba === 'PLANOS_PCP') {
+      } else if (sub === 'SAVINGS_PCP') {
+        document.getElementById('navSavingsPcp').classList.add('active');
+        document.getElementById('viewSavingsPcp').classList.add('active');
+        renderizarSavingsPcp();
+      } else if (sub === 'PLANOS_PCP') {
         document.getElementById('navPlanosPcp').classList.add('active');
         document.getElementById('viewPlanosPcp').classList.add('active');
         renderizarTabelaPlanosPcp();
@@ -2293,7 +2566,6 @@
       const maquinaSel = document.getElementById('filterMaquina').value;
       const termo = document.getElementById('searchBox').value.toLowerCase().trim();
 
-      // Base filtrada por Cliente / Máquina / Busca (para atualizar todos os KPIs dinamicamente)
       const baseContexto = activeRecords.filter(r => {
         if (clienteSel && r.cliente !== clienteSel) return false;
         if (maquinaSel && r.maquina !== maquinaSel) return false;
@@ -2310,7 +2582,7 @@
       });
 
       const metaSemana = allPeriodos.find(p => p.periodo === periodoAtivo) || {};
-      const semFiltroTexto = !clienteSel && !maquinaSel && !termo;
+      const semFiltroTexto = !clienteSel && !maquinaSel && !termo && periodoAtivo !== VALOR_ULTIMO_CICLO;
 
       if (semFiltroTexto && metaSemana.eficCicloGeral) {
         document.getElementById('kpiGeral').innerText = `${(metaSemana.eficCicloGeral || 0).toFixed(2)}%`;
@@ -2462,7 +2734,147 @@
       });
     }
 
-    // ABA 2: POR CLIENTE
+    // MÓDULO 2: CONSOLIDADO (COM FILTRO DE PERÍODO)
+    function popularFiltrosConsolidado() {
+      const clientes = [...new Set(allRecords.map(r => r.cliente))].sort();
+      const maquinas = [...new Set(allRecords.map(r => r.maquina))].sort();
+      document.getElementById('consCliente').innerHTML = `<option value="">TODOS (${clientes.length})</option>` + clientes.map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('consMaquina').innerHTML = `<option value="">TODAS (${maquinas.length})</option>` + maquinas.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function aplicarPresetConsolidado() {
+      const preset = document.getElementById('consPreset').value;
+      document.getElementById('consCustomDates').style.display = preset === 'CUSTOM' ? 'inline-flex' : 'none';
+      renderizarConsolidado();
+    }
+
+    function ordenarConsolidadoPor(col) {
+      if (consSortCol === col) consSortAsc = !consSortAsc;
+      else {
+        consSortCol = col;
+        consSortAsc = ['periodo', 'maquina', 'moldeFormatado', 'cliente', 'codigoSap', 'descricao'].includes(col);
+      }
+      renderizarConsolidado();
+    }
+
+    function renderizarConsolidado() {
+      const preset = document.getElementById('consPreset').value;
+      const minPecas = parseInt(document.getElementById('consMinPecas').value, 10) || 0;
+      const cli = document.getElementById('consCliente').value;
+      const maq = document.getElementById('consMaquina').value;
+      const termo = (document.getElementById('consSearchBox').value || '').toLowerCase().trim();
+
+      let maxTs = 0;
+      allRecords.forEach(r => {
+        const ts = parseDataPeriodo(r.periodo);
+        if (ts > maxTs) maxTs = ts;
+      });
+      const diaMs = 86400000;
+      let tsIni = 0;
+      let tsFim = Infinity;
+
+      if (preset === 'SEMANA') tsIni = maxTs - (7 * diaMs);
+      else if (preset === 'MES') tsIni = maxTs - (30 * diaMs);
+      else if (preset === 'TRIMESTRE') tsIni = maxTs - (90 * diaMs);
+      else if (preset === 'SEMESTRE') tsIni = maxTs - (180 * diaMs);
+      else if (preset === 'ANO') tsIni = maxTs - (365 * diaMs);
+      else if (preset === 'CUSTOM') {
+        const di = document.getElementById('consDataIni').value;
+        const df = document.getElementById('consDataFim').value;
+        if (di) tsIni = new Date(di + 'T00:00:00').getTime();
+        if (df) tsFim = new Date(df + 'T23:59:59').getTime();
+      }
+
+      consolidadoFiltered = allRecords
+        .filter(r => {
+          const ts = parseDataPeriodo(r.periodo);
+          if (preset !== 'TUDO' && ts > 0 && (ts < tsIni || ts > tsFim)) return false;
+          if (r.pecasProd < minPecas) return false;
+          if (cli && r.cliente !== cli) return false;
+          if (maq && r.maquina !== maq) return false;
+          if (termo) {
+            const hit =
+              r.periodo.toLowerCase().includes(termo) ||
+              r.maquina.toLowerCase().includes(termo) ||
+              r.moldeFormatado.toLowerCase().includes(termo) ||
+              r.cliente.toLowerCase().includes(termo) ||
+              r.codigoSap.toLowerCase().includes(termo) ||
+              r.descricao.toLowerCase().includes(termo);
+            if (!hit) return false;
+          }
+          return true;
+        })
+        .map(r => ({ ...r, ...calcularSavingEstimadoItem(r) }));
+
+      consolidadoFiltered.sort((a, b) => {
+        if (consSortCol === 'periodo') return consSortAsc ? parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo) : parseDataPeriodo(b.periodo) - parseDataPeriodo(a.periodo);
+        let vA = a[consSortCol], vB = b[consSortCol];
+        if (typeof vA === 'string') return consSortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
+        return consSortAsc ? vA - vB : vB - vA;
+      });
+
+      const semanasUnicas = new Set(consolidadoFiltered.map(r => r.periodo)).size;
+      const totalPecas = consolidadoFiltered.reduce((a, r) => a + r.pecasProd, 0);
+      const totalRef = consolidadoFiltered.reduce((a, r) => a + r.pecasRef, 0);
+      const abaixo = consolidadoFiltered.filter(r => r.eficCiclo < 100);
+      const eficPond = totalPecas > 0
+        ? consolidadoFiltered.reduce((a, r) => a + (r.eficCiclo * r.pecasProd), 0) / totalPecas
+        : 0;
+      const perdaTotal = abaixo.reduce((a, r) => a + (r.ganhoMensalEst || 0), 0);
+
+      document.getElementById('kpiConsTotal').innerText = consolidadoFiltered.length.toLocaleString('pt-BR');
+      document.getElementById('kpiConsSemanas').innerText = `${semanasUnicas} semanas incluídas`;
+      document.getElementById('kpiConsPecas').innerText = totalPecas.toLocaleString('pt-BR');
+      document.getElementById('kpiConsRefugo').innerText = `Refugo: ${totalRef.toLocaleString('pt-BR')} pçs`;
+      document.getElementById('kpiConsEfic').innerText = totalPecas > 0 ? `${eficPond.toFixed(2)}%` : '--%';
+      document.getElementById('kpiConsAbaixo').innerText = abaixo.length;
+      document.getElementById('kpiConsPerda').innerText = fmtBRL(perdaTotal).replace(',00', '');
+      document.getElementById('consTableTitle').innerText = `HISTÓRICO CONSOLIDADO DE PRODUÇÃO (${consolidadoFiltered.length} REGISTROS)`;
+
+      const cols = COL_CONFIG.consolidado.filter(c => c.visible);
+      document.getElementById('theadConsolidado').innerHTML = `<tr>` + cols.map(c =>
+        `<th onclick="ordenarConsolidadoPor('${c.key}')">${c.label}</th>`
+      ).join('') + `</tr>`;
+
+      document.getElementById('consolidadoTableBody').innerHTML = consolidadoFiltered.map(r => {
+        const deltaColor = r.deltaSeg > 0 ? '#be123c' : '#047857';
+        const pillClass = r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok';
+        const cellMap = {
+          periodo: `<td><strong>${r.periodo}</strong></td>`,
+          maquina: `<td><strong>${normalizarCodigoMaquina(r.maquina)}</strong></td>`,
+          moldeFormatado: `<td class="td-molde">${r.moldeFormatado}</td>`,
+          cliente: `<td class="td-cliente">${r.cliente}</td>`,
+          codigoSap: `<td class="td-sap">${r.codigoSap}</td>`,
+          descricao: `<td class="td-desc" title="${r.descricao}">${r.descricao}</td>`,
+          cicloPadrao: `<td>${r.cicloPadrao.toFixed(2)}s</td>`,
+          cicloLido: `<td>${r.cicloLido.toFixed(2)}s</td>`,
+          deltaSeg: `<td style="color:${deltaColor}; font-weight:700;">${r.deltaSeg > 0 ? '+' : ''}${r.deltaSeg.toFixed(2)}s</td>`,
+          eficCiclo: `<td><span class="pill ${pillClass}">${Number(r.eficCiclo).toFixed(2)}%</span></td>`,
+          pecasProd: `<td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>`,
+          pecasRef: `<td>${r.pecasRef.toLocaleString('pt-BR')}</td>`,
+          oee: `<td>${Number(r.oee).toFixed(2)}%</td>`
+        };
+        return `<tr>` + cols.map(c => cellMap[c.key]).join('') + `</tr>`;
+      }).join('');
+    }
+
+    function exportarConsolidadoCSV() {
+      if (!consolidadoFiltered.length) return alert('Nenhum registro filtrado para exportar.');
+      const headers = ['Periodo', 'Maquina', 'Molde', 'Cliente', 'SAP', 'Descricao', 'Ciclo_Padrao', 'Ciclo_Lido', 'Delta_s', 'Efic_%', 'Pecas_Prod', 'Refugo', 'OEE_%'];
+      const lines = consolidadoFiltered.map(r => [
+        `"${r.periodo}"`, `"${normalizarCodigoMaquina(r.maquina)}"`, `"${r.moldeFormatado}"`, `"${r.cliente}"`, `"${r.codigoSap}"`,
+        `"${r.descricao.replace(/"/g, '""')}"`, r.cicloPadrao.toFixed(2).replace('.', ','), r.cicloLido.toFixed(2).replace('.', ','),
+        r.deltaSeg.toFixed(2).replace('.', ','), Number(r.eficCiclo).toFixed(2).replace('.', ','),
+        r.pecasProd, r.pecasRef, Number(r.oee).toFixed(2).replace('.', ',')
+      ].join(';'));
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Consolidado_Producao_Ciclos.csv`;
+      link.click();
+    }
+
+    // SUB 1.2: POR CLIENTE
     function renderizarAnaliseClientes() {
       const minPecas = parseInt(document.getElementById('minPecas').value, 10) || 0;
       const validos = activeRecords.filter(r => r.pecasProd >= minPecas);
@@ -2520,12 +2932,12 @@
     }
 
     function filtrarClienteNaGeral(cliente) {
-      mudarAbaPrincipal('GERAL');
+      mudarSubR013('GERAL');
       document.getElementById('filterCliente').value = cliente;
       aplicarFiltros();
     }
 
-    // ABA 3: HISTÓRICO
+    // SUB 1.3: HISTÓRICO
     function popularFiltrosHistorico() {
       const selCli = document.getElementById('histClienteSelect');
       const clientes = [...new Set(allRecords.map(r => r.cliente))].sort();
@@ -2557,7 +2969,7 @@
       registrosItem.forEach(r => {
         if (!porPeriodo[r.periodo] || r.pecasProd > porPeriodo[r.periodo].pecasProd) porPeriodo[r.periodo] = r;
       });
-      const serieCompleta = Object.values(porPeriodo);
+      const serieCompleta = Object.values(porPeriodo).sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
       const serieFiltrada = serieCompleta.filter(r => r.pecasProd >= minPecasHist);
 
       document.getElementById('histSemanasInfo').innerText = `${serieFiltrada.length} de ${serieCompleta.length} semanas`;
@@ -2597,7 +3009,7 @@
       });
     }
 
-    // ABA 4: SAVINGS
+    // SUB 1.4: SAVINGS (R013)
     function filtrarSelectSaving() {
       const termo = (document.getElementById('savSearchItem').value || '').toLowerCase().trim();
       const sel = document.getElementById('savSelectItem');
@@ -2613,7 +3025,8 @@
       const item = currentFiltered[idx];
       if (!item) return;
       preencherCamposSaving(item);
-      mudarAbaPrincipal('SAVINGS');
+      mudarAbaTopo('R013');
+      mudarSubR013('SAVINGS');
       mudarSubAbaSaving('SIM');
     }
 
@@ -2624,8 +3037,7 @@
       mudarSubAbaSaving('SIM');
     }
 
-    function simularSavingByPcp(idx) {
-      const it = pcpFiltered[idx];
+    function simularSavingByPcpObj(it) {
       if (!it) return;
       const maqNorm = normalizarCodigoMaquina(it.maquina);
       const infoTaxa = obterTaxaHoraPorMaquina(maqNorm);
@@ -2641,8 +3053,17 @@
       document.getElementById('savOpNovo').value = it.mod || 1;
       document.getElementById('savProdMensal').value = it.saldoOp || 1000;
       calcularSavings();
-      mudarAbaPrincipal('SAVINGS');
+      mudarAbaTopo('R013');
+      mudarSubR013('SAVINGS');
       mudarSubAbaSaving('SIM');
+    }
+
+    function simularSavingByPcp(idx) {
+      simularSavingByPcpObj(pcpFiltered[idx]);
+    }
+
+    function simularSavingBySavPcp(idx) {
+      simularSavingByPcpObj(savPcpData[idx]);
     }
 
     function carregarItemParaSaving(idxStr) {
@@ -2816,7 +3237,7 @@
       link.click();
     }
 
-    // ABA 6: PLANO DE PRODUÇÃO
+    // MÓDULO 3: PLANO DE PRODUÇÃO (PCP)
     function extrairPlanoProducaoXls(rows, fileName) {
       let dataEmissao = '';
       const fnMatch = fileName.match(/(\d{2})[\.\-\/](\d{2})[\.\-\/](\d{4})/);
@@ -2905,16 +3326,41 @@
       activePcpRecords = allPcpRecords.filter(p => p.dataPlano === dataPlanoPcpAtiva);
       popularFiltrosPcp();
       renderizarTabelaPcp();
+      renderizarSavingsPcp();
       renderizarTabelaPlanosPcp();
     }
 
     function popularFiltrosPcp() {
       const selArea = document.getElementById('pcpFilterArea');
+      const selSavArea = document.getElementById('savPcpArea');
       const selDataProg = document.getElementById('pcpFilterDataProg');
+      const selRegraPcpCli = document.getElementById('regraPcpCliente');
       const areas = [...new Set(activePcpRecords.map(p => p.area))].sort();
+      const clientes = [...new Set(activePcpRecords.map(p => p.cliente))].sort();
       const datasProg = [...new Set(activePcpRecords.map(p => p.dataProg).filter(d => d !== '-'))].sort((a, b) => parseDataBrParaTimestamp(a) - parseDataBrParaTimestamp(b));
       selArea.innerHTML = `<option value="">TODAS (${areas.length})</option>` + areas.map(a => `<option value="${a}">${a}</option>`).join('');
+      selSavArea.innerHTML = `<option value="">TODAS (${areas.length})</option>` + areas.map(a => `<option value="${a}">${a}</option>`).join('');
+      selRegraPcpCli.innerHTML = `<option value="">TODOS</option>` + clientes.map(c => `<option value="${c}">${c}</option>`).join('');
       selDataProg.innerHTML = `<option value="">TODAS (${datasProg.length})</option>` + datasProg.map(d => `<option value="${d}">${d}</option>`).join('');
+    }
+
+    function enriquecerPcpComUltimosCiclos() {
+      const baseUltimos = obterUltimosCiclosConhecidos();
+      return activePcpRecords.map(it => {
+        const match = baseUltimos.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina)
+          || baseUltimos.find(r => r.codigoSap === it.codigoSap);
+        const cicloLidoReal = match ? match.cicloLido : 0;
+        const desvioSeg = (cicloLidoReal > 0 && it.cicloPcp > 0) ? Number((cicloLidoReal - it.cicloPcp).toFixed(3)) : 0;
+        const eficPcp = (cicloLidoReal > 0 && it.cicloPcp > 0) ? Number(((it.cicloPcp / cicloLidoReal) * 100).toFixed(2)) : 0;
+        const infoTaxa = obterTaxaHoraPorMaquina(it.maquina);
+        let savingSaldoOp = 0;
+        if (cicloLidoReal > 0 && it.cicloPcp > 0 && it.saldoOp > 0) {
+          const phPcp = Math.trunc((3600 / it.cicloPcp) * (it.cav || 1)) || 1;
+          const phReal = Math.trunc((3600 / cicloLidoReal) * (it.cav || 1)) || 1;
+          savingSaldoOp = Number((((it.saldoOp / phReal) - (it.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (it.mod || 1))).toFixed(2));
+        }
+        return { ...it, cicloLidoReal, desvioSeg, eficPcp, grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, savingSaldoOp };
+      });
     }
 
     function ordenarPcpPor(col) {
@@ -2937,19 +3383,7 @@
       const desvioSel = document.getElementById('pcpFilterDesvio').value;
       const termo = document.getElementById('pcpSearchBox').value.toLowerCase().trim();
 
-      const enriquecidos = activePcpRecords.map(it => {
-        const match = activeRecords.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina) || activeRecords.find(r => r.codigoSap === it.codigoSap);
-        const cicloLidoReal = match ? match.cicloLido : 0;
-        const desvioSeg = (cicloLidoReal > 0 && it.cicloPcp > 0) ? Number((cicloLidoReal - it.cicloPcp).toFixed(3)) : 0;
-        const infoTaxa = obterTaxaHoraPorMaquina(it.maquina);
-        let savingSaldoOp = 0;
-        if (cicloLidoReal > 0 && it.cicloPcp > 0 && it.saldoOp > 0) {
-          const phPcp = Math.trunc((3600 / it.cicloPcp) * (it.cav || 1)) || 1;
-          const phReal = Math.trunc((3600 / cicloLidoReal) * (it.cav || 1)) || 1;
-          savingSaldoOp = Number((((it.saldoOp / phReal) - (it.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (it.mod || 1))).toFixed(2));
-        }
-        return { ...it, cicloLidoReal, desvioSeg, savingSaldoOp };
-      });
+      const enriquecidos = enriquecerPcpComUltimosCiclos();
 
       const opsLentas = enriquecidos.filter(x => x.cicloLidoReal > 0 && x.desvioSeg > 0.2);
       document.getElementById('kpiPcpTotal').innerText = enriquecidos.length;
@@ -3019,6 +3453,71 @@
       }).join('');
     }
 
+    // SUB 3.2: SAVINGS PCP
+    function renderizarSavingsPcp() {
+      const tipo = document.getElementById('savPcpFiltroTipo').value;
+      const area = document.getElementById('savPcpArea').value;
+      const termo = (document.getElementById('savPcpSearch').value || '').toLowerCase().trim();
+
+      const base = enriquecerPcpComUltimosCiclos();
+      savPcpData = base
+        .filter(it => {
+          if (it.cicloLidoReal <= 0 || it.cicloPcp <= 0) return false;
+          if (tipo === 'LENTAS' && it.desvioSeg <= 0.2) return false;
+          if (area && it.area !== area) return false;
+          if (termo) {
+            const hit = it.maquina.toLowerCase().includes(termo) || it.moldeFormatado.toLowerCase().includes(termo) || it.cliente.toLowerCase().includes(termo) || it.codigoSap.toLowerCase().includes(termo) || it.op.includes(termo);
+            if (!hit) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => b.savingSaldoOp - a.savingSaldoOp);
+
+      const total = savPcpData.reduce((a, x) => a + (x.savingSaldoOp > 0 ? x.savingSaldoOp : 0), 0);
+      document.getElementById('savPcpTotalBadge').innerText = `TOTAL (${savPcpData.length} OPS): ${fmtBRL(total)}`;
+      document.getElementById('savPcpTitle').innerText = `SAVINGS EXCLUSIVOS DO PLANO DE PRODUÇÃO (${dataPlanoPcpAtiva || '-'})`;
+
+      document.getElementById('savPcpTableBody').innerHTML = savPcpData.map((it, i) => {
+        const dCls = it.desvioSeg > 0.2 ? 'pill-danger' : (it.desvioSeg < -0.2 ? 'pill-ok' : 'pill-info');
+        const savColor = it.savingSaldoOp > 0 ? '#047857' : '#64748b';
+        return `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td><strong>${it.area}</strong></td>
+            <td><strong>${it.maquina}</strong></td>
+            <td><span class="pill pill-info">${it.grupo} (R$ ${it.taxa.toFixed(0)})</span></td>
+            <td class="td-molde">${it.moldeFormatado}</td>
+            <td class="td-cliente">${it.cliente}</td>
+            <td><strong>${it.op}</strong></td>
+            <td>${it.saldoOp.toLocaleString('pt-BR')}</td>
+            <td>${it.cav}</td>
+            <td>${it.mod}</td>
+            <td>${it.cicloPcp.toFixed(1)}s</td>
+            <td>${it.cicloLidoReal.toFixed(2)}s</td>
+            <td><span class="pill ${dCls}">${it.desvioSeg > 0 ? '+' : ''}${it.desvioSeg.toFixed(2)}s</span></td>
+            <td style="color:${savColor}; font-weight:700;">${fmtBRL(Math.abs(it.savingSaldoOp))}</td>
+            <td><button class="btn-saving-mini" onclick="simularSavingBySavPcp(${i})">SIMULAR</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportarSavingsPcpCSV() {
+      if (!savPcpData.length) return alert('Nenhuma OP no Savings PCP para exportar.');
+      const headers = ['Pos', 'Area', 'Maquina', 'Grupo', 'Taxa_Hora', 'Molde', 'Cliente', 'OP', 'Saldo_OP', 'Cav', 'MOD', 'Ciclo_PCP', 'Ciclo_Real', 'Desvio_s', 'Saving_Saldo_RS'];
+      const lines = savPcpData.map((it, i) => [
+        i + 1, `"${it.area}"`, `"${it.maquina}"`, `"${it.grupo}"`, it.taxa.toFixed(2).replace('.', ','),
+        `"${it.moldeFormatado}"`, `"${it.cliente}"`, `"${it.op}"`, it.saldoOp, it.cav, it.mod,
+        it.cicloPcp.toFixed(2).replace('.', ','), it.cicloLidoReal.toFixed(2).replace('.', ','),
+        it.desvioSeg.toFixed(2).replace('.', ','), it.savingSaldoOp.toFixed(2).replace('.', ',')
+      ].join(';'));
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Savings_PCP_${dataPlanoPcpAtiva.replace(/\//g, '-')}.csv`;
+      link.click();
+    }
+
     function exportarPcpCSV() {
       if (!pcpFiltered.length) return alert('Nenhuma OP filtrada para exportar.');
       const headers = ['Data_Plano', 'Data_Prog', 'Area', 'Maquina', 'Molde', 'Cliente', 'SAP', 'OP', 'Status', 'Saldo_OP', 'Cav', 'MOD', 'Ciclo_PCP', 'Ciclo_Lido', 'Desvio_s', 'Saving_Saldo_RS', 'Obs'];
@@ -3034,7 +3533,7 @@
       link.click();
     }
 
-    // ABAS 5 E 7: PLANOS DE AÇÃO (EXCLUSÃO MÚLTIPLA + LIMPAR TUDO + SELETOR DE COLUNAS + SAVINGS)
+    // PLANOS DE AÇÃO (R013 E PCP)
     function extrairCiclosDoPlano(cicloAtualStr) {
       const s = String(cicloAtualStr || '');
       const mPad = s.match(/Padr[ãa]o:\s*([\d\.]+s?)/i);
@@ -3176,7 +3675,7 @@
         const minVol = parseInt(document.getElementById('regraMinPecas').value, 10) || 0;
         const cliFiltro = document.getElementById('regraCliente').value;
         const respPadrao = document.getElementById('regraResp').value.trim() || 'Engenharia de Processos';
-        if (activeRecords.length === 0) return alert('Nenhuma semana carregada.');
+        if (activeRecords.length === 0) return alert('Nenhuma base carregada.');
 
         const candidatos = activeRecords.filter(r => {
           if (r.pecasProd < minVol) return false;
@@ -3210,36 +3709,39 @@
         renderizarTabelaPlanos();
         await fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'SALVAR_LOTE_PLANOS', planos: novos }) });
       } else {
+        const limAbaixo = parseFloat(document.getElementById('regraPcpAbaixoDe').value) || 0;
+        const limAcima = parseFloat(document.getElementById('regraPcpAcimaDe').value) || 999;
         const desvioMin = parseFloat(document.getElementById('regraPcpDesvioMin').value) || 0;
-        const criterio = document.getElementById('regraPcpApenasAlerta').value;
+        const minSaldo = parseInt(document.getElementById('regraPcpMinSaldo').value, 10) || 0;
+        const cliFiltro = document.getElementById('regraPcpCliente').value;
         const respPadrao = document.getElementById('regraPcpResp').value.trim() || 'Engenharia / PCP';
         if (activePcpRecords.length === 0) return alert('Importe um arquivo .xls do Plano de Produção primeiro.');
 
+        const enriquecidos = enriquecerPcpComUltimosCiclos();
         const chavesAbertas = new Set(allPlanosPcp.filter(p => p.status === 'Pendente' || p.status === 'Em Andamento').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
         const novos = [];
-        activePcpRecords.forEach(it => {
-          const matchR013 = activeRecords.find(r => r.codigoSap === it.codigoSap && normalizarCodigoMaquina(r.maquina) === it.maquina) || activeRecords.find(r => r.codigoSap === it.codigoSap);
-          const cicloReal = matchR013 ? matchR013.cicloLido : 0;
-          const desvio = (cicloReal > 0 && it.cicloPcp > 0) ? (cicloReal - it.cicloPcp) : 0;
-          const temDesvio = desvio > desvioMin;
-          const temObs = Boolean(it.observacoes);
-          let incluir = false;
-          if (criterio === 'DESVIO_OU_OBS') incluir = temDesvio || temObs;
-          else if (criterio === 'APENAS_DESVIO') incluir = temDesvio;
-          else if (criterio === 'APENAS_OBS') incluir = temObs;
+
+        enriquecidos.forEach(it => {
+          if (it.saldoOp < minSaldo) return;
+          if (cliFiltro && it.cliente !== cliFiltro) return;
+          const porEfic = it.eficPcp > 0 && (it.eficPcp < limAbaixo || it.eficPcp > limAcima);
+          const porDesvio = desvioMin > 0 && it.desvioSeg > desvioMin;
+          const incluir = desvioMin > 0 ? porDesvio : porEfic;
           if (!incluir) return;
+
           const chave = `${it.maquina}|${it.codigoSap}`;
           if (chavesAbertas.has(chave)) return;
           chavesAbertas.add(chave);
           novos.push({
             id: 'PCP-' + Date.now() + '-' + Math.floor(Math.random() * 9999),
             dataCriacao: hoje, maquina: it.maquina, moldeFormatado: it.moldeFormatado, cliente: it.cliente, codigoSap: it.codigoSap, descricao: it.descricao,
-            cicloAtual: `PCP: ${it.cicloPcp}s | Real: ${cicloReal || '-'}s (OP ${it.op})`,
+            cicloAtual: `PCP: ${it.cicloPcp}s | Real: ${it.cicloLidoReal || '-'}s (OP ${it.op})`,
             cicloAlvo: `${it.cicloPcp}s`,
-            acao: temDesvio ? `[AUTO PCP] Ciclo real +${desvio.toFixed(2)}s acima do programado (${it.cicloPcp}s). ${it.observacoes}` : `[AUTO PCP] Alerta na programação (${it.observacoes}). Garantir estabilidade.`,
+            acao: `[AUTO PCP] Desvio ${it.desvioSeg > 0 ? '+' : ''}${it.desvioSeg.toFixed(2)}s em relação ao programado (${it.cicloPcp}s). ${it.observacoes}`,
             responsavel: respPadrao, prazo: '', status: 'Pendente'
           });
         });
+
         if (novos.length === 0) return alert('Nenhum novo item crítico do PCP sem plano aberto.');
         if (!confirm(`Gerar ${novos.length} planos de ação exclusivos para o PCP?`)) return;
         allPlanosPcp = [...allPlanosPcp, ...novos];

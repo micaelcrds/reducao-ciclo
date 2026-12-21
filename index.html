@@ -2391,6 +2391,41 @@
       }
     }
 
+    function formatarMoldeECliente(rawMolde, codigoSap) {
+      let digits = String(rawMolde || '').replace(/\D/g, '');
+      let molde6 = '';
+
+      if (digits.length >= 9) {
+        molde6 = digits.slice(0, -4).padStart(6, '0').slice(-6);
+      } else if (digits.length > 0) {
+        molde6 = digits.padStart(6, '0').slice(-6);
+      }
+
+      const sapStr = String(codigoSap || '').trim();
+      const sapMatch = sapStr.match(/^\d{2}\.(\d{3})\.(\d{6})\./);
+
+      // Fallback: se o molde veio vazio no .xls, puxa os 6 dígitos do meio do SAP
+      if (!molde6 && sapMatch) {
+        molde6 = sapMatch[2];
+      }
+
+      const moldeFormatado = molde6 ? `${molde6.slice(0, 3)}.${molde6.slice(3, 6)}` : '-';
+
+      let cliente = '';
+      if (molde6) {
+        cliente = DE_PARA_CLIENTES[molde6.slice(0, 3)];
+      }
+      // Fallback: se não achou pelo molde, identifica pelo prefixo de cliente do SAP
+      if (!cliente && sapMatch) {
+        cliente = DE_PARA_CLIENTES[sapMatch[1]];
+      }
+
+      return {
+        moldeFormatado: moldeFormatado,
+        cliente: cliente || (molde6 ? `COD. ${molde6.slice(0, 3)}` : 'NÃO IDENTIFICADO')
+      };
+    }
+
     function sanitizarRegistroSalvo(r) {
       let maq = String(r.maquina || '').trim();
       const dateMatch = maq.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})\s+\d+\s+(\d{3,4})\s+/);
@@ -2398,29 +2433,20 @@
         const meses = { Jan:'01', Feb:'02', Mar:'03', Apr:'04', May:'05', Jun:'06', Jul:'07', Aug:'08', Sep:'09', Oct:'10', Nov:'11', Dec:'12' };
         maq = `${dateMatch[2]}/${meses[dateMatch[1]] || '01'}`;
       }
-      let digitsMolde = String(r.moldeFormatado || r.moldeBruto || '').replace(/\D/g, '');
-      let moldeFmt = r.moldeFormatado;
-      if (digitsMolde.length > 0) {
-        const m6 = digitsMolde.length >= 9 ? digitsMolde.slice(0, -4).padStart(6, '0').slice(-6) : digitsMolde.padStart(6, '0').slice(-6);
-        moldeFmt = `${m6.slice(0, 3)}.${m6.slice(3, 6)}`;
-      }
-      return { ...r, maquina: normalizarCodigoMaquina(maq), moldeFormatado: moldeFmt };
-    }
 
-    function formatarMoldeECliente(rawMolde, codigoSap) {
-      let digits = String(rawMolde || '').replace(/\D/g, '');
-      let molde6 = '';
-      if (digits.length >= 9) molde6 = digits.slice(0, -4).padStart(6, '0').slice(-6);
-      else if (digits.length > 0) molde6 = digits.padStart(6, '0').slice(-6);
-      else return { moldeFormatado: '-', cliente: 'NÃO IDENTIFICADO' };
-      const moldeFormatado = `${molde6.slice(0, 3)}.${molde6.slice(3, 6)}`;
-      const prefixo3 = molde6.slice(0, 3);
-      let cliente = DE_PARA_CLIENTES[prefixo3];
-      if (!cliente && codigoSap) {
-        const sapMatch = codigoSap.match(/^\d{2}\.(\d{3})\./);
-        if (sapMatch && DE_PARA_CLIENTES[sapMatch[1]]) cliente = DE_PARA_CLIENTES[sapMatch[1]];
-      }
-      return { moldeFormatado: moldeFormatado, cliente: cliente || `COD. ${prefixo3}` };
+      const moldeEntrada = (r.moldeFormatado && r.moldeFormatado !== '-') ? r.moldeFormatado : r.moldeBruto;
+      const { moldeFormatado, cliente } = formatarMoldeECliente(moldeEntrada, r.codigoSap);
+
+      const clienteFinal = (r.cliente && r.cliente !== 'NÃO IDENTIFICADO' && !r.cliente.startsWith('COD. '))
+        ? r.cliente
+        : cliente;
+
+      return {
+        ...r,
+        maquina: normalizarCodigoMaquina(maq),
+        moldeFormatado: moldeFormatado !== '-' ? moldeFormatado : (r.moldeFormatado || '-'),
+        cliente: clienteFinal
+      };
     }
 
     function extrairSapEDescricao(textoBruto, textoProximaLinha) {

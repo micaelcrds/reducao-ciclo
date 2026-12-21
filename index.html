@@ -2253,6 +2253,10 @@
         const infoProd = extrairSapEDescricao(prodLinhaAtual, prodLinhaProx);
         if (infoProd) { currSap = infoProd.codigoSap; currDesc = infoProd.descricao; }
 
+        const infoProd = extrairSapEDescricao(prodLinhaAtual, prodLinhaProx);
+        const temSapProprio = Boolean(infoProd);
+        if (infoProd) { currSap = infoProd.codigoSap; currDesc = infoProd.descricao; }
+
         const cavRaw = parseCavidades(r[15]);
         const pecasPrev = parseNumero(r[18]);
         const pecasProd = parseNumero(r[20]);
@@ -2261,7 +2265,8 @@
 
         const temCicloProprio = cpRaw > 0 && clRaw > 0;
         const temProducao = pecasProd > 0 || pecasPrev > 0;
-        const ehFamilia = !temCicloProprio && temProducao && prevCp > 0 && prevCl > 0 && currMaq !== '';
+        // Só herda ciclo se a própria linha tiver código SAP (evita ler linha de subtotal da máquina)
+        const ehFamilia = !temCicloProprio && temSapProprio && temProducao && prevCp > 0 && prevCl > 0 && currMaq !== '';
 
         if (currMaq !== '' && (temCicloProprio || ehFamilia)) {
           const cp = temCicloProprio ? cpRaw : prevCp;

@@ -4505,14 +4505,20 @@
       const atrasados = ativos.filter(p => p.prazo && new Date(p.prazo + 'T00:00:00') < hoje);
       const capturado = concluidos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
       const aberto = ativos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
-      const projetadoTotal = todosMeus.reduce((a, p) => a + Math.max(obterSavingPlano(p, p._origem), calcularSavingProjetadoPlano(p)), 0);
+      const projetadoTotal = todosMeus.reduce((a, p) => {
+        const sBase = obterSavingPlano(p, p._origem);
+        const sProj = calcularSavingProjetadoPlano(p);
+        return a + (sProj !== 0 ? sProj : sBase);
+      }, 0);
 
       document.getElementById('kpiTecAtivos').innerText = ativos.length;
       document.getElementById('kpiTecConcluidos').innerText = concluidos.length;
       document.getElementById('kpiTecAtrasados').innerText = atrasados.length;
       document.getElementById('kpiTecCapturado').innerText = fmtBRL(capturado).replace(',00', '');
       document.getElementById('kpiTecAberto').innerText = fmtBRL(aberto).replace(',00', '');
-      document.getElementById('kpiTecProjetado').innerText = fmtBRL(projetadoTotal).replace(',00', '');
+      const kpiProjEl = document.getElementById('kpiTecProjetado');
+      kpiProjEl.innerText = `${projetadoTotal > 0 ? '+' : ''}${fmtBRL(projetadoTotal).replace(',00', '')}`;
+      kpiProjEl.style.color = projetadoTotal < 0 ? 'var(--success)' : (projetadoTotal > 0 ? 'var(--accent)' : 'var(--text-main)');
 
       const filtrados = todosMeus.filter(p => {
         if (fOrigem && p._origem !== fOrigem) return false;

@@ -600,8 +600,11 @@
       text-transform: uppercase;
       color: var(--accent);
     }
-    .form-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .form-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .form-row { min-width: 0; }
+    .form-row input, .form-row select, .form-row textarea { width: 100%; min-width: 0; box-sizing: border-box; }
     .gestor-box {
       background: #fffbeb;
       border: 1px solid #fcd34d;
@@ -890,8 +893,13 @@
         <textarea id="paAcao" rows="2" placeholder="Descreva a ação técnica ou atualização de FTI..."></textarea>
       </div>
       <div class="form-row">
-        <label>ANEXO DO TÉCNICO (LINK OU COMPROVANTE)</label>
-        <input type="text" id="paAnexoTecnico" placeholder="Cole link do Drive, foto ou referência do anexo...">
+        <label>ANEXO DO TÉCNICO (ARQUIVO DO PC)</label>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <input type="file" id="paAnexoTecnicoFile" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style="flex:1; font-size:11px;" onchange="uploadAnexoModal('TECNICO', this)">
+          <input type="hidden" id="paAnexoTecnico">
+          <a id="paAnexoTecnicoLink" href="#" target="_blank" rel="noopener" class="btn-action-mini" style="display:none; text-decoration:none; padding:5px 8px;">VER ANEXO</a>
+        </div>
+        <span id="paAnexoTecnicoStatus" style="font-size:9.5px; color:var(--text-muted);"></span>
       </div>
 
       <div class="form-grid-3">
@@ -920,8 +928,13 @@
           <textarea id="paComentarioGestor" rows="2" placeholder="Observações da aprovação ou motivo da reprovação..."></textarea>
         </div>
         <div class="form-row">
-          <label>ANEXO DO GESTOR (LINK)</label>
-          <input type="text" id="paAnexoGestor" placeholder="Cole link do anexo ou evidência da revisão...">
+          <label>ANEXO DO GESTOR (ARQUIVO DO PC)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="file" id="paAnexoGestorFile" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" style="flex:1; font-size:11px;" onchange="uploadAnexoModal('GESTOR', this)">
+            <input type="hidden" id="paAnexoGestor">
+            <a id="paAnexoGestorLink" href="#" target="_blank" rel="noopener" class="btn-action-mini" style="display:none; text-decoration:none; padding:5px 8px;">VER ANEXO</a>
+          </div>
+          <span id="paAnexoGestorStatus" style="font-size:9.5px; color:var(--text-muted);"></span>
         </div>
         <div id="paDecisaoBtns" style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn-danger" onclick="decidirPlanoModal('REPROVAR')">REPROVAR E DEVOLVER</button>
@@ -1895,6 +1908,57 @@
     const selectedPlanosR013 = new Set();
     const selectedPlanosPCP = new Set();
 
+
+
+    function atualizarLinkAnexo(tipo, url) {
+      const prefix = tipo === 'GESTOR' ? 'paAnexoGestor' : 'paAnexoTecnico';
+      const hidden = document.getElementById(prefix);
+      const link = document.getElementById(prefix + 'Link');
+      const status = document.getElementById(prefix + 'Status');
+      if (hidden) hidden.value = url || '';
+      if (link) {
+        if (url && /^https?:\/\//i.test(url)) {
+          link.href = url;
+          link.style.display = 'inline-block';
+        } else {
+          link.style.display = 'none';
+        }
+      }
+      if (status && !url) status.innerText = '';
+    }
+
+    async function uploadAnexoModal(tipo, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      if (file.size > 8 * 1024 * 1024) {
+        alert('Arquivo muito grande. Envie um arquivo de até 8 MB.');
+        inputEl.value = '';
+        return;
+      }
+      const prefix = tipo === 'GESTOR' ? 'paAnexoGestor' : 'paAnexoTecnico';
+      const statusEl = document.getElementById(prefix + 'Status');
+      if (statusEl) statusEl.innerText = 'Enviando ' + file.name + ' para o Drive...';
+
+      const reader = new FileReader();
+      reader.onload = async function(ev) {
+        const dataUrl = String(ev.target.result || '');
+        const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
+        const res = await apiPost({
+          tipo: 'UPLOAD_ANEXO',
+          nomeArquivo: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64: base64
+        }, 60000);
+        if (res && res.sucesso && res.url) {
+          atualizarLinkAnexo(tipo, res.url);
+          if (statusEl) statusEl.innerText = 'Anexado: ' + file.name;
+        } else {
+          if (statusEl) statusEl.innerText = 'Erro ao enviar anexo.';
+          alert('Falha ao enviar arquivo: ' + ((res && res.erro) || 'verifique o code.js atualizado'));
+        }
+      };
+      reader.readAsDataURL(file);
+    }
 
     function extrairNumeroCiclo(val) {
       const s = String(val === null || val === undefined ? '' : val);
@@ -3938,13 +4002,14 @@
       document.getElementById('paSap').value = item.codigoSap;
       document.getElementById('paDesc').value = item.descricao;
       document.getElementById('paCicloAtual').value = Number(item.cicloLido || 0).toFixed(2);
+      document.getElementById('paCicloAtual').readOnly = true;
       document.getElementById('paCicloAlvo').value = Number(item.cicloPadrao || 0).toFixed(2);
       const infoTaxaItem = obterTaxaHoraPorMaquina(normalizarCodigoMaquina(item.maquina));
       document.getElementById('paCav').value = Number(item.cav) > 0 ? Number(item.cav) : 1;
       document.getElementById('paOp').value = 1;
       document.getElementById('paVolMensal').value = Math.round((item.pecasProd || 0) * 4.33);
       document.getElementById('paCustoMaq').value = infoTaxaItem.taxa.toFixed(2);
-      document.getElementById('paAnexoTecnico').value = '';
+      atualizarLinkAnexo('TECNICO', ''); if (document.getElementById('paAnexoTecnicoFile')) document.getElementById('paAnexoTecnicoFile').value = '';
       document.getElementById('paGestorBox').style.display = 'none';
       document.getElementById('paFlagAtualizado').style.display = 'none';
       recalcularSavingModal();
@@ -3974,13 +4039,14 @@
       document.getElementById('paSap').value = it.codigoSap;
       document.getElementById('paDesc').value = it.descricao;
       document.getElementById('paCicloAtual').value = Number(it.cicloLidoReal > 0 ? it.cicloLidoReal : it.cicloPcp).toFixed(2);
+      document.getElementById('paCicloAtual').readOnly = true;
       document.getElementById('paCicloAlvo').value = Number(it.cicloPcp || 0).toFixed(2);
       const infoTaxaPcp = obterTaxaHoraPorMaquina(normalizarCodigoMaquina(it.maquina));
       document.getElementById('paCav').value = Number(it.cav) > 0 ? Number(it.cav) : 1;
       document.getElementById('paOp').value = Number(it.mod) > 0 ? Number(it.mod) : 1;
       document.getElementById('paVolMensal').value = Number(it.saldoOp) || 0;
       document.getElementById('paCustoMaq').value = infoTaxaPcp.taxa.toFixed(2);
-      document.getElementById('paAnexoTecnico').value = '';
+      atualizarLinkAnexo('TECNICO', ''); if (document.getElementById('paAnexoTecnicoFile')) document.getElementById('paAnexoTecnicoFile').value = '';
       document.getElementById('paGestorBox').style.display = 'none';
       document.getElementById('paFlagAtualizado').style.display = 'none';
       recalcularSavingModal();
@@ -4013,7 +4079,9 @@
       document.getElementById('paMoldeCliente').value = planoEdit ? `${planoEdit.moldeFormatado} - ${planoEdit.cliente}` : '';
       document.getElementById('paSap').value = planoEdit ? planoEdit.codigoSap : '';
       document.getElementById('paDesc').value = planoEdit ? planoEdit.descricao : '';
-      document.getElementById('paCicloAtual').value = planoEdit ? extrairNumeroCiclo(planoEdit.cicloAtual) : '';
+      const cAtuEdit = planoEdit ? extrairNumeroCiclo(planoEdit.cicloAtual) : '';
+      document.getElementById('paCicloAtual').value = cAtuEdit;
+      document.getElementById('paCicloAtual').readOnly = (userRole === 'TECNICO' || (cAtuEdit !== '' && Number(cAtuEdit) > 0));
       document.getElementById('paCicloAlvo').value = planoEdit ? extrairNumeroCiclo(planoEdit.cicloAlvo) : '';
       const maqEdit = planoEdit ? normalizarCodigoMaquina(planoEdit.maquina) : '';
       const infoTaxaEdit = obterTaxaHoraPorMaquina(maqEdit);
@@ -4021,7 +4089,8 @@
       document.getElementById('paOp').value = (planoEdit && planoEdit.op) ? planoEdit.op : 1;
       document.getElementById('paVolMensal').value = (planoEdit && planoEdit.volumeMensal) ? planoEdit.volumeMensal : 0;
       document.getElementById('paCustoMaq').value = (planoEdit && planoEdit.custoMaqHora) ? Number(planoEdit.custoMaqHora).toFixed(2) : infoTaxaEdit.taxa.toFixed(2);
-      document.getElementById('paAnexoTecnico').value = (planoEdit && planoEdit.anexoTecnico) ? planoEdit.anexoTecnico : '';
+      atualizarLinkAnexo('TECNICO', (planoEdit && planoEdit.anexoTecnico) ? planoEdit.anexoTecnico : '');
+      if (document.getElementById('paAnexoTecnicoFile')) document.getElementById('paAnexoTecnicoFile').value = '';
       document.getElementById('paCausa').value = (planoEdit && planoEdit.causa) ? planoEdit.causa : 'Ajuste de Processo';
       document.getElementById('paAcao').value = planoEdit ? planoEdit.acao : '';
       document.getElementById('paResponsavel').value = planoEdit ? planoEdit.responsavel : (userRole === 'TECNICO' ? currentUserName : '');
@@ -4037,8 +4106,8 @@
       gBtns.style.display = (planoEdit && podeGerirPlanos()) ? 'flex' : 'none';
       document.getElementById('paComentarioGestor').value = (planoEdit && planoEdit.comentarioGestor) ? planoEdit.comentarioGestor : '';
       document.getElementById('paComentarioGestor').readOnly = !podeGerirPlanos();
-      document.getElementById('paAnexoGestor').value = (planoEdit && planoEdit.anexoGestor) ? planoEdit.anexoGestor : '';
-      document.getElementById('paAnexoGestor').readOnly = !podeGerirPlanos();
+      atualizarLinkAnexo('GESTOR', (planoEdit && planoEdit.anexoGestor) ? planoEdit.anexoGestor : '');
+      if (document.getElementById('paAnexoGestorFile')) { document.getElementById('paAnexoGestorFile').value = ''; document.getElementById('paAnexoGestorFile').disabled = !podeGerirPlanos(); }
       document.getElementById('paAprovInfo').innerText = (planoEdit && planoEdit.aprovadoPor)
         ? `Revisado por ${planoEdit.aprovadoPor} (${planoEdit.dataAprovacao || ''})` : '';
       recalcularSavingModal();

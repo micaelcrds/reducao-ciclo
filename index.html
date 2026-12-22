@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUTIPLAST | EFICIÊNCIA DE CICLO</title>
+  <title>TUTIPLAST | MONITORAMENTO DE CICLO</title>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
@@ -633,11 +633,91 @@
       box-shadow: var(--shadow-md);
     }
     .pager-bar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 6px; font-size: 10px; color: var(--text-muted); flex-shrink: 0; }
+
+    .notif-btn {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .notif-btn:hover { background: var(--bg-hover); }
+    .notif-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: var(--danger);
+      color: #fff;
+      border-radius: 99px;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      display: none;
+    }
+    .notif-drawer {
+      position: fixed;
+      top: 56px;
+      right: 16px;
+      width: 390px;
+      max-width: 94vw;
+      max-height: 70vh;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .notif-drawer.open { display: flex; }
+    .notif-drawer-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+    .notif-list { overflow-y: auto; flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .notif-item {
+      border: 1px solid var(--border-soft);
+      border-left: 3px solid var(--accent);
+      background: var(--bg-card);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .notif-item.unread { background: var(--accent-soft); border-color: #7dd3fc; border-left-color: var(--danger); }
+    .role-gestor { background: var(--warning-soft); color: #b45309; border: 1px solid #fcd34d; }
+    .role-tecnico { background: var(--success-soft); color: #047857; border: 1px solid #6ee7b7; }
+    .pill-tech { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
   </style>
 </head>
 <body>
 
   <div id="toastCopy" class="toast-copy">Copiado!</div>
+  <div id="notifDrawer" class="notif-drawer">
+    <div class="notif-drawer-hdr">
+      <strong style="font-size:11px; text-transform:uppercase;">Notificações de Técnicos</strong>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-secondary" style="padding:3px 7px; font-size:9px;" onclick="atualizarNotificacoes(false)">ATUALIZAR</button>
+        <button class="btn-action-mini" onclick="marcarTodasNotificacoesLidas()">MARCAR LIDAS</button>
+      </div>
+    </div>
+    <div id="notifList" class="notif-list"></div>
+  </div>
+
   <input type="file" id="fileInput" accept=".xls,.xlsx" multiple style="display:none" onchange="handleFileSelect(event)">
   <input type="file" id="pcpXlsInput" accept=".xls,.xlsx" style="display:none" onchange="handlePcpXlsSelect(event)">
 
@@ -645,7 +725,7 @@
     <form class="login-card" onsubmit="realizarLogin(event)">
       <div class="login-header">
         <img src="logo.png" alt="TUTIPLAST" class="login-logo" onerror="this.style.display='none'">
-        <h2>EFICIÊNCIA DE CICLO</h2>
+        <h2>MONITORAMENTO DE CICLO</h2>
         <p>ENGENHARIA DE PROCESSOS - ACESSO RESTRITO</p>
       </div>
       <div id="loginError" class="login-error">USUÁRIO OU SENHA INVÁLIDOS.</div>
@@ -775,7 +855,7 @@
       <img src="logo.png" alt="TUTIPLAST" class="company-logo" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';">
       <span id="logoFallback" class="logo-fallback">TUTIPLAST</span>
       <div class="divider-v"></div>
-      <h1>EFICIÊNCIA DE CICLO</h1>
+      <h1>MONITORAMENTO DE CICLO</h1>
       <span id="syncBadge" class="status-sync sync-ok" style="display:none;">SALVO</span>
     </div>
 
@@ -783,6 +863,9 @@
       <button class="nav-btn active" id="navTopR013" onclick="mudarAbaTopo('R013')">R013 / GERAL</button>
       <button class="nav-btn" id="navTopConsolidado" onclick="mudarAbaTopo('CONSOLIDADO')">CONSOLIDADO</button>
       <button class="nav-btn" id="navTopPcp" onclick="mudarAbaTopo('PCP')">PLANO PRODUÇÃO</button>
+      <button class="nav-btn" id="navTopMeuPainel" onclick="mudarAbaTopo('MEU_PAINEL')" style="display:none;">MEU PAINEL</button>
+      <button class="nav-btn" id="navTopGestao" onclick="mudarAbaTopo('GESTAO')" style="display:none;">GESTÃO</button>
+      <button class="nav-btn" id="navTopUsuarios" onclick="mudarAbaTopo('USUARIOS')" style="display:none;">USUÁRIOS</button>
     </nav>
 
     <div class="header-actions">
@@ -791,7 +874,8 @@
         <select id="selectPeriodo" onchange="trocarPeriodoAtivo()"></select>
       </div>
       <button id="btnImportarAdmin" class="upload-btn" onclick="document.getElementById('fileInput').click()">IMPORTAR .XLS</button>
-      <span id="roleBadge" class="role-badge role-viewer">VISUALIZADOR</span>
+      <button id="btnNotif" class="notif-btn" onclick="toggleNotifDrawer()" style="display:none;">ALERTAS <span id="notifCount" class="notif-count">0</span></button>
+      <span id="roleBadge" class="role-badge role-viewer">TÉCNICO</span>
       <button class="btn-secondary" onclick="sairSessao()" title="Trocar usuário">SAIR</button>
     </div>
   </header>
@@ -803,9 +887,7 @@
         <button class="sub-nav-btn" id="navSavings" onclick="mudarSubR013('SAVINGS')">SAVINGS</button>
         <button class="sub-nav-btn" id="navPlanos" onclick="mudarSubR013('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
       </div>
-      <div style="display:flex; align-items:center; gap:6px;">
-        <button id="btnModoTecnico" class="btn-secondary" onclick="toggleModoTecnico()">MODO TÉCNICO: OFF</button>
-      </div>
+
     </div>
 
     <div id="viewGeral" class="view-section active">
@@ -849,7 +931,7 @@
         <button id="btnAgruparMaq" class="btn-secondary" onclick="toggleAgruparPorMaquina()">POR MÁQUINA</button>
 
         <label for="minPecas">CORTE:</label>
-        <input type="number" id="minPecas" class="num-input" value="150" min="0" step="50" onchange="aplicarFiltros()">
+        <input type="number" id="minPecas" class="num-input" value="500" min="0" step="50" onchange="aplicarFiltros()">
 
         <label for="filterCliente">CLIENTE:</label>
         <select id="filterCliente" class="filter-select" onchange="aplicarFiltros()"><option value="">TODOS</option></select>
@@ -1059,7 +1141,7 @@
         </span>
 
         <label for="consMinPecas">CORTE:</label>
-        <input type="number" id="consMinPecas" class="num-input" value="150" min="0" step="50" onchange="consPage=1; renderizarConsolidado()">
+        <input type="number" id="consMinPecas" class="num-input" value="500" min="0" step="50" onchange="consPage=1; renderizarConsolidado()">
 
         <label for="consCliente">CLIENTE:</label>
         <select id="consCliente" class="filter-select" onchange="consPage=1; renderizarConsolidado()"><option value="">TODOS</option></select>
@@ -1121,14 +1203,14 @@
         <label for="histProdutoSelect">PRODUTO / MOLDE:</label>
         <select id="histProdutoSelect" class="filter-select" style="flex:1; max-width: 480px;" onchange="renderizarHistoricoProduto()"></select>
         <label for="histMinPecas">CORTE MÍN. (PÇS):</label>
-        <input type="number" id="histMinPecas" class="num-input" value="150" min="0" step="50" onchange="renderizarHistoricoProduto()">
+        <input type="number" id="histMinPecas" class="num-input" value="500" min="0" step="50" onchange="renderizarHistoricoProduto()">
         <span style="font-size: 11px; color: var(--text-muted);" id="histSemanasInfo">0 semanas</span>
       </section>
       <div class="split-50">
         <div class="panel">
           <div class="panel-header">
             <span class="panel-title">EVOLUÇÃO SEMANAL: CICLO PADRÃO VS. CICLO LIDO (S)</span>
-            <span style="font-size: 10px; color: var(--text-light);" id="histCorteInfo">Ruídos &lt; 150 pçs filtrados</span>
+            <span style="font-size: 10px; color: var(--text-light);" id="histCorteInfo">Ruídos &lt; 500 pçs filtrados</span>
           </div>
           <div class="chart-box"><canvas id="historicoChart"></canvas></div>
         </div>
@@ -1260,6 +1342,172 @@
           <table>
             <thead id="theadPlanosPcp"></thead>
             <tbody id="planosPcpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="topMeuPainel" class="top-section">
+    <section class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-label">MEUS PLANOS ATIVOS</span><span class="kpi-val" id="kpiTecAtivos" style="color:var(--accent);">0</span><span class="kpi-sub">Pendente / Em Andamento / Manut.</span></div>
+      <div class="kpi-card"><span class="kpi-label">MELHORIAS CONCLUÍDAS</span><span class="kpi-val" id="kpiTecConcluidos" style="color:var(--success);">0</span><span class="kpi-sub">Concluído / FTI Atualizada</span></div>
+      <div class="kpi-card"><span class="kpi-label">ATRASADOS</span><span class="kpi-val" id="kpiTecAtrasados" style="color:var(--danger);">0</span><span class="kpi-sub">Prazo vencido</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING CAPTURADO</span><span class="kpi-val" id="kpiTecCapturado" style="color:var(--success);">R$ 0</span><span class="kpi-sub">Base dos itens concluídos</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING EM ANDAMENTO</span><span class="kpi-val" id="kpiTecAberto" style="color:var(--warning);">R$ 0</span><span class="kpi-sub">Base dos itens abertos</span></div>
+    </section>
+
+    <section class="filter-bar">
+      <span class="panel-title" id="meuPainelTitulo">MEUS PLANOS E MELHORIAS</span>
+      <label for="tecFilterOrigem">ORIGEM:</label>
+      <select id="tecFilterOrigem" class="filter-select" onchange="renderizarMeuPainel()">
+        <option value="">TODAS</option>
+        <option value="R013">R013</option>
+        <option value="PCP">PCP</option>
+      </select>
+      <label for="tecFilterStatus">STATUS:</label>
+      <select id="tecFilterStatus" class="filter-select" onchange="renderizarMeuPainel()">
+        <option value="">TODOS</option>
+        <option value="Pendente">PENDENTE</option>
+        <option value="Em Andamento">EM ANDAMENTO</option>
+        <option value="Aguardando Manutenção">AGUARDANDO MANUTENÇÃO</option>
+        <option value="FTI Atualizada">FTI ATUALIZADA</option>
+        <option value="Concluído">CONCLUÍDO</option>
+      </select>
+      <input type="text" id="tecSearchBox" class="search-input" placeholder="Buscar máquina, molde, SAP, ação..." oninput="renderizarMeuPainel()">
+    </section>
+
+    <div class="panel" style="flex:1;">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ORIGEM</th><th>DATA</th><th>MÁQ.</th><th>MOLDE</th><th>CLIENTE</th><th>SAP</th>
+              <th>CICLO ATUAL</th><th>ALVO</th><th>SAVING BASE</th><th>AÇÃO</th><th>PRAZO</th><th>STATUS</th><th>OPÇÕES</th>
+            </tr>
+          </thead>
+          <tbody id="meuPainelTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="topGestao" class="top-section">
+    <section class="kpi-grid">
+      <div class="kpi-card"><span class="kpi-label">TOTAL DE PLANOS</span><span class="kpi-val" id="kpiGestTotal" style="color:var(--accent);">0</span><span class="kpi-sub" id="kpiGestSub">R013 + PCP</span></div>
+      <div class="kpi-card"><span class="kpi-label">% CONCLUÍDOS</span><span class="kpi-val" id="kpiGestPct" style="color:var(--success);">0.00%</span><span class="kpi-sub" id="kpiGestDoneCount">0 concluídos</span></div>
+      <div class="kpi-card"><span class="kpi-label">ATRASADOS</span><span class="kpi-val" id="kpiGestAtrasados" style="color:var(--danger);">0</span><span class="kpi-sub">Prazo vencido</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING CAPTURADO</span><span class="kpi-val" id="kpiGestCapturado" style="color:var(--success);">R$ 0</span><span class="kpi-sub">Concluído / FTI</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING EM ABERTO</span><span class="kpi-val" id="kpiGestAberto" style="color:var(--warning);">R$ 0</span><span class="kpi-sub">Em andamento</span></div>
+    </section>
+
+    <section class="filter-bar">
+      <label for="gestFilterTecnico">TÉCNICO:</label>
+      <select id="gestFilterTecnico" class="filter-select" onchange="renderizarGestao()"><option value="">TODOS OS TÉCNICOS</option></select>
+      <label for="gestFilterOrigem">ORIGEM:</label>
+      <select id="gestFilterOrigem" class="filter-select" onchange="renderizarGestao()">
+        <option value="">TODAS</option>
+        <option value="R013">R013</option>
+        <option value="PCP">PCP</option>
+      </select>
+      <label for="gestFilterStatus">STATUS:</label>
+      <select id="gestFilterStatus" class="filter-select" onchange="renderizarGestao()">
+        <option value="">TODOS</option>
+        <option value="Pendente">PENDENTE</option>
+        <option value="Em Andamento">EM ANDAMENTO</option>
+        <option value="Aguardando Manutenção">AGUARDANDO MANUTENÇÃO</option>
+        <option value="FTI Atualizada">FTI ATUALIZADA</option>
+        <option value="Concluído">CONCLUÍDO</option>
+      </select>
+      <label for="gestDataIni">DE:</label>
+      <input type="date" id="gestDataIni" class="filter-select" onchange="renderizarGestao()">
+      <label for="gestDataFim">ATÉ:</label>
+      <input type="date" id="gestDataFim" class="filter-select" onchange="renderizarGestao()">
+      <input type="text" id="gestSearchBox" class="search-input" placeholder="Buscar máquina, molde, SAP, cliente, ação..." oninput="renderizarGestao()">
+      <button class="btn-secondary" onclick="limparFiltrosGestao()">LIMPAR</button>
+    </section>
+
+    <main class="main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">PLANOS POR TÉCNICO (CONCLUÍDOS VS ABERTOS)</span>
+        </div>
+        <div class="chart-box"><canvas id="gestaoChart"></canvas></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title" id="gestTableTitle">ANDAMENTO DE TODOS OS PLANOS DE AÇÃO (0)</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ORIGEM</th><th>DATA</th><th>TÉCNICO</th><th>MÁQ.</th><th>MOLDE</th><th>CLIENTE</th><th>SAP</th>
+                <th>ALVO</th><th>SAVING</th><th>AÇÃO</th><th>PRAZO</th><th>STATUS</th><th>OPÇÕES</th>
+              </tr>
+            </thead>
+            <tbody id="gestaoTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="topUsuarios" class="top-section">
+    <div class="split-50" style="grid-template-columns: 34% 66%;">
+      <div class="panel" style="gap: 10px;">
+        <div class="panel-header" style="margin-bottom:0;">
+          <span class="panel-title" id="usrFormTitulo">CADASTRAR / EDITAR USUÁRIO</span>
+        </div>
+        <form onsubmit="salvarUsuarioForm(event)" style="display:flex; flex-direction:column; gap:10px;">
+          <div class="form-row">
+            <label for="usrUsername">LOGIN (USUÁRIO)</label>
+            <input type="text" id="usrUsername" placeholder="Ex: joao.silva" required>
+          </div>
+          <div class="form-row">
+            <label for="usrNome">NOME COMPLETO</label>
+            <input type="text" id="usrNome" placeholder="Ex: João Silva" required>
+          </div>
+          <div class="form-row">
+            <label for="usrRole">PERFIL</label>
+            <select id="usrRole">
+              <option value="TECNICO">TÉCNICO</option>
+              <option value="GESTOR" id="optRoleGestor">GESTOR</option>
+              <option value="ADMIN" id="optRoleAdmin">ADMIN</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="usrPass">SENHA (deixe em branco para manter ao editar)</label>
+            <input type="password" id="usrPass" placeholder="Mínimo 4 caracteres">
+          </div>
+          <div class="form-row">
+            <label for="usrAtivo">CONTA ATIVA</label>
+            <select id="usrAtivo">
+              <option value="SIM">SIM</option>
+              <option value="NAO">NÃO</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="submit" class="upload-btn" style="flex:1; justify-content:center; padding:8px;">SALVAR USUÁRIO</button>
+            <button type="button" class="btn-secondary" onclick="limparFormUsuario()">LIMPAR</button>
+          </div>
+          <div id="usrPermHint" style="font-size:10.5px; color:var(--text-muted); background:var(--bg-card); border:1px solid var(--border-soft); border-radius:6px; padding:8px;"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">USUÁRIOS CADASTRADOS</span>
+          <button class="btn-secondary" onclick="atualizarListaUsuarios()">ATUALIZAR</button>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr><th>USUÁRIO</th><th>NOME</th><th>PERFIL</th><th>ATIVO</th><th>CRIADO POR</th><th>CRIADO EM</th><th>EDITAR</th></tr>
+            </thead>
+            <tbody id="usuariosTableBody"></tbody>
           </table>
         </div>
       </div>
@@ -1521,7 +1769,12 @@
 
     let authToken = null;
     let userRole = null;
-    let modoTecnico = false;
+    let currentUsername = '';
+    let currentUserName = '';
+    let allUsuarios = [];
+    let allNotificacoes = [];
+    let notifPollTimer = null;
+    let chartGestao = null;
     let agruparPorMaquina = false;
     let modoGraficoGeral = 'PROD';
     let allRecords = [];
@@ -1609,9 +1862,11 @@
       renderizarMenusColunas();
       const savedToken = localStorage.getItem('tutiplast_ciclo_token');
       const savedRole = localStorage.getItem('tutiplast_ciclo_role');
+      const savedUser = localStorage.getItem('tutiplast_ciclo_user') || '';
+      const savedNome = localStorage.getItem('tutiplast_ciclo_nome') || '';
       if (savedToken && savedRole) {
         authToken = savedToken;
-        aplicarPerfilUsuario(savedRole);
+        aplicarPerfilUsuario(savedRole, savedUser, savedNome);
         iniciarSincronizacao();
       }
       calcularSavings();
@@ -1696,13 +1951,7 @@
       else if (tbl === 'planosPcp') renderizarTabelaPlanosPcp();
     }
 
-    function toggleModoTecnico() {
-      modoTecnico = !modoTecnico;
-      const btn = document.getElementById('btnModoTecnico');
-      btn.innerText = modoTecnico ? 'MODO TÉCNICO: ON' : 'MODO TÉCNICO: OFF';
-      btn.className = modoTecnico ? 'upload-btn' : 'btn-secondary';
-      aplicarFiltros();
-    }
+
 
     function toggleAgruparPorMaquina() {
       agruparPorMaquina = !agruparPorMaquina;
@@ -1877,14 +2126,19 @@
       }
 
       authToken = res.token;
+      const uNome = res.nome || res.user || u;
       if (document.getElementById('lembrarSessao').checked) {
         localStorage.setItem('tutiplast_ciclo_token', res.token);
         localStorage.setItem('tutiplast_ciclo_role', res.role);
+        localStorage.setItem('tutiplast_ciclo_user', res.user || u);
+        localStorage.setItem('tutiplast_ciclo_nome', uNome);
       } else {
         localStorage.removeItem('tutiplast_ciclo_token');
         localStorage.removeItem('tutiplast_ciclo_role');
+        localStorage.removeItem('tutiplast_ciclo_user');
+        localStorage.removeItem('tutiplast_ciclo_nome');
       }
-      aplicarPerfilUsuario(res.role);
+      aplicarPerfilUsuario(res.role, res.user || u, uNome);
       iniciarSincronizacao();
     }
 
@@ -1892,39 +2146,72 @@
       if (authToken) {
         try { await fetch(APPS_SCRIPT_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'LOGOUT', token: authToken }) }); } catch (e) {}
       }
+      if (notifPollTimer) { clearInterval(notifPollTimer); notifPollTimer = null; }
       localStorage.removeItem('tutiplast_ciclo_token');
       localStorage.removeItem('tutiplast_ciclo_role');
+      localStorage.removeItem('tutiplast_ciclo_user');
+      localStorage.removeItem('tutiplast_ciclo_nome');
       authToken = null;
       userRole = null;
+      currentUsername = '';
+      currentUserName = '';
       document.getElementById('loginPass').value = '';
       document.getElementById('errorOverlay').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
     }
 
-    function aplicarPerfilUsuario(role) {
-      userRole = role;
-      document.getElementById('loginScreen').style.display = 'none';
-      const isAdmin = role === 'ADMIN';
-      const badge = document.getElementById('roleBadge');
-      badge.className = 'role-badge ' + (isAdmin ? 'role-admin' : 'role-viewer');
-      badge.innerText = isAdmin ? 'ADMIN' : 'VISUALIZADOR';
+    function podeGerirPlanos() {
+      return userRole === 'ADMIN' || userRole === 'GESTOR';
+    }
 
+    function aplicarPerfilUsuario(role, username, nome) {
+      userRole = String(role || 'TECNICO').toUpperCase();
+      currentUsername = username || currentUsername || '';
+      currentUserName = nome || currentUserName || currentUsername || '';
+      document.getElementById('loginScreen').style.display = 'none';
+
+      const isAdmin = userRole === 'ADMIN';
+      const isGestor = userRole === 'GESTOR';
+      const isTec = userRole === 'TECNICO';
+      const canManage = isAdmin || isGestor;
+
+      const badge = document.getElementById('roleBadge');
+      badge.className = 'role-badge ' + (isAdmin ? 'role-admin' : (isGestor ? 'role-gestor' : 'role-tecnico'));
+      badge.innerText = isAdmin ? 'ADMIN' : (isGestor ? `GESTOR: ${currentUserName}` : `TÉCNICO: ${currentUserName}`);
+
+      // Apenas ADMIN importa planilhas
       document.getElementById('btnImportarAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
       document.getElementById('btnImportarPcpAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
-      document.getElementById('btnNovoPlanoAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
-      document.getElementById('btnNovoPlanoPcpAdmin').style.display = isAdmin ? 'inline-flex' : 'none';
-      document.getElementById('barraAutoPlanos').style.display = isAdmin ? 'flex' : 'none';
-      document.getElementById('barraAutoPlanosPcp').style.display = isAdmin ? 'flex' : 'none';
 
-      modoTecnico = !isAdmin;
-      const btnTec = document.getElementById('btnModoTecnico');
-      btnTec.innerText = modoTecnico ? 'MODO TÉCNICO: ON' : 'MODO TÉCNICO: OFF';
-      btnTec.className = modoTecnico ? 'upload-btn' : 'btn-secondary';
+      // ADMIN e GESTOR gerenciam planos, lotes e veem Gestão / Usuários / Notificações
+      document.getElementById('btnNovoPlanoAdmin').style.display = canManage ? 'inline-flex' : 'none';
+      document.getElementById('btnNovoPlanoPcpAdmin').style.display = canManage ? 'inline-flex' : 'none';
+      document.getElementById('barraAutoPlanos').style.display = canManage ? 'flex' : 'none';
+      document.getElementById('barraAutoPlanosPcp').style.display = canManage ? 'flex' : 'none';
+
+      document.getElementById('navTopGestao').style.display = canManage ? 'inline-flex' : 'none';
+      document.getElementById('navTopUsuarios').style.display = canManage ? 'inline-flex' : 'none';
+      document.getElementById('btnNotif').style.display = canManage ? 'inline-flex' : 'none';
+      document.getElementById('navTopMeuPainel').style.display = isTec ? 'inline-flex' : 'none';
+
+      // Controle de perfis permitidos no cadastro de usuários
+      const optGestor = document.getElementById('optRoleGestor');
+      const optAdmin = document.getElementById('optRoleAdmin');
+      if (optGestor) optGestor.style.display = isAdmin ? '' : 'none';
+      if (optAdmin) optAdmin.style.display = isAdmin ? '' : 'none';
+      document.getElementById('usrPermHint').innerText = isAdmin
+        ? 'Como ADMIN, você pode criar e editar contas de ADMIN, GESTOR e TÉCNICO.'
+        : 'Como GESTOR, você pode criar e editar apenas contas de TÉCNICO.';
 
       document.querySelectorAll('.col-admin-only').forEach(el => {
         if (el.id === 'btnDelSelR013' || el.id === 'btnDelSelPCP') return;
-        el.style.display = isAdmin ? '' : 'none';
+        el.style.display = canManage ? '' : 'none';
       });
+
+      if (notifPollTimer) clearInterval(notifPollTimer);
+      if (canManage) {
+        notifPollTimer = setInterval(() => atualizarNotificacoes(true), 30000);
+      }
     }
 
     async function iniciarSincronizacao() {
@@ -1942,15 +2229,23 @@
         return;
       }
 
+      if (res.role) aplicarPerfilUsuario(res.role, res.user || currentUsername, res.nome || currentUserName);
       allPlanos = res.planos || [];
       allPlanosPcp = res.planosPcp || [];
       allPcpRecords = res.planoProducao || [];
+      allUsuarios = res.usuarios || [];
+      allNotificacoes = res.notificacoes || [];
       allRecords = (res.registros || []).map(sanitizarRegistroSalvo);
       allPeriodos = (res.periodos || []).sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
 
       reconstruirIndiceTendencia();
+      renderizarNotificacoes();
+      renderizarTabelaUsuarios();
+      popularFiltroTecnicosGestao();
       renderizarTabelaPlanos();
       renderizarTabelaPlanosPcp();
+      renderizarMeuPainel();
+      renderizarGestao();
       atualizarSeletorPlanosPcp();
 
       if (allRecords.length > 0) {
@@ -2098,6 +2393,19 @@
         document.getElementById('topPcp').classList.add('active');
         renderizarTabelaPcp();
         renderizarTabelaPlanosPcp();
+      } else if (aba === 'MEU_PAINEL') {
+        document.getElementById('navTopMeuPainel').classList.add('active');
+        document.getElementById('topMeuPainel').classList.add('active');
+        renderizarMeuPainel();
+      } else if (aba === 'GESTAO') {
+        document.getElementById('navTopGestao').classList.add('active');
+        document.getElementById('topGestao').classList.add('active');
+        popularFiltroTecnicosGestao();
+        renderizarGestao();
+      } else if (aba === 'USUARIOS') {
+        document.getElementById('navTopUsuarios').classList.add('active');
+        document.getElementById('topUsuarios').classList.add('active');
+        atualizarListaUsuarios();
       }
     }
 
@@ -2305,7 +2613,7 @@
       document.getElementById('filterCliente').value = '';
       document.getElementById('filterMaquina').value = '';
       document.getElementById('searchBox').value = '';
-      document.getElementById('minPecas').value = 150;
+      document.getElementById('minPecas').value = 500;
       aplicarFiltros();
     }
 
@@ -2476,17 +2784,22 @@
       const isAdmin = userRole === 'ADMIN';
       const cols = COL_CONFIG.geral.filter(c => {
         if (!c.visible) return false;
-        if (modoTecnico && (c.key === 'ganhoMensalEst' || c.key === 'cliente')) return false;
+        
         return true;
       });
       document.getElementById('theadGeral').innerHTML = `<tr>` + cols.map(c => c.noSort ? `<th>${esc(c.label)}</th>` : `<th onclick="ordenarPor('${c.key}')">${esc(c.label)}</th>`).join('') + `</tr>`;
 
       const pcpLibSet = new Set(activePcpRecords.filter(x => x.statusOp === 'LIB').map(x => `${normalizarCodigoMaquina(x.maquina)}|${x.codigoSap}`));
-      const acaoAbertaSet = new Set(allPlanos.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').map(p => `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`));
+      const mapaAcaoAberta = {};
+      allPlanos.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').forEach(p => {
+        const k = `${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`;
+        mapaAcaoAberta[k] = p;
+      });
 
       document.getElementById('tableBody').innerHTML = lista.map((r, idx) => {
         const maqNorm = normalizarCodigoMaquina(r.maquina);
         const chave = `${maqNorm}|${r.codigoSap}`;
+        const planoAtivo = mapaAcaoAberta[chave];
         let pillClass = r.eficCiclo < 100 ? 'pill-danger' : 'pill-ok';
         if (r.pecasProd < minPecas) pillClass = 'pill-noise';
         const deltaColor = r.deltaSeg > 0 ? '#be123c' : '#047857';
@@ -2499,7 +2812,10 @@
         if (r.parMolde) badges.push(`<span class="pill pill-gray">FAMÍLIA</span>`);
         if (pcpLibSet.has(chave)) badges.push(`<span class="pill pill-info">LIB PCP</span>`);
         if (r.pecasProd >= minPecas && r.pecasProd < 500) badges.push(`<span class="pill pill-noise">AMOSTRA BAIXA</span>`);
-        if (acaoAbertaSet.has(chave)) badges.push(`<span class="pill pill-gray">AÇÃO ABERTA</span>`);
+        if (planoAtivo) {
+          const respTxt = planoAtivo.responsavel ? `RESP: ${esc(planoAtivo.responsavel)}` : 'AÇÃO ABERTA';
+          badges.push(`<span class="pill pill-tech" title="Plano de ação em andamento">${respTxt}</span>`);
+        }
         if (r.eficCiclo > 108 && r.pecasProd >= minPecas) badges.push(`<span class="pill pill-ok">ATUALIZAR FTI</span>`);
 
         const cellMap = {
@@ -2516,7 +2832,7 @@
           pecasProd: `<td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>`,
           ganhoMensalEst: `<td style="color:${valorMesColor}; font-weight:700;">${r.parMolde ? 'PAR' : fmtBRL(r.ganhoMensalEst || 0).replace(',00', '')}</td>`,
           flags: `<td style="display:flex; gap:3px; align-items:center;">${badges.join('') || '-'}</td>`,
-          acoes: `<td style="display:flex; gap:4px;"><button class="btn-secondary" style="padding:2px 6px; font-size:9px;" onclick="abrirDetalheItem(${idx})">INFO</button><button class="btn-saving-mini" onclick="simularSavingItem(${idx})">R$</button>${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : ''}</td>`
+          acoes: `<td style="display:flex; gap:4px;"><button class="btn-secondary" style="padding:2px 6px; font-size:9px;" onclick="abrirDetalheItem(${idx})">INFO</button><button class="btn-saving-mini" onclick="simularSavingItem(${idx})">R$</button>${podeGerirPlanos() ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : (!planoAtivo ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">ASSUMIR</button>` : '')}</td>`
         };
         return `<tr>` + cols.map(c => cellMap[c.key]).join('') + `</tr>`;
       }).join('');
@@ -3169,10 +3485,15 @@
         return pcpSortAsc ? vA - vB : vB - vA;
       });
       titleEl.innerText = `CRUZAMENTO: PLANO DE PRODUÇÃO x CICLOS x SAVINGS (${pcpFiltered.length} DE ${activePcpRecords.length} OPS)`;
-      const isAdmin = userRole === 'ADMIN';
+      const canManagePcp = podeGerirPlanos();
+      const mapaAcaoPcp = {};
+      allPlanosPcp.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').forEach(p => {
+        mapaAcaoPcp[`${normalizarCodigoMaquina(p.maquina)}|${p.codigoSap}`] = p;
+      });
       const cols = COL_CONFIG.pcp.filter(c => c.visible);
       document.getElementById('theadPcp').innerHTML = `<tr>` + cols.map(c => c.noSort ? `<th>${esc(c.label)}</th>` : `<th onclick="ordenarPcpPor('${c.key}')">${esc(c.label)}</th>`).join('') + `</tr>`;
       document.getElementById('pcpTableBody').innerHTML = pcpFiltered.map((it, idx) => {
+        const planoPcpAtivo = mapaAcaoPcp[`${normalizarCodigoMaquina(it.maquina)}|${it.codigoSap}`];
         let desvioHtml = '<span style="color:var(--text-light)">-</span>';
         if (it.cicloLidoReal > 0 && it.cicloPcp > 0) {
           const cls = it.desvioSeg > 0.2 ? 'pill-danger' : (it.desvioSeg < -0.2 ? 'pill-ok' : 'pill-info');
@@ -3198,8 +3519,8 @@
           cicloLidoReal: `<td>${it.cicloLidoReal > 0 ? it.cicloLidoReal.toFixed(2) + 's' : '-'}${it.origemOutraMaq ? ' <span class="pill pill-noise" title="Ciclo vindo de outra máquina">OUTRA MÁQ</span>' : ''}</td>`,
           desvioSeg: `<td>${desvioHtml}</td>`,
           savingSaldoOp: `<td style="color:${savColor}; font-weight:700;">${savLabel}</td>`,
-          observacoes: `<td>${it.observacoes ? `<span class="pill pill-noise" title="${esc(it.observacoes)}">${esc(it.observacoes.slice(0, 22))}</span>` : '-'}</td>`,
-          acoes: `<td style="display:flex; gap:4px;"><button class="btn-saving-mini" onclick="simularSavingByPcp(${idx})">R$</button>${isAdmin ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">+ AÇÃO</button>` : ''}</td>`
+          observacoes: `<td>${planoPcpAtivo ? `<span class="pill pill-tech" style="margin-right:3px;">RESP: ${esc(planoPcpAtivo.responsavel || 'ABERTO')}</span>` : ''}${it.observacoes ? `<span class="pill pill-noise" title="${esc(it.observacoes)}">${esc(it.observacoes.slice(0, 22))}</span>` : (!planoPcpAtivo ? '-' : '')}</td>`,
+          acoes: `<td style="display:flex; gap:4px;"><button class="btn-saving-mini" onclick="simularSavingByPcp(${idx})">R$</button>${canManagePcp ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">+ AÇÃO</button>` : (!planoPcpAtivo ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">ASSUMIR</button>` : '')}</td>`
         };
         return `<tr>` + cols.map(c => cellMap[c.key]).join('') + `</tr>`;
       }).join('');
@@ -3331,7 +3652,7 @@
 
       setSyncBadge('sync-saving', 'LIMPANDO...');
       const res = await apiPost({ tipo: isPcp ? 'LIMPAR_PLANOS_PCP' : 'LIMPAR_PLANOS' });
-      if (res && res.sucesso) setSyncBadge('sync-ok', 'SALVO');
+      if (res && res.sucesso) { setSyncBadge('sync-ok', 'SALVO'); aplicarFiltros(); renderizarTabelaPcp(); renderizarMeuPainel(); renderizarGestao(); if (podeGerirPlanos()) atualizarNotificacoes(true); }
       else {
         setSyncBadge('sync-err', 'ERRO');
         alert('Falha ao limpar no servidor: ' + ((res && res.erro) || 'desconhecido'));
@@ -3439,7 +3760,7 @@
     }
 
     function abrirModalComItem(idx) {
-      if (userRole !== 'ADMIN') return;
+      if (!userRole) return;
       const item = currentFiltered[idx];
       if (!item) return;
       document.getElementById('modalPlanoTitulo').innerText = 'NOVO PLANO DE AÇÃO (R013)';
@@ -3458,14 +3779,15 @@
       document.getElementById('paCicloAlvo').value = `${item.cicloPadrao}s`;
       document.getElementById('paCausa').value = item.eficCiclo >= 100 ? 'Atualização de FTI (SAP)' : 'Ajuste de Processo';
       document.getElementById('paAcao').value = '';
-      document.getElementById('paResponsavel').value = '';
+      document.getElementById('paResponsavel').value = userRole === 'TECNICO' ? currentUserName : '';
+      document.getElementById('paResponsavel').readOnly = (userRole === 'TECNICO');
       document.getElementById('paPrazo').value = '';
       document.getElementById('paStatus').value = 'Pendente';
       document.getElementById('modalPlano').style.display = 'flex';
     }
 
     function abrirModalComPcp(idx) {
-      if (userRole !== 'ADMIN') return;
+      if (!userRole) return;
       const it = pcpFiltered[idx];
       if (!it) return;
       document.getElementById('modalPlanoTitulo').innerText = 'NOVA AÇÃO EXCLUSIVA (PCP)';
@@ -3484,7 +3806,8 @@
       document.getElementById('paCicloAlvo').value = `${it.cicloPcp}s`;
       document.getElementById('paCausa').value = 'Ajuste de Processo';
       document.getElementById('paAcao').value = it.observacoes ? `Prioridade PCP (${it.observacoes}): estabilizar ciclo.` : '';
-      document.getElementById('paResponsavel').value = '';
+      document.getElementById('paResponsavel').value = userRole === 'TECNICO' ? currentUserName : '';
+      document.getElementById('paResponsavel').readOnly = (userRole === 'TECNICO');
       document.getElementById('paPrazo').value = '';
       document.getElementById('paStatus').value = 'Pendente';
       document.getElementById('modalPlano').style.display = 'flex';
@@ -3497,7 +3820,7 @@
     }
 
     function abrirModalPlano(planoEdit, destino = 'R013') {
-      if (userRole !== 'ADMIN') return;
+      if (!userRole) return;
       document.getElementById('modalPlanoTitulo').innerText = planoEdit ? 'EDITAR PLANO DE AÇÃO' : `NOVO PLANO DE AÇÃO (${destino})`;
       document.getElementById('paId').value = planoEdit ? planoEdit.id : '';
       document.getElementById('paDestino').value = destino;
@@ -3514,7 +3837,8 @@
       document.getElementById('paCicloAlvo').value = planoEdit ? planoEdit.cicloAlvo : '';
       document.getElementById('paCausa').value = (planoEdit && planoEdit.causa) ? planoEdit.causa : 'Ajuste de Processo';
       document.getElementById('paAcao').value = planoEdit ? planoEdit.acao : '';
-      document.getElementById('paResponsavel').value = planoEdit ? planoEdit.responsavel : '';
+      document.getElementById('paResponsavel').value = planoEdit ? planoEdit.responsavel : (userRole === 'TECNICO' ? currentUserName : '');
+      document.getElementById('paResponsavel').readOnly = (userRole === 'TECNICO');
       document.getElementById('paPrazo').value = planoEdit ? planoEdit.prazo : '';
       document.getElementById('paStatus').value = planoEdit ? planoEdit.status : 'Pendente';
       document.getElementById('modalPlano').style.display = 'flex';
@@ -3523,7 +3847,7 @@
     function fecharModalPlano() { document.getElementById('modalPlano').style.display = 'none'; }
 
     async function confirmarSalvarPlano() {
-      if (userRole !== 'ADMIN') return;
+      if (!userRole) return;
       const destino = document.getElementById('paDestino').value;
       const causa = document.getElementById('paCausa').value;
       let acaoTxt = document.getElementById('paAcao').value.trim();
@@ -3692,6 +4016,334 @@
       link.href = URL.createObjectURL(blob);
       link.download = `Eficiencia_Ciclo_${periodoAtivo.replace(/\//g, '-')}.csv`;
       link.click();
+    }
+
+    // === NOTIFICAÇÕES (ADMIN / GESTOR) ===
+    function toggleNotifDrawer() {
+      const d = document.getElementById('notifDrawer');
+      d.classList.toggle('open');
+      if (d.classList.contains('open')) atualizarNotificacoes(false);
+    }
+
+    async function atualizarNotificacoes(silencioso) {
+      if (!podeGerirPlanos() || !authToken) return;
+      const res = await apiPost({ tipo: 'LISTAR_NOTIFICACOES' }, 15000);
+      if (res && res.sucesso) {
+        const prevUnread = allNotificacoes.filter(n => !n.lida).length;
+        allNotificacoes = res.notificacoes || [];
+        const newUnread = allNotificacoes.filter(n => !n.lida).length;
+        renderizarNotificacoes();
+        if (silencioso && newUnread > prevUnread) {
+          const t = document.getElementById('toastCopy');
+          t.innerText = `Nova ação de técnico registrada (${newUnread} não lidas)`;
+          t.style.display = 'block';
+          setTimeout(() => { t.style.display = 'none'; }, 3500);
+        }
+      }
+    }
+
+    function renderizarNotificacoes() {
+      const unread = allNotificacoes.filter(n => !n.lida).length;
+      const badge = document.getElementById('notifCount');
+      if (badge) {
+        badge.innerText = unread;
+        badge.style.display = unread > 0 ? 'inline-block' : 'none';
+      }
+      const list = document.getElementById('notifList');
+      if (!list) return;
+      if (allNotificacoes.length === 0) {
+        list.innerHTML = '<div style="font-size:11px; color:var(--text-muted); padding:10px; text-align:center;">Nenhuma notificação registrada.</div>';
+        return;
+      }
+      list.innerHTML = allNotificacoes.map(n => `
+        <div class="notif-item ${n.lida ? '' : 'unread'}">
+          <div style="display:flex; justify-content:space-between; font-size:9.5px; color:var(--text-muted);">
+            <strong>${esc(n.origem)} | ${esc(n.tipo)}</strong>
+            <span>${esc(n.dataHora)}</span>
+          </div>
+          <div>${esc(n.mensagem)}</div>
+        </div>
+      `).join('');
+    }
+
+    async function marcarTodasNotificacoesLidas() {
+      const ids = allNotificacoes.filter(n => !n.lida).map(n => n.id);
+      if (ids.length === 0) return;
+      const res = await apiPost({ tipo: 'MARCAR_NOTIFICACOES_LIDAS', ids: ids });
+      if (res && res.sucesso) {
+        allNotificacoes = allNotificacoes.map(n => ({ ...n, lida: true }));
+        renderizarNotificacoes();
+      }
+    }
+
+    // === GESTÃO DE USUÁRIOS (ADMIN -> TODOS | GESTOR -> TECNICO) ===
+    async function atualizarListaUsuarios() {
+      if (!podeGerirPlanos()) return;
+      const res = await apiPost({ tipo: 'LISTAR_USUARIOS' }, 15000);
+      if (res && res.sucesso) {
+        allUsuarios = res.usuarios || [];
+        renderizarTabelaUsuarios();
+        popularFiltroTecnicosGestao();
+      }
+    }
+
+    function renderizarTabelaUsuarios() {
+      const tbody = document.getElementById('usuariosTableBody');
+      if (!tbody) return;
+      const isAdmin = userRole === 'ADMIN';
+      tbody.innerHTML = allUsuarios.map(u => {
+        const podeEditar = isAdmin || u.role === 'TECNICO';
+        const roleCls = u.role === 'ADMIN' ? 'pill-info' : (u.role === 'GESTOR' ? 'pill-noise' : 'pill-ok');
+        return `
+          <tr>
+            <td><strong>${esc(u.username)}</strong></td>
+            <td>${esc(u.nome)}</td>
+            <td><span class="pill ${roleCls}">${esc(u.role)}</span></td>
+            <td><span class="pill ${u.ativo ? 'pill-ok' : 'pill-danger'}">${u.ativo ? 'SIM' : 'NÃO'}</span></td>
+            <td>${esc(u.criadoPor || '-')}</td>
+            <td>${esc(u.criadoEm || '-')}</td>
+            <td>${podeEditar ? `<button class="btn-action-mini" onclick="editarUsuarioForm('${esc(u.username)}')">EDITAR</button>` : '-'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function editarUsuarioForm(username) {
+      const u = allUsuarios.find(x => x.username === username);
+      if (!u) return;
+      document.getElementById('usrFormTitulo').innerText = `EDITAR USUÁRIO: ${u.username}`;
+      document.getElementById('usrUsername').value = u.username;
+      document.getElementById('usrUsername').readOnly = true;
+      document.getElementById('usrNome').value = u.nome;
+      document.getElementById('usrRole').value = u.role;
+      document.getElementById('usrPass').value = '';
+      document.getElementById('usrAtivo').value = u.ativo ? 'SIM' : 'NAO';
+    }
+
+    function limparFormUsuario() {
+      document.getElementById('usrFormTitulo').innerText = 'CADASTRAR / EDITAR USUÁRIO';
+      document.getElementById('usrUsername').value = '';
+      document.getElementById('usrUsername').readOnly = false;
+      document.getElementById('usrNome').value = '';
+      document.getElementById('usrRole').value = 'TECNICO';
+      document.getElementById('usrPass').value = '';
+      document.getElementById('usrAtivo').value = 'SIM';
+    }
+
+    async function salvarUsuarioForm(e) {
+      e.preventDefault();
+      if (!podeGerirPlanos()) return;
+      const payload = {
+        username: document.getElementById('usrUsername').value.trim().toLowerCase(),
+        nome: document.getElementById('usrNome').value.trim(),
+        role: document.getElementById('usrRole').value,
+        password: document.getElementById('usrPass').value.trim(),
+        ativo: document.getElementById('usrAtivo').value === 'SIM'
+      };
+      setSyncBadge('sync-saving', 'SALVANDO USUÁRIO...');
+      const res = await apiPost({ tipo: 'SALVAR_USUARIO', usuario: payload });
+      if (res && res.sucesso) {
+        allUsuarios = res.usuarios || allUsuarios;
+        renderizarTabelaUsuarios();
+        popularFiltroTecnicosGestao();
+        limparFormUsuario();
+        setSyncBadge('sync-ok', 'USUÁRIO SALVO');
+      } else {
+        setSyncBadge('sync-err', 'ERRO');
+        alert('Erro ao salvar usuário: ' + ((res && res.erro) || 'desconhecido'));
+      }
+    }
+
+    // === MEU PAINEL (TÉCNICO) ===
+    function renderizarMeuPainel() {
+      const tit = document.getElementById('meuPainelTitulo');
+      if (tit) tit.innerText = `MEUS PLANOS E MELHORIAS (${currentUserName || currentUsername})`;
+
+      const fOrigem = (document.getElementById('tecFilterOrigem') || {}).value || '';
+      const fStatus = (document.getElementById('tecFilterStatus') || {}).value || '';
+      const termo = ((document.getElementById('tecSearchBox') || {}).value || '').toLowerCase().trim();
+      const meuNomeLow = String(currentUserName || currentUsername).trim().toLowerCase();
+
+      const todosMeus = [
+        ...allPlanos.map(p => ({ ...p, _origem: 'R013' })),
+        ...allPlanosPcp.map(p => ({ ...p, _origem: 'PCP' }))
+      ].filter(p => String(p.responsavel || '').trim().toLowerCase() === meuNomeLow);
+
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const concluidos = todosMeus.filter(p => p.status === 'Concluído' || p.status === 'FTI Atualizada');
+      const ativos = todosMeus.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada');
+      const atrasados = ativos.filter(p => p.prazo && new Date(p.prazo + 'T00:00:00') < hoje);
+      const capturado = concluidos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
+      const aberto = ativos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
+
+      document.getElementById('kpiTecAtivos').innerText = ativos.length;
+      document.getElementById('kpiTecConcluidos').innerText = concluidos.length;
+      document.getElementById('kpiTecAtrasados').innerText = atrasados.length;
+      document.getElementById('kpiTecCapturado').innerText = fmtBRL(capturado).replace(',00', '');
+      document.getElementById('kpiTecAberto').innerText = fmtBRL(aberto).replace(',00', '');
+
+      const filtrados = todosMeus.filter(p => {
+        if (fOrigem && p._origem !== fOrigem) return false;
+        if (fStatus && p.status !== fStatus) return false;
+        if (termo) {
+          const hit = `${p.maquina} ${p.moldeFormatado} ${p.codigoSap} ${p.cliente} ${p.acao}`.toLowerCase().includes(termo);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('meuPainelTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = filtrados.map(p => {
+        let badge = 'pill-noise';
+        if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
+        else if (p.status === 'Pendente') badge = 'pill-danger';
+        else if (p.status === 'Aguardando Manutenção') badge = 'pill-gray';
+        const sav = obterSavingPlano(p, p._origem);
+        return `
+          <tr>
+            <td><span class="pill ${p._origem === 'PCP' ? 'pill-info' : 'pill-gray'}">${p._origem}</span></td>
+            <td>${esc(p.dataCriacao)}</td>
+            <td><strong>${esc(normalizarCodigoMaquina(p.maquina))}</strong></td>
+            <td class="td-molde">${esc(p.moldeFormatado)}</td>
+            <td>${esc(p.cliente)}</td>
+            <td class="td-sap">${esc(p.codigoSap)}</td>
+            <td class="td-desc" title="${esc(p.cicloAtual)}">${esc(p.cicloAtual)}</td>
+            <td><strong>${esc(p.cicloAlvo)}</strong></td>
+            <td style="font-weight:700; color:#b45309;">${sav > 0 ? fmtBRL(sav).replace(',00', '') : '-'}</td>
+            <td class="td-desc" title="${esc(p.acao)}">${esc(p.acao)}</td>
+            <td>${esc(p.prazo || '-')}</td>
+            <td><span class="pill ${badge}">${esc(p.status.toUpperCase())}</span></td>
+            <td><button class="btn-action-mini" onclick="abrirModalPlanoPorId('${esc(p.id)}', '${p._origem}')">ATUALIZAR</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // === GESTÃO (ADMIN / GESTOR) ===
+    function popularFiltroTecnicosGestao() {
+      const sel = document.getElementById('gestFilterTecnico');
+      if (!sel) return;
+      const atual = sel.value;
+      const nomesSet = new Set();
+      allUsuarios.forEach(u => { if (u.role === 'TECNICO') nomesSet.add(u.nome); });
+      allPlanos.concat(allPlanosPcp).forEach(p => { if (p.responsavel) nomesSet.add(p.responsavel); });
+      const nomes = Array.from(nomesSet).sort();
+      sel.innerHTML = `<option value="">TODOS OS TÉCNICOS (${nomes.length})</option>` + nomes.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+      if (atual) sel.value = atual;
+    }
+
+    function limparFiltrosGestao() {
+      document.getElementById('gestFilterTecnico').value = '';
+      document.getElementById('gestFilterOrigem').value = '';
+      document.getElementById('gestFilterStatus').value = '';
+      document.getElementById('gestDataIni').value = '';
+      document.getElementById('gestDataFim').value = '';
+      document.getElementById('gestSearchBox').value = '';
+      renderizarGestao();
+    }
+
+    function renderizarGestao() {
+      const tbody = document.getElementById('gestaoTableBody');
+      if (!tbody) return;
+      const fTec = (document.getElementById('gestFilterTecnico') || {}).value || '';
+      const fOrigem = (document.getElementById('gestFilterOrigem') || {}).value || '';
+      const fStatus = (document.getElementById('gestFilterStatus') || {}).value || '';
+      const di = (document.getElementById('gestDataIni') || {}).value || '';
+      const df = (document.getElementById('gestDataFim') || {}).value || '';
+      const termo = ((document.getElementById('gestSearchBox') || {}).value || '').toLowerCase().trim();
+      const tsIni = di ? new Date(di + 'T00:00:00').getTime() : 0;
+      const tsFim = df ? new Date(df + 'T23:59:59').getTime() : Infinity;
+
+      const base = [
+        ...allPlanos.map(p => ({ ...p, _origem: 'R013' })),
+        ...allPlanosPcp.map(p => ({ ...p, _origem: 'PCP' }))
+      ];
+
+      const filtrados = base.filter(p => {
+        if (fTec && String(p.responsavel || '').trim() !== fTec) return false;
+        if (fOrigem && p._origem !== fOrigem) return false;
+        if (fStatus && p.status !== fStatus) return false;
+        const ts = parseDataBrParaTimestamp(p.dataCriacao);
+        if (ts > 0 && (ts < tsIni || ts > tsFim)) return false;
+        if (termo) {
+          const hit = `${p.responsavel} ${p.maquina} ${p.moldeFormatado} ${p.codigoSap} ${p.cliente} ${p.acao}`.toLowerCase().includes(termo);
+          if (!hit) return false;
+        }
+        return true;
+      });
+
+      const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+      const total = filtrados.length;
+      const concluidos = filtrados.filter(p => p.status === 'Concluído' || p.status === 'FTI Atualizada');
+      const atrasados = filtrados.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada' && p.prazo && new Date(p.prazo + 'T00:00:00') < hoje);
+      const capturado = concluidos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
+      const aberto = filtrados.filter(p => p.status !== 'Concluído' && p.status !== 'FTI Atualizada').reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
+
+      document.getElementById('kpiGestTotal').innerText = total;
+      document.getElementById('kpiGestPct').innerText = `${(total > 0 ? (concluidos.length / total) * 100 : 0).toFixed(2)}%`;
+      document.getElementById('kpiGestDoneCount').innerText = `${concluidos.length} de ${total} concluídos`;
+      document.getElementById('kpiGestAtrasados').innerText = atrasados.length;
+      document.getElementById('kpiGestCapturado').innerText = fmtBRL(capturado).replace(',00', '');
+      document.getElementById('kpiGestAberto').innerText = fmtBRL(aberto).replace(',00', '');
+      document.getElementById('gestTableTitle').innerText = `ANDAMENTO DE TODOS OS PLANOS DE AÇÃO (${total})`;
+
+      tbody.innerHTML = filtrados.map(p => {
+        let badge = 'pill-noise';
+        if (p.status === 'Concluído' || p.status === 'FTI Atualizada') badge = 'pill-ok';
+        else if (p.status === 'Pendente') badge = 'pill-danger';
+        else if (p.status === 'Aguardando Manutenção') badge = 'pill-gray';
+        const sav = obterSavingPlano(p, p._origem);
+        const idEsc = esc(p.id);
+        return `
+          <tr>
+            <td><span class="pill ${p._origem === 'PCP' ? 'pill-info' : 'pill-gray'}">${p._origem}</span></td>
+            <td>${esc(p.dataCriacao)}</td>
+            <td><span class="pill pill-tech">${esc(p.responsavel || 'NÃO ATRIBUÍDO')}</span></td>
+            <td><strong>${esc(normalizarCodigoMaquina(p.maquina))}</strong></td>
+            <td class="td-molde">${esc(p.moldeFormatado)}</td>
+            <td>${esc(p.cliente)}</td>
+            <td class="td-sap">${esc(p.codigoSap)}</td>
+            <td><strong>${esc(p.cicloAlvo)}</strong></td>
+            <td style="font-weight:700; color:#b45309;">${sav > 0 ? fmtBRL(sav).replace(',00', '') : '-'}</td>
+            <td class="td-desc" title="${esc(p.acao)}">${esc(p.acao)}</td>
+            <td>${esc(p.prazo || '-')}</td>
+            <td><span class="pill ${badge}">${esc(p.status.toUpperCase())}</span></td>
+            <td style="display:flex; gap:4px;"><button class="btn-action-mini" onclick="abrirModalPlanoPorId('${idEsc}', '${p._origem}')">EDITAR</button><button class="btn-del-mini" onclick="excluirPlano('${idEsc}', '${p._origem}')">X</button></td>
+          </tr>
+        `;
+      }).join('');
+
+      // Gráfico de barras por técnico
+      const mapaTec = {};
+      filtrados.forEach(p => {
+        const tec = p.responsavel || 'Não atribuído';
+        if (!mapaTec[tec]) mapaTec[tec] = { done: 0, open: 0 };
+        if (p.status === 'Concluído' || p.status === 'FTI Atualizada') mapaTec[tec].done++;
+        else mapaTec[tec].open++;
+      });
+      const labels = Object.keys(mapaTec).sort();
+      const canvas = document.getElementById('gestaoChart');
+      if (!canvas) return;
+      if (chartGestao) chartGestao.destroy();
+      chartGestao = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            { label: 'Concluídos / FTI', data: labels.map(l => mapaTec[l].done), backgroundColor: 'rgba(5, 150, 105, 0.85)', borderRadius: 4 },
+            { label: 'Em Aberto', data: labels.map(l => mapaTec[l].open), backgroundColor: 'rgba(217, 119, 6, 0.85)', borderRadius: 4 }
+          ]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#0f172a', font: { size: 10.5, weight: '600' } } }, datalabels: { display: false } },
+          scales: {
+            x: { stacked: true, grid: { color: '#e2e8f0' }, ticks: { color: '#475569', stepSize: 1 } },
+            y: { stacked: true, grid: { display: false }, ticks: { color: '#0f172a', font: { size: 10, weight: '600' } } }
+          }
+        }
+      });
     }
   </script>
 </body>

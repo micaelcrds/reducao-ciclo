@@ -983,6 +983,7 @@
     <div class="sub-nav-bar" style="justify-content:space-between;">
       <div style="display:flex; align-items:center; gap:6px;">
         <button class="sub-nav-btn active" id="navGeral" onclick="mudarSubR013('GERAL')">GERAL &amp; FOCO</button>
+        <button class="sub-nav-btn" id="navTop10" onclick="mudarSubR013('TOP10')">TOP 10 (GRÁFICO)</button>
         <button class="sub-nav-btn" id="navSavings" onclick="mudarSubR013('SAVINGS')">SAVINGS</button>
         <button class="sub-nav-btn" id="navPlanos" onclick="mudarSubR013('PLANOS')">PLANO AÇÃO (<span id="badgePlanosCount">0</span>)</button>
       </div>
@@ -1049,31 +1050,31 @@
         <button class="btn-secondary" onclick="exportarCSV()">CSV</button>
       </section>
 
-      <main class="main-grid">
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
-            <div class="btn-group">
-              <button class="btn-tab active" id="btnChartProd" onclick="setModoGraficoGeral('PROD')">PRODUTO</button>
-              <button class="btn-tab" id="btnChartMaq" onclick="setModoGraficoGeral('MAQ')">MÁQUINA</button>
-            </div>
-          </div>
-          <div class="chart-box"><canvas id="cicloChart"></canvas></div>
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <span class="panel-title" id="tableTitle">DETALHAMENTO POR MÁQUINA / MOLDE</span>
+          <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
         </div>
+        <div class="table-wrapper">
+          <table>
+            <thead id="theadGeral"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <span class="panel-title" id="tableTitle">DETALHAMENTO POR MÁQUINA / MOLDE</span>
-            <span style="font-size: 10px; color: var(--text-light);">Clique no cabeçalho para ordenar</span>
-          </div>
-          <div class="table-wrapper">
-            <table>
-              <thead id="theadGeral"></thead>
-              <tbody id="tableBody"></tbody>
-            </table>
+    <div id="viewTop10" class="view-section">
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <span class="panel-title" id="chartTitle">TOP 10 MAIOR IMPACTO FINANCEIRO</span>
+          <div class="btn-group">
+            <button class="btn-tab active" id="btnChartProd" onclick="setModoGraficoGeral('PROD')">PRODUTO</button>
+            <button class="btn-tab" id="btnChartMaq" onclick="setModoGraficoGeral('MAQ')">MÁQUINA</button>
           </div>
         </div>
-      </main>
+        <div class="chart-box"><canvas id="cicloChart"></canvas></div>
+      </div>
     </div>
 
     <div id="viewSavings" class="view-section">
@@ -1660,6 +1661,7 @@
         { key: 'eficCiclo', label: 'EFIC.', visible: true },
         { key: 'pecasProd', label: 'PÇS', visible: true },
         { key: 'ganhoMensalEst', label: 'R$/MÊS', visible: true },
+        { key: 'ultimaProducao', label: 'ÚLT. PROD.', visible: true },
         { key: 'flags', label: 'STATUS / PCP', visible: true, noSort: true },
         { key: 'acoes', label: 'AÇÕES', visible: true, noSort: true }
       ],
@@ -1695,6 +1697,7 @@
         { key: 'cicloLidoReal', label: 'C. LIDO', visible: true },
         { key: 'desvioSeg', label: 'DESVIO', visible: true },
         { key: 'savingSaldoOp', label: 'IMPACTO SALDO', visible: true },
+        { key: 'ultimaProducao', label: 'ÚLT. PROD.', visible: true },
         { key: 'observacoes', label: 'OBS.', visible: true },
         { key: 'acoes', label: 'AÇÕES', visible: true, noSort: true }
       ],
@@ -2254,6 +2257,33 @@
     /**
      * Constrói índice rápido de histórico agregado por semana para cálculo de tendência (M8 e P7).
      */
+
+    let lastMoldProdIndex = {};
+
+    function reconstruirIndiceUltimaProducao() {
+      lastMoldProdIndex = {};
+      allRecords.forEach(r => {
+        const molde = String(r.moldeFormatado || '').trim();
+        if (!molde || molde === '-') return;
+        const ts = parseDataPeriodo(r.periodo);
+        if (!lastMoldProdIndex[molde] || ts >= lastMoldProdIndex[molde].ts) {
+          lastMoldProdIndex[molde] = { ts: ts, periodo: String(r.periodo || '-') };
+        }
+      });
+    }
+
+    function obterUltimaProducaoMolde(moldeFormatado) {
+      const m = String(moldeFormatado || '').trim();
+      if (!m || m === '-' || !lastMoldProdIndex[m]) return '-';
+      return lastMoldProdIndex[m].periodo;
+    }
+
+    function obterUltimaProducaoTs(moldeFormatado) {
+      const m = String(moldeFormatado || '').trim();
+      if (!m || m === '-' || !lastMoldProdIndex[m]) return 0;
+      return lastMoldProdIndex[m].ts || 0;
+    }
+
     function reconstruirIndiceTendencia() {
       trendIndex = {};
       allRecords.forEach(r => {
@@ -2464,7 +2494,7 @@
       allRecords = (res.registros || []).map(sanitizarRegistroSalvo);
       allPeriodos = (res.periodos || []).sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
 
-      reconstruirIndiceTendencia();
+      reconstruirIndiceTendencia(); reconstruirIndiceUltimaProducao();
       renderizarNotificacoes();
       renderizarTabelaUsuarios();
       popularFiltroTecnicosGestao();
@@ -2557,7 +2587,7 @@
         }
       }
       allPeriodos.sort((a, b) => parseDataPeriodo(a.periodo) - parseDataPeriodo(b.periodo));
-      reconstruirIndiceTendencia();
+      reconstruirIndiceTendencia(); reconstruirIndiceUltimaProducao();
       document.getElementById('loader').style.display = 'none';
       if (lotesParaEnviar.length === 0) { alert('Não foi possível extrair dados válidos.'); return; }
       atualizarSeletorPeriodos(VALOR_ULTIMO_CICLO);
@@ -2636,9 +2666,10 @@
     }
 
     function mudarSubR013(sub) {
-      ['navGeral','navSavings','navPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
-      ['viewGeral','viewSavings','viewPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['navGeral','navTop10','navSavings','navPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
+      ['viewGeral','viewTop10','viewSavings','viewPlanos'].forEach(id => document.getElementById(id).classList.remove('active'));
       if (sub === 'GERAL') { document.getElementById('navGeral').classList.add('active'); document.getElementById('viewGeral').classList.add('active'); }
+      else if (sub === 'TOP10') { document.getElementById('navTop10').classList.add('active'); document.getElementById('viewTop10').classList.add('active'); renderizarGraficoGeral(currentFiltered); }
       else if (sub === 'SAVINGS') { document.getElementById('navSavings').classList.add('active'); document.getElementById('viewSavings').classList.add('active'); calcularSavings(); }
       else if (sub === 'PLANOS') { document.getElementById('navPlanos').classList.add('active'); document.getElementById('viewPlanos').classList.add('active'); renderizarTabelaPlanos(); }
     }
@@ -2970,6 +3001,7 @@
       });
 
       filtrados.sort((a, b) => {
+        if (sortCol === 'ultimaProducao') return sortAsc ? obterUltimaProducaoTs(a.moldeFormatado) - obterUltimaProducaoTs(b.moldeFormatado) : obterUltimaProducaoTs(b.moldeFormatado) - obterUltimaProducaoTs(a.moldeFormatado);
         let vA = a[sortCol], vB = b[sortCol];
         if (typeof vA === 'string') return sortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
         return sortAsc ? vA - vB : vB - vA;
@@ -3023,6 +3055,7 @@
       });
 
       document.getElementById('tableBody').innerHTML = lista.map((r, idx) => {
+        const ultProd = obterUltimaProducaoMolde(r.moldeFormatado);
         const maqNorm = normalizarCodigoMaquina(r.maquina);
         const chave = `${maqNorm}|${r.codigoSap}`;
         const planoAtivo = mapaAcaoAberta[chave];
@@ -3057,6 +3090,7 @@
           eficCiclo: `<td><span class="pill ${pillClass}">${Number(r.eficCiclo).toFixed(2)}%</span></td>`,
           pecasProd: `<td><strong>${r.pecasProd.toLocaleString('pt-BR')}</strong></td>`,
           ganhoMensalEst: `<td style="color:${valorMesColor}; font-weight:700;">${r.parMolde ? 'PAR' : fmtBRL(r.ganhoMensalEst || 0).replace(',00', '')}</td>`,
+          ultimaProducao: `<td style="font-size:10px; color:var(--text-muted);">${esc(ultProd)}</td>`,
           flags: `<td style="display:flex; gap:3px; align-items:center;">${badges.join('') || '-'}</td>`,
           acoes: `<td style="display:flex; gap:4px;"><button class="btn-secondary" style="padding:2px 6px; font-size:9px;" onclick="abrirDetalheItem(${idx})">INFO</button><button class="btn-saving-mini" onclick="simularSavingItem(${idx})">R$</button>${podeGerirPlanos() ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">+ AÇÃO</button>` : (!planoAtivo ? `<button class="btn-action-mini" onclick="abrirModalComItem(${idx})">ASSUMIR</button>` : '')}</td>`
         };
@@ -3659,7 +3693,8 @@
           const phReal = (3600 / cicloLidoReal) * (it.cav || 1);
           savingSaldoOp = Number((((it.saldoOp / phReal) - (it.saldoOp / phPcp)) * (infoTaxa.taxa + CUSTO_OP_HORA_FIXO * (it.mod || 1))).toFixed(2));
         }
-        return { ...it, cicloLidoReal, origemOutraMaq, desvioSeg, eficPcp, grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, savingSaldoOp };
+        const ultimaProducao = obterUltimaProducaoMolde(it.moldeFormatado);
+        return { ...it, cicloLidoReal, origemOutraMaq, desvioSeg, eficPcp, grupo: infoTaxa.grupo, taxa: infoTaxa.taxa, savingSaldoOp, ultimaProducao };
       });
     }
 
@@ -3706,6 +3741,7 @@
       });
       pcpFiltered.sort((a, b) => {
         if (pcpSortCol === 'dataProg') return pcpSortAsc ? parseDataBrParaTimestamp(a.dataProg) - parseDataBrParaTimestamp(b.dataProg) : parseDataBrParaTimestamp(b.dataProg) - parseDataBrParaTimestamp(a.dataProg);
+        if (pcpSortCol === 'ultimaProducao') return pcpSortAsc ? obterUltimaProducaoTs(a.moldeFormatado) - obterUltimaProducaoTs(b.moldeFormatado) : obterUltimaProducaoTs(b.moldeFormatado) - obterUltimaProducaoTs(a.moldeFormatado);
         let vA = a[pcpSortCol], vB = b[pcpSortCol];
         if (typeof vA === 'string') return pcpSortAsc ? vA.localeCompare(vB) : vB.localeCompare(vA);
         return pcpSortAsc ? vA - vB : vB - vA;
@@ -3745,6 +3781,7 @@
           cicloLidoReal: `<td>${it.cicloLidoReal > 0 ? it.cicloLidoReal.toFixed(2) + 's' : '-'}${it.origemOutraMaq ? ' <span class="pill pill-noise" title="Ciclo vindo de outra máquina">OUTRA MÁQ</span>' : ''}</td>`,
           desvioSeg: `<td>${desvioHtml}</td>`,
           savingSaldoOp: `<td style="color:${savColor}; font-weight:700;">${savLabel}</td>`,
+          ultimaProducao: `<td style="font-size:10px; color:var(--text-muted);">${esc(it.ultimaProducao || '-')}</td>`,
           observacoes: `<td>${planoPcpAtivo ? `<span class="pill pill-tech" style="margin-right:3px;">RESP: ${esc(planoPcpAtivo.responsavel || 'ABERTO')}</span>` : ''}${it.observacoes ? `<span class="pill pill-noise" title="${esc(it.observacoes)}">${esc(it.observacoes.slice(0, 22))}</span>` : (!planoPcpAtivo ? '-' : '')}</td>`,
           acoes: `<td style="display:flex; gap:4px;"><button class="btn-saving-mini" onclick="simularSavingByPcp(${idx})">R$</button>${canManagePcp ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">+ AÇÃO</button>` : (!planoPcpAtivo ? `<button class="btn-action-mini" onclick="abrirModalComPcp(${idx})">ASSUMIR</button>` : '')}</td>`
         };

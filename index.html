@@ -1450,12 +1450,13 @@
 
 
   <div id="topMeuPainel" class="top-section">
-    <section class="kpi-grid">
-      <div class="kpi-card"><span class="kpi-label">MEUS PLANOS ATIVOS</span><span class="kpi-val" id="kpiTecAtivos" style="color:var(--accent);">0</span><span class="kpi-sub">Pendente / Em Andamento / Manut.</span></div>
-      <div class="kpi-card"><span class="kpi-label">MELHORIAS CONCLUÍDAS</span><span class="kpi-val" id="kpiTecConcluidos" style="color:var(--success);">0</span><span class="kpi-sub">Concluído / FTI Atualizada</span></div>
+    <section class="kpi-grid" style="grid-template-columns: repeat(6, 1fr);">
+      <div class="kpi-card"><span class="kpi-label">MEUS PLANOS ATIVOS</span><span class="kpi-val" id="kpiTecAtivos" style="color:var(--accent);">0</span><span class="kpi-sub">Em aberto / revisão</span></div>
+      <div class="kpi-card"><span class="kpi-label">MELHORIAS APROVADAS</span><span class="kpi-val" id="kpiTecConcluidos" style="color:var(--success);">0</span><span class="kpi-sub">Aprovadas pelo gestor</span></div>
       <div class="kpi-card"><span class="kpi-label">ATRASADOS</span><span class="kpi-val" id="kpiTecAtrasados" style="color:var(--danger);">0</span><span class="kpi-sub">Prazo vencido</span></div>
-      <div class="kpi-card"><span class="kpi-label">SAVING CAPTURADO</span><span class="kpi-val" id="kpiTecCapturado" style="color:var(--success);">R$ 0</span><span class="kpi-sub">Base dos itens concluídos</span></div>
-      <div class="kpi-card"><span class="kpi-label">SAVING EM ANDAMENTO</span><span class="kpi-val" id="kpiTecAberto" style="color:var(--warning);">R$ 0</span><span class="kpi-sub">Base dos itens abertos</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING CAPTURADO</span><span class="kpi-val" id="kpiTecCapturado" style="color:var(--success);">R$ 0</span><span class="kpi-sub">Aprovado (ciclo atual)</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING EM ANDAMENTO</span><span class="kpi-val" id="kpiTecAberto" style="color:var(--warning);">R$ 0</span><span class="kpi-sub">Planos em aberto</span></div>
+      <div class="kpi-card"><span class="kpi-label">SAVING PROJETADO</span><span class="kpi-val" id="kpiTecProjetado" style="color:var(--accent);">R$ 0</span><span class="kpi-sub">Projeção total (mês)</span></div>
     </section>
 
     <section class="filter-bar">
@@ -1484,7 +1485,7 @@
           <thead>
             <tr>
               <th>ORIGEM</th><th>DATA</th><th>MÁQ.</th><th>MOLDE</th><th>CLIENTE</th><th>SAP</th>
-              <th>CICLO ATUAL</th><th>ALVO</th><th>SAVING BASE</th><th>AÇÃO</th><th>PRAZO</th><th>STATUS</th><th>OPÇÕES</th>
+              <th>CICLO ATUAL</th><th>ALVO</th><th>SAVING (BASE / PROJ.)</th><th>AÇÃO</th><th>PRAZO</th><th>STATUS</th><th>OPÇÕES</th>
             </tr>
           </thead>
           <tbody id="meuPainelTableBody"></tbody>
@@ -4467,6 +4468,23 @@
     }
 
     // === MEU PAINEL (TÉCNICO) ===
+    function calcularSavingProjetadoPlano(p) {
+      const cAtu = extrairNumeroCiclo(p.cicloAtual);
+      const cAlvo = extrairNumeroCiclo(p.cicloAlvo);
+      const vol = Number(p.volumeMensal) || 0;
+      const cav = Number(p.cav) > 0 ? Number(p.cav) : 1;
+      const op = Number(p.op) > 0 ? Number(p.op) : 1;
+      let taxa = Number(p.custoMaqHora) || 0;
+      if (taxa <= 0) taxa = obterTaxaHoraPorMaquina(normalizarCodigoMaquina(p.maquina)).taxa;
+      if (cAtu !== '' && cAlvo !== '' && cAtu > 0 && cAlvo > 0 && vol > 0) {
+        const phAnt = (3600 / cAtu) * cav;
+        const phNovo = (3600 / cAlvo) * cav;
+        const ganho = ((vol / phAnt) - (vol / phNovo)) * (taxa + CUSTO_OP_HORA_FIXO * op);
+        return Number(ganho.toFixed(2));
+      }
+      return 0;
+    }
+
     function renderizarMeuPainel() {
       const tit = document.getElementById('meuPainelTitulo');
       if (tit) tit.innerText = `MEUS PLANOS E MELHORIAS (${currentUserName || currentUsername})`;
@@ -4487,12 +4505,14 @@
       const atrasados = ativos.filter(p => p.prazo && new Date(p.prazo + 'T00:00:00') < hoje);
       const capturado = concluidos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
       const aberto = ativos.reduce((a, p) => a + obterSavingPlano(p, p._origem), 0);
+      const projetadoTotal = todosMeus.reduce((a, p) => a + Math.max(obterSavingPlano(p, p._origem), calcularSavingProjetadoPlano(p)), 0);
 
       document.getElementById('kpiTecAtivos').innerText = ativos.length;
       document.getElementById('kpiTecConcluidos').innerText = concluidos.length;
       document.getElementById('kpiTecAtrasados').innerText = atrasados.length;
       document.getElementById('kpiTecCapturado').innerText = fmtBRL(capturado).replace(',00', '');
       document.getElementById('kpiTecAberto').innerText = fmtBRL(aberto).replace(',00', '');
+      document.getElementById('kpiTecProjetado').innerText = fmtBRL(projetadoTotal).replace(',00', '');
 
       const filtrados = todosMeus.filter(p => {
         if (fOrigem && p._origem !== fOrigem) return false;
@@ -4512,6 +4532,15 @@
         else if (p.status === 'Pendente') badge = 'pill-danger';
         else if (p.status === 'Aguardando Manutenção') badge = 'pill-gray';
         const sav = obterSavingPlano(p, p._origem);
+        const savProj = calcularSavingProjetadoPlano(p);
+        let savHtml = '<span style="color:var(--text-light);">-</span>';
+        if (sav > 0 && savProj !== 0 && Math.abs(savProj - sav) > 0.5) {
+          savHtml = `<div style="line-height:1.25;"><strong>${fmtBRL(sav).replace(',00', '')}</strong><br><span style="font-size:9px; color:${savProj >= 0 ? '#0369a1' : '#047857'};">Proj: ${savProj > 0 ? '+' : ''}${fmtBRL(savProj).replace(',00', '')}</span></div>`;
+        } else if (sav > 0) {
+          savHtml = `<span style="color:#b45309; font-weight:700;">${fmtBRL(sav).replace(',00', '')}</span>`;
+        } else if (savProj !== 0) {
+          savHtml = `<span style="color:${savProj > 0 ? '#0369a1' : '#047857'}; font-weight:700;" title="Projeção baseada em ciclo atual, alvo e volume">Proj: ${savProj > 0 ? '+' : ''}${fmtBRL(savProj).replace(',00', '')}</span>`;
+        }
         return `
           <tr>
             <td><span class="pill ${p._origem === 'PCP' ? 'pill-info' : 'pill-gray'}">${p._origem}</span></td>
@@ -4522,7 +4551,7 @@
             <td class="td-sap">${esc(p.codigoSap)}</td>
             <td>${fmtSeg(p.cicloAtual)}</td>
             <td><strong>${fmtSeg(p.cicloAlvo)}</strong>${p.cicloAtualizadoFlag ? ` <span class="pill pill-updated">CICLO ATUALIZADO</span>` : ''}</td>
-            <td style="font-weight:700; color:#b45309;">${sav > 0 ? fmtBRL(sav).replace(',00', '') : '-'}</td>
+            <td>${savHtml}</td>
             <td class="td-desc" title="${esc(p.acao)}">${esc(p.acao)}</td>
             <td>${esc(p.prazo || '-')}</td>
             <td><span class="pill ${badge}">${esc(p.status.toUpperCase())}</span></td>

@@ -1,11 +1,13 @@
-/* sap.js - Integração SAP otimizada (sem flickering e sem travar troca de abas) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos e filtro SAP ≠ INJET) */
 (function () {
   'use strict';
 
   const mapaSap = new Map();
   let carregado = false;
+  let sapAplicado = false;
   let timerDecorar = null;
   let decorando = false;
+  let filtrarSoDiv = false;
 
   const normSap = v => String(v || '').trim().toUpperCase().replace(/\s+/g, '');
   const toNum = v => {
@@ -22,7 +24,7 @@
         background: #fff; color: #0f766e; border: 1.5px solid #0f766e;
         border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
         cursor: pointer; letter-spacing: .2px; white-space: nowrap;
-        transition: background .15s, color .15s;
+        transition: background .15s, color .15s, border-color .15s;
       }
       .btn-sap-header:hover { background: #0f766e; color: #fff; }
       .badge-sap-div {
@@ -74,7 +76,6 @@
   async function carregarMapaSap(forcarRede = false) {
     if (!forcarRede && carregarDoCache()) {
       carregado = true;
-      aplicarSapNaBase();
       return;
     }
     if (typeof sb === 'undefined') return;
@@ -90,14 +91,23 @@
       for (const r of data) {
         const k = normSap(r.sap);
         const c = Number(r.ciclo) || 0;
-        if (k && c > 0) mapaSap.set(k, { ciclo: c, prodHora: Number(r.producao_hora) || 0, situacao: r.situacao || '' });
+        if (k && c > 0) {
+          mapaSap.set(k, {
+            ciclo: c,
+            prodHora: Number(r.producao_hora) || 0,
+            situacao: r.situacao || ''
+          });
+        }
       }
       if (data.length < passo) break;
       inicio += passo;
     }
     salvarNoCache();
     carregado = true;
-    aplicarSapNaBase();
+    if (forcarRede) {
+      sapAplicado = false;
+      aplicarSapNaBase();
+    }
   }
 
   function aplicarSapNaBase() {
@@ -166,7 +176,7 @@
         ? activeRecords
         : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
 
-      // Mapa rápido: codigoSap -> ciclo original do INJET
+      // Mapa rápido: codigoSap -> ciclo original do INJET salvo na memória
       const mapaInjet = new Map();
       for (const item of lista) {
         const k = normSap(item.codigoSap || item.sap || '');
@@ -189,7 +199,7 @@
           const txt = (td.textContent || '').trim();
           if (!/^\d+[.,]\d{2}s$/.test(txt)) continue;
 
-          // Usa o ciclo original do INJET salvo na memória (não o texto já trocado pelo SAP)
+          // Compara o SAP com o ciclo original do INJET (não o texto já sobrescrito)
           const cicloInjet = mapaInjet.has(cod)
             ? mapaInjet.get(cod)
             : parseFloat(txt.replace(',', '.'));
@@ -206,9 +216,61 @@
         }
         tr.dataset.sapDone = '1';
       });
+
+      atualizarContadorDiv();
+      if (filtrarSoDiv) aplicarFiltroVisualDiv();
     } finally {
       decorando = false;
     }
+  }
+
+  function injetarFiltroDivergencia() {
+    if (document.getElementById('btn-filtro-sap-div')) return;
+    const btnTodos = Array.from(document.querySelectorAll('button')).find(
+      b => b.textContent.trim().toUpperCase() === 'TODOS' && b.offsetParent !== null
+    );
+    if (!btnTodos || !btnTodos.parentElement) return;
+
+    const btn = document.createElement('button');
+    btn.id = 'btn-filtro-sap-div';
+    btn.type = 'button';
+    btn.className = 'btn-sap-header';
+    btn.style.marginLeft = '6px';
+    btn.textContent = 'SAP ≠ INJET (0)';
+    btn.title = 'Mostrar apenas produtos com divergência de ciclo entre SAP e INJET';
+
+    btn.addEventListener('click', () => {
+      filtrarSoDiv = !filtrarSoDiv;
+      btn.style.background = filtrarSoDiv ? '#b45309' : '#fff';
+      btn.style.color = filtrarSoDiv ? '#fff' : '#0f766e';
+      btn.style.borderColor = filtrarSoDiv ? '#b45309' : '#0f766e';
+      aplicarFiltroVisualDiv();
+    });
+
+    btnTodos.parentElement.insertBefore(btn, btnTodos.nextSibling);
+    atualizarContadorDiv();
+  }
+
+  function atualizarContadorDiv() {
+    const btn = document.getElementById('btn-filtro-sap-div');
+    if (!btn) return;
+    const linhas = document.querySelectorAll('table tbody tr');
+    let total = 0;
+    linhas.forEach(tr => {
+      if (tr.querySelector('.badge-sap-div')) total++;
+    });
+    btn.textContent = `SAP ≠ INJET (${total})`;
+  }
+
+  function aplicarFiltroVisualDiv() {
+    const linhas = document.querySelectorAll('table tbody tr');
+    linhas.forEach(tr => {
+      if (!filtrarSoDiv) {
+        tr.style.display = '';
+      } else {
+        tr.style.display = tr.querySelector('.badge-sap-div') ? '' : 'none';
+      }
+    });
   }
 
   async function importarArquivoSap(file) {
@@ -254,7 +316,7 @@
     }
     if (btn) btn.textContent = 'IMPORTAR SAP';
     alert(`Sucesso! ${regs.length} ciclos do SAP foram atualizados.`);
-    await carregarMapaSap(true); // força atualizar o cache após nova importação
+    await carregarMapaSap(true);
   }
 
   function injetarBotaoSap() {
@@ -267,7 +329,6 @@
     );
     if (!btnImp || !btnImp.parentElement) return;
 
-    // Permite quebra de linha e evita corte dos botões no zoom
     btnImp.parentElement.classList.add('sap-header-wrap');
 
     const input = document.createElement('input');
@@ -294,27 +355,30 @@
 
   injetarEstilos();
 
-  let sapAplicado = false;
-
-  // Aguarda login, carregamento do mapa SAP E carregamento real de activeRecords
+  // Aguarda login, mapa SAP E carregamento real de activeRecords
   const initTimer = setInterval(() => {
     injetarBotaoSap();
+    injetarFiltroDivergencia();
+
     if (!carregado && typeof sb !== 'undefined' && typeof authToken !== 'undefined' && authToken) {
       carregarMapaSap();
     }
-    const temDados = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords) && activeRecords.length > 0) ||
-                     (Array.isArray(window.activeRecords) && window.activeRecords.length > 0);
+
+    const temDados =
+      (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords) && activeRecords.length > 0) ||
+      (Array.isArray(window.activeRecords) && window.activeRecords.length > 0);
 
     if (carregado && temDados && !sapAplicado) {
       sapAplicado = true;
       aplicarSapNaBase();
     }
-    if (carregado && sapAplicado && document.getElementById('btn-sap-header')) {
+
+    if (carregado && sapAplicado && document.getElementById('btn-sap-header') && document.getElementById('btn-filtro-sap-div')) {
       clearInterval(initTimer);
     }
   }, 400);
 
-  // Observa apenas mudanças reais na tabela (sem loop constante)
+  // Observa mudanças reais na tabela (sem loop constante)
   const obs = new MutationObserver(() => {
     if (carregado && !decorando) agendarDecoracao();
   });

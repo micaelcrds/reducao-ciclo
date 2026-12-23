@@ -1,4 +1,4 @@
-/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings atômico) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings exclusivo) */
 (function () {
   'use strict';
 
@@ -373,14 +373,11 @@
     btnImp.parentElement.insertBefore(btn, btnImp);
   }
 
-  // ===== Banner exclusivo da aba SAVINGS (atualização atômica, sem flash) =====
+  // ===== Banner exclusivo da aba SAVINGS (sem vazar para GERAL & FOCO) =====
   function abaSavingsVisivel() {
     const savInput = document.getElementById('savCicloAnt');
     if (!savInput) return false;
-    const style = window.getComputedStyle(savInput);
-    if (style.display === 'none' || style.visibility === 'hidden') return false;
-    const rect = savInput.getBoundingClientRect();
-    return rect.width > 0 && rect.height > 0;
+    return savInput.offsetParent !== null && savInput.getBoundingClientRect().height > 0;
   }
 
   function garantirElementoBanner() {
@@ -390,8 +387,14 @@
       banner.id = 'sap-savings-banner';
     }
 
+    // Só move/insere o banner se a aba SAVINGS estiver realmente visível
+    if (!abaSavingsVisivel()) return banner;
+
     const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
-      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
+      .find(el =>
+        el.offsetParent !== null &&
+        (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL')
+      );
 
     if (titulo) {
       const containerLinha = titulo.closest('.card, section, div');
@@ -400,7 +403,6 @@
         containerAba.insertBefore(banner, containerLinha || titulo);
       }
     }
-
     return banner;
   }
 
@@ -446,7 +448,15 @@
   // Clique em botão R$: limpa conteúdo antigo na hora, grava o novo e só exibe quando SAVINGS estiver visível
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
-    if (btn && (btn.textContent || '').trim().toUpperCase() === 'R$') {
+    const txtBtn = (btn?.textContent || '').trim().toUpperCase();
+
+    // Esconde imediatamente ao clicar em qualquer outra aba
+    if (txtBtn !== 'R$' && txtBtn !== 'SAVINGS') {
+      const b = document.getElementById('sap-savings-banner');
+      if (b) b.classList.remove('ativo');
+    }
+
+    if (btn && txtBtn === 'R$') {
       const tr = btn.closest('tr');
       if (tr) {
         const bannerExistente = document.getElementById('sap-savings-banner');

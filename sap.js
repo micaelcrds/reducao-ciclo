@@ -103,38 +103,46 @@
   function aplicarSapNaBase() {
     if (!mapaSap.size) return;
     const listas = [
-   typeof activeRecords !== 'undefined' ? activeRecords : null,
-   window.activeRecords,
-   typeof dadosGlobais !== 'undefined' ? dadosGlobais : null,
-   typeof dadosFiltrados !== 'undefined' ? dadosFiltrados : null,
-   window.dadosGlobais,
-   window.dadosFiltrados
- ].filter(Array.isArray);
+      typeof activeRecords !== 'undefined' ? activeRecords : null,
+      window.activeRecords
+    ].filter(Array.isArray);
 
     const vistos = new Set();
     for (const lista of listas) {
       if (vistos.has(lista)) continue;
       vistos.add(lista);
       for (const item of lista) {
-        const cod = normSap(item.sap || item.codItem || item.codigo || '');
+        const cod = normSap(item.codigoSap || item.sap || '');
         const info = mapaSap.get(cod);
         if (!info) continue;
 
         if (item._cicloInjet === undefined) {
-          item._cicloInjet = Number(item.cicloPadrao ?? item.padrao ?? item.ciclo_padrao ?? 0) || 0;
+          item._cicloInjet = Number(item.cicloPadrao) || 0;
         }
         item._cicloSap = info.ciclo;
         item._divSap = item._cicloInjet > 0 && Math.abs(info.ciclo - item._cicloInjet) >= 0.05;
 
-        if ('cicloPadrao' in item) item.cicloPadrao = info.ciclo;
-        if ('padrao' in item) item.padrao = info.ciclo;
-        if ('ciclo_padrao' in item) item.ciclo_padrao = info.ciclo;
+        // Atualiza o ciclo oficial (SAP) e recalcula Delta, Eficiência e Savings
+        item.cicloPadrao = info.ciclo;
 
-        const lido = Number(item.cicloLido ?? item.lido ?? item.ciclo_lido ?? 0) || 0;
+        const lido = Number(item.cicloLido) || 0;
+        const cav = Number(item.cav) || 1;
+        const prodMes = Number(item.prodMensalEst) || 0;
+        const taxa = Number(item.taxa) || 0;
+
         if (lido > 0 && info.ciclo > 0) {
-          const ef = (info.ciclo / lido) * 100;
-          if ('eficiencia' in item) item.eficiencia = ef;
-          if ('efic' in item) item.efic = ef;
+          item.deltaSeg = lido - info.ciclo;
+          item.eficCiclo = (info.ciclo / lido) * 100;
+
+          if (prodMes > 0 && cav > 0) {
+            const ciclosMes = prodMes / cav;
+            const horasDelta = (ciclosMes * item.deltaSeg) / 3600;
+            item.horasDelta = horasDelta;
+            if (taxa > 0) {
+              item.ganhoMensalEst = horasDelta * taxa;
+              item.ganhoAnualEst = item.ganhoMensalEst * 12;
+            }
+          }
         }
       }
     }

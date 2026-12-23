@@ -1,4 +1,4 @@
-/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings sem flash) */
 (function () {
   'use strict';
 
@@ -8,6 +8,8 @@
   let timerDecorar = null;
   let decorando = false;
   let filtrarSoDiv = false;
+  let bannerTimer = null;
+  let ultimoBanner = null; // { maquina, molde, sap, descricao }
 
   const normSap = v => String(v || '').trim().toUpperCase().replace(/\s+/g, '');
   const toNum = v => {
@@ -357,47 +359,24 @@
     btnImp.parentElement.insertBefore(btn, btnImp);
   }
 
-  // ===== Banner exclusivo da aba SAVINGS =====
+  // ===== Banner exclusivo da aba SAVINGS (sincronizado e sem flash na transição) =====
   function abaSavingsVisivel() {
     const savInput = document.getElementById('savCicloAnt');
     return !!(savInput && savInput.offsetParent !== null);
   }
 
-  function atualizarVisibilidadeBanner() {
-    const banner = document.getElementById('sap-savings-banner');
-    if (!banner) return;
-    banner.style.display = abaSavingsVisivel() ? 'flex' : 'none';
-  }
-
-  function mostrarBannerSavings(maquina, molde, sap, descricao) {
+  function garantirElementoBanner() {
     let banner = document.getElementById('sap-savings-banner');
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'sap-savings-banner';
       banner.style.cssText =
-        'display:flex;flex-wrap:wrap;align-items:stretch;gap:14px;' +
+        'display:none;flex-wrap:wrap;align-items:stretch;gap:14px;' +
         'margin:0 0 14px 0;padding:12px 18px;border-radius:12px;' +
         'background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);' +
         'color:#ffffff;box-shadow:0 6px 18px rgba(15,118,110,0.22);' +
         'border:1px solid #0d9488;width:100%;box-sizing:border-box;';
     }
-
-    const bloco = (rotulo, valor, extra = '') =>
-      `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
-      `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
-      `<span style="font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;margin-top:2px;">${valor || '-'}</span>` +
-      `</div>`;
-
-    const sep = `<div style="width:1px;background:rgba(255,255,255,0.22);align-self:stretch;"></div>`;
-
-    banner.innerHTML =
-      bloco('MÁQUINA', maquina) +
-      sep +
-      bloco('MOLDE', molde) +
-      sep +
-      bloco('CÓDIGO SAP', sap) +
-      sep +
-      bloco('DESCRIÇÃO', descricao, 'flex:1;min-width:220px;');
 
     const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
       .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
@@ -410,11 +389,53 @@
       }
     }
 
-    banner.style.display = 'flex';
-    setTimeout(atualizarVisibilidadeBanner, 150);
+    return banner;
   }
 
-  // Captura clique no botão R$ (sem piscar o molde anterior) e esconde o banner ao trocar de aba
+  function renderizarBannerSavings(dados) {
+    if (!dados) return;
+    ultimoBanner = dados;
+
+    const banner = garantirElementoBanner();
+    const bloco = (rotulo, valor, extra = '') =>
+      `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
+      `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
+      `<span style="font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;margin-top:2px;">${valor || '-'}</span>` +
+      `</div>`;
+
+    const sep = `<div style="width:1px;background:rgba(255,255,255,0.22);align-self:stretch;"></div>`;
+
+    banner.innerHTML =
+      bloco('MÁQUINA', dados.maquina) +
+      sep +
+      bloco('MOLDE', dados.molde) +
+      sep +
+      bloco('CÓDIGO SAP', dados.sap) +
+      sep +
+      bloco('DESCRIÇÃO', dados.descricao, 'flex:1;min-width:220px;');
+
+    banner.style.display = abaSavingsVisivel() ? 'flex' : 'none';
+  }
+
+  function atualizarVisibilidadeBanner() {
+    const banner = document.getElementById('sap-savings-banner');
+    if (!banner) return;
+    if (abaSavingsVisivel() && ultimoBanner) {
+      banner.style.display = 'flex';
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  function agendarRevalidacaoBanner() {
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => {
+      if (ultimoBanner) garantirElementoBanner();
+      atualizarVisibilidadeBanner();
+    }, 60);
+  }
+
+  // Captura clique no botão R$ e controla visibilidade ao trocar de aba
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (btn && (btn.textContent || '').trim().toUpperCase() === 'R$') {
@@ -443,15 +464,22 @@
           descricao = item.descricao || '';
         }
 
-        mostrarBannerSavings(maquina, molde, codSap, descricao);
+        // Atualiza o conteúdo IMEDIATAMENTE (elimina flash do molde anterior)
+        renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
+
+        // Revalida após a transição de aba terminar
+        clearTimeout(bannerTimer);
         setTimeout(() => {
-          mostrarBannerSavings(maquina, molde, codSap, descricao);
-        }, 250);
+          renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
+        }, 120);
+        setTimeout(() => {
+          atualizarVisibilidadeBanner();
+        }, 300);
         return;
       }
     }
 
-    setTimeout(atualizarVisibilidadeBanner, 80);
+    agendarRevalidacaoBanner();
   }, true);
 
   // Atualiza o banner ao trocar o produto/molde no select "CARREGAR:" do Savings
@@ -488,7 +516,7 @@
       descricao = textoOpt.split('-').slice(1).join('-').trim();
     }
 
-    mostrarBannerSavings(maquina, molde, codSap, descricao);
+    renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
   }, true);
 
   // Inicialização

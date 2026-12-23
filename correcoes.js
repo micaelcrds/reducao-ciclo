@@ -12,6 +12,7 @@
   window.esc = s => escOriginal(String(s === null || s === undefined ? '' : s).replace(/'/g, '’').replace(/\\/g, '＼'));
 
   // --- Agregação semanal: não dobra mais as peças e separa por molde
+  // --- Agregação semanal: não dobra mais as peças, separa por molde e detecta molde família mesmo com ciclo repetido
   window.agregarPorSemanaEChave = function (registros) {
     const mapa = new Map();
     for (const r of registros) {
@@ -28,11 +29,32 @@
       g.parMolde = g.parMolde && Boolean(r.parMolde);
       if (r.cav > g.cav) g.cav = r.cav;
     }
-    return [...mapa.values()].map(({ _p, _l, _w, ...g }) => {
+
+    const lista = [...mapa.values()].map(({ _p, _l, _w, ...g }) => {
       const cp = Number((_p / _w).toFixed(3)), cl = Number((_l / _w).toFixed(3));
-      return { ...g, cicloPadrao: cp, cicloLido: cl, deltaSeg: Number((cl - cp).toFixed(3)),
-        eficCiclo: cl > 0 ? Number(((cp / cl) * 100).toFixed(2)) : 0 };
+      return {
+        ...g,
+        cicloPadrao: cp,
+        cicloLido: cl,
+        deltaSeg: Number((cl - cp).toFixed(3)),
+        eficCiclo: cl > 0 ? Number(((cp / cl) * 100).toFixed(2)) : 0
+      };
     });
+
+    // Detecta molde família quando o INJET repete exatamente o mesmo ciclo em duas peças do mesmo molde
+    const vistosFamilia = new Set();
+    lista.sort((a, b) => a.codigoSap.localeCompare(b.codigoSap));
+    for (const g of lista) {
+      if (g.moldeFormatado && g.moldeFormatado !== '-' && g.cicloPadrao > 0 && g.cicloLido > 0) {
+        const chaveFam = `${g.periodo}|${g.maquina}|${g.moldeFormatado}|${g.cicloPadrao.toFixed(2)}|${g.cicloLido.toFixed(2)}`;
+        if (vistosFamilia.has(chaveFam)) {
+          g.parMolde = true;
+        } else {
+          vistosFamilia.add(chaveFam);
+        }
+      }
+    }
+    return lista;
   };
 
   // --- Último ciclo: ignora linhas fictícias "ATUALIZADO" e guarda em cache

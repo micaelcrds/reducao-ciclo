@@ -504,10 +504,11 @@
     const textoLinha = tr.textContent || '';
     const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
     const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
-    const matchMaq = textoLinha.match(/\b\d{2,4}\/\d{2}\b/);
-
     const codSap = matchSap ? normSap(matchSap[0]) : '';
     let molde = matchMolde ? matchMolde[0] : '';
+
+    // Ignora datas (XX/12/2026) e busca apenas no formato de máquina (ex.: 1000/01)
+    const matchMaq = textoLinha.match(/\b\d{3,4}\/\d{2}(?!\/\d{4})\b/);
     let maquina = matchMaq ? matchMaq[0] : '';
     let descricao = '';
 
@@ -521,7 +522,7 @@
     );
 
     if (item) {
-      maquina = maquina || item.maquina || '';
+      maquina = item.maquina || maquina || '';
       molde = item.moldeFormatado || molde;
       descricao = item.descricao || '';
     }

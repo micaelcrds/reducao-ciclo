@@ -44,7 +44,39 @@
     document.head.appendChild(style);
   }
 
-  async function carregarMapaSap() {
+  const CACHE_KEY = 'tutiplast_sap_cache_v1';
+  const CACHE_TTL = 12 * 60 * 60 * 1000; // 12 horas
+
+  function carregarDoCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      if (!obj?.ts || Date.now() - obj.ts > CACHE_TTL || !Array.isArray(obj.dados)) return false;
+      mapaSap.clear();
+      for (const [k, c, p, s] of obj.dados) {
+        mapaSap.set(k, { ciclo: c, prodHora: p, situacao: s });
+      }
+      return mapaSap.size > 0;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function salvarNoCache() {
+    try {
+      const arr = [];
+      for (const [k, v] of mapaSap.entries()) arr.push([k, v.ciclo, v.prodHora, v.situacao]);
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), dados: arr }));
+    } catch (_) {}
+  }
+
+  async function carregarMapaSap(forcarRede = false) {
+    if (!forcarRede && carregarDoCache()) {
+      carregado = true;
+      aplicarSapNaBase();
+      return;
+    }
     if (typeof sb === 'undefined') return;
     mapaSap.clear();
     let inicio = 0;
@@ -63,6 +95,7 @@
       if (data.length < passo) break;
       inicio += passo;
     }
+    salvarNoCache();
     carregado = true;
     aplicarSapNaBase();
   }
@@ -195,7 +228,7 @@
     }
     if (btn) btn.textContent = 'IMPORTAR SAP';
     alert(`Sucesso! ${regs.length} ciclos do SAP foram atualizados.`);
-    await carregarMapaSap();
+    await carregarMapaSap(true); // força atualizar o cache após nova importação
   }
 
   function injetarBotaoSap() {

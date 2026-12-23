@@ -447,4 +447,85 @@
 
     setTimeout(() => mostrarBannerSavings(molde, codSap, descricao), 120);
   }, true);
+  
+  // Painel de destaque no topo do Simulador de Savings ao clicar em R$
+  function mostrarBannerSavings(maquina, molde, sap, descricao) {
+    let banner = document.getElementById('sap-savings-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'sap-savings-banner';
+      banner.style.cssText =
+        'display:flex;flex-wrap:wrap;align-items:stretch;gap:14px;' +
+        'margin:0 0 14px 0;padding:12px 18px;border-radius:12px;' +
+        'background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);' +
+        'color:#ffffff;box-shadow:0 6px 18px rgba(15,118,110,0.22);' +
+        'border:1px solid #0d9488;width:100%;box-sizing:border-box;';
+    }
+
+    const bloco = (rotulo, valor, extra = '') =>
+      `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
+      `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
+      `<span style="font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;margin-top:2px;">${valor || '-'}</span>` +
+      `</div>`;
+
+    const sep = `<div style="width:1px;background:rgba(255,255,255,0.22);align-self:stretch;"></div>`;
+
+    banner.innerHTML =
+      bloco('MÁQUINA', maquina) +
+      sep +
+      bloco('MOLDE', molde) +
+      sep +
+      bloco('CÓDIGO SAP', sap) +
+      sep +
+      bloco('DESCRIÇÃO', descricao, 'flex:1;min-width:220px;');
+
+    // Insere ACIMA da barra "SIMULADOR DE SAVINGS INDIVIDUAL"
+    const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
+      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
+
+    if (titulo) {
+      const containerLinha = titulo.closest('.card, section, div');
+      const paiAlvo = (containerLinha && containerLinha.parentElement) ? containerLinha.parentElement : titulo.parentElement;
+      if (paiAlvo) paiAlvo.insertBefore(banner, containerLinha || titulo);
+    } else {
+      const savInput = document.getElementById('savCicloAnt');
+      const card = savInput ? savInput.closest('div') : null;
+      if (card && card.parentElement) card.parentElement.insertBefore(banner, card);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || (btn.textContent || '').trim().toUpperCase() !== 'R$') return;
+
+    const tr = btn.closest('tr');
+    if (!tr) return;
+
+    const textoLinha = tr.textContent || '';
+    const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
+    const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
+    const matchMaq = textoLinha.match(/\b\d{2,4}\/\d{2}\b/);
+
+    const codSap = matchSap ? normSap(matchSap[0]) : '';
+    let molde = matchMolde ? matchMolde[0] : '';
+    let maquina = matchMaq ? matchMaq[0] : '';
+    let descricao = '';
+
+    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
+      ? activeRecords
+      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
+
+    const item = lista.find(r =>
+      (codSap && normSap(r.codigoSap || '') === codSap) ||
+      (molde && r.moldeFormatado === molde)
+    );
+
+    if (item) {
+      maquina = maquina || item.maquina || '';
+      molde = item.moldeFormatado || molde;
+      descricao = item.descricao || '';
+    }
+
+    setTimeout(() => mostrarBannerSavings(maquina, molde, codSap, descricao), 120);
+  }, true);
 })();

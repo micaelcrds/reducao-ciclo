@@ -5,11 +5,11 @@
   const PASSOS_COMUNS = [
     {
       titulo: '1. Visão Geral e Filtros',
-      texto: 'Na aba GERAL você acompanha a eficiência de ciclo. Use os botões "ABAIXO 100%" (lento), "ACIMA 100% (FTI)" e o filtro de Cliente ou Máquina para focar no que tem maior impacto em R$.'
+      texto: 'Em GERAL, o painel ATACAR AGORA mostra as 3 maiores perdas e o MAPA DE INJETORAS filtra por máquina com um toque. Use Ctrl+K para buscar. Os botões "ABAIXO 100%" (lento), "ACIMA 100% (FTI)" e os filtros de Cliente ou Máquina refinam a lista.'
     },
     {
       titulo: '2. Abrir um Plano de Ação',
-      texto: 'Na tabela de detalhamento, clique em "+ AÇÃO" na linha da máquina/molde desejada. Preencha o motivo, a ação tomada e anexe fotos ou documentos se necessário.'
+      texto: 'Na tabela de detalhamento, toque na linha para abrir a ficha com o histórico, ou em "+ AÇÃO" para registrar o plano. Preencha o motivo, a ação tomada e anexe fotos ou documentos se necessário.'
     },
     {
       titulo: '3. Anexos e Acompanhamento',
@@ -23,8 +23,8 @@
       texto: 'Técnicos não conseguem aprovar o próprio plano nem editar um plano já aprovado. Na aba "PLANO AÇÃO", revise os dados e clique em Aprovar ou Reprovar.'
     },
     {
-      titulo: '5. Importação e Usuários (Admin)',
-      texto: 'Para atualizar a base, use o botão "IMPORTAR .XLS". Para adicionar um novo técnico: primeiro crie o e-mail (ex.: nome@tutiplast.local) no Supabase Auth, depois cadastre o perfil na aba "USUÁRIOS" deixando a senha em branco.'
+      titulo: '5. Importação (Admin)',
+      texto: 'Para atualizar a base, use o botão "IMPORTAR .XLS". Na aba "USUÁRIOS" é possível editar o perfil de quem já está cadastrado.'
     }
   ];
 

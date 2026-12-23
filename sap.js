@@ -103,11 +103,13 @@
   function aplicarSapNaBase() {
     if (!mapaSap.size) return;
     const listas = [
-      typeof dadosGlobais !== 'undefined' ? dadosGlobais : null,
-      typeof dadosFiltrados !== 'undefined' ? dadosFiltrados : null,
-      window.dadosGlobais,
-      window.dadosFiltrados
-    ].filter(Array.isArray);
+   typeof activeRecords !== 'undefined' ? activeRecords : null,
+   window.activeRecords,
+   typeof dadosGlobais !== 'undefined' ? dadosGlobais : null,
+   typeof dadosFiltrados !== 'undefined' ? dadosFiltrados : null,
+   window.dadosGlobais,
+   window.dadosFiltrados
+ ].filter(Array.isArray);
 
     const vistos = new Set();
     for (const lista of listas) {

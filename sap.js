@@ -1,4 +1,4 @@
-/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings exclusivo) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings sincronizado) */
 (function () {
   'use strict';
 
@@ -373,7 +373,7 @@
     btnImp.parentElement.insertBefore(btn, btnImp);
   }
 
-  // ===== Banner exclusivo da aba SAVINGS (sem vazar para GERAL & FOCO) =====
+  // ===== Banner exclusivo da aba SAVINGS (sincronizado com clique em R$ e dropdown CARREGAR:) =====
   function abaSavingsVisivel() {
     const savInput = document.getElementById('savCicloAnt');
     if (!savInput) return false;
@@ -387,7 +387,6 @@
       banner.id = 'sap-savings-banner';
     }
 
-    // Só move/insere o banner se a aba SAVINGS estiver realmente visível
     if (!abaSavingsVisivel()) return banner;
 
     const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
@@ -445,26 +444,37 @@
     sincronizarVisibilidadeBanner();
   }
 
-  // Clique em botão R$: limpa conteúdo antigo na hora, grava o novo e só exibe quando SAVINGS estiver visível
+  // Sincroniza o select "CARREGAR:" na aba SAVINGS com o molde clicado
+  function selecionarNoDropdownSavings(maquina, molde) {
+    const sel = Array.from(document.querySelectorAll('select')).find(s => {
+      const pai = s.closest('div');
+      return pai && /CARREGAR/i.test(pai.textContent || '');
+    });
+    if (!sel || !molde) return;
+
+    const opts = Array.from(sel.options);
+    const exata = opts.find(o => o.textContent.includes(molde) && (!maquina || o.textContent.includes(maquina)));
+    const porMolde = opts.find(o => o.textContent.includes(molde));
+    const alvo = exata || porMolde;
+    if (alvo) sel.value = alvo.value;
+  }
+
+  // Clique em botão R$ (GERAL, CONSOLIDADO ou PLANO PRODUÇÃO)
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     const txtBtn = (btn?.textContent || '').trim().toUpperCase();
 
-    // Esconde imediatamente ao clicar em qualquer outra aba
-    if (txtBtn !== 'R$' && txtBtn !== 'SAVINGS') {
+    // Se clicar explicitamente em uma aba que não seja SAVINGS nem R$, esconde o banner
+    if (btn && /^(GERAL|GERAL & FOCO|TOP 10|TOP 10 \(GRÁFICO\)|PLANO AÇÃO|CONSOLIDADO|PLANO PRODUÇÃO|GESTÃO|USUÁRIOS)/.test(txtBtn)) {
+      ultimoBanner = null;
       const b = document.getElementById('sap-savings-banner');
       if (b) b.classList.remove('ativo');
+      return;
     }
 
     if (btn && txtBtn === 'R$') {
       const tr = btn.closest('tr');
       if (tr) {
-        const bannerExistente = document.getElementById('sap-savings-banner');
-        if (bannerExistente) {
-          bannerExistente.classList.remove('ativo');
-          bannerExistente.innerHTML = '';
-        }
-
         const textoLinha = tr.textContent || '';
         const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
         const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
@@ -488,14 +498,21 @@
           descricao = item.descricao || '';
         }
 
-        definirBannerSavings({ maquina, molde, sap: codSap, descricao });
-        setTimeout(sincronizarVisibilidadeBanner, 120);
-        setTimeout(sincronizarVisibilidadeBanner, 300);
+        const dados = { maquina, molde, sap: codSap, descricao };
+        ultimoBanner = dados;
+
+        const aplicarNaAba = () => {
+          definirBannerSavings(dados);
+          selecionarNoDropdownSavings(maquina, molde);
+        };
+        setTimeout(aplicarNaAba, 80);
+        setTimeout(aplicarNaAba, 220);
+        setTimeout(aplicarNaAba, 400);
         return;
       }
     }
 
-    setTimeout(sincronizarVisibilidadeBanner, 50);
+    setTimeout(sincronizarVisibilidadeBanner, 60);
   }, true);
 
   // Atualiza o banner ao trocar o produto/molde no select "CARREGAR:" do Savings

@@ -383,4 +383,68 @@
     if (carregado && !decorando) agendarDecoracao();
   });
   obs.observe(document.body, { childList: true, subtree: true });
+
+  // Banner no topo do Simulador de Savings ao clicar em R$
+  function mostrarBannerSavings(molde, sap, descricao) {
+    let banner = document.getElementById('sap-savings-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'sap-savings-banner';
+      banner.style.cssText =
+        'display:flex;flex-wrap:wrap;align-items:center;gap:12px;' +
+        'margin:0 0 12px 0;padding:10px 14px;border-radius:10px;' +
+        'background:#f0fdfa;border:1.5px solid #0f766e;color:#0f172a;' +
+        'font-size:12px;line-height:1.3;';
+    }
+
+    banner.innerHTML =
+      `<span><strong style="color:#0f766e;">MOLDE:</strong> ${molde || '-'}</span>` +
+      `<span><strong style="color:#0f766e;">CÓDIGO SAP:</strong> ${sap || '-'}</span>` +
+      `<span style="flex:1;min-width:200px;"><strong style="color:#0f766e;">DESCRIÇÃO:</strong> ${descricao || '-'}</span>`;
+
+    // Insere logo abaixo do cabeçalho "SIMULADOR DE SAVINGS INDIVIDUAL"
+    const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
+      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
+
+    if (titulo && titulo.parentElement) {
+      const alvo = titulo.closest('.flex, div') || titulo;
+      alvo.parentElement.insertBefore(banner, alvo.nextSibling);
+    } else {
+      const savInput = document.getElementById('savCicloAnt');
+      const card = savInput ? savInput.closest('div') : null;
+      if (card && card.parentElement) card.parentElement.insertBefore(banner, card);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn || (btn.textContent || '').trim().toUpperCase() !== 'R$') return;
+
+    const tr = btn.closest('tr');
+    if (!tr) return;
+
+    const textoLinha = tr.textContent || '';
+    const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
+    const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
+
+    const codSap = matchSap ? normSap(matchSap[0]) : '';
+    let molde = matchMolde ? matchMolde[0] : '';
+    let descricao = '';
+
+    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
+      ? activeRecords
+      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
+
+    const item = lista.find(r =>
+      (codSap && normSap(r.codigoSap || '') === codSap) ||
+      (molde && r.moldeFormatado === molde)
+    );
+
+    if (item) {
+      molde = item.moldeFormatado || molde;
+      descricao = item.descricao || '';
+    }
+
+    setTimeout(() => mostrarBannerSavings(molde, codSap, descricao), 120);
+  }, true);
 })();

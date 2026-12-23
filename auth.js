@@ -67,15 +67,3 @@
     if (!url) document.getElementById(prefix + 'Status').innerText = '';
   };
 })();
-```[cite: 3]
-
-### Passo 3: Incluir o `auth.js` no `index.html`
-Edite o **`index.html`** no GitHub e adicione a linha do **`auth.js`** entre `correcoes.js` e `tablet.js`:
-
-```html
-  </script>
-  <script src="correcoes.js"></script>
-  <script src="auth.js"></script>
-  <script src="tablet.js"></script>
-</body>
-</html>

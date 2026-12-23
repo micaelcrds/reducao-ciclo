@@ -23,13 +23,10 @@
     }
     if (tipo === 'SALVAR_USUARIO') {
       const u = payload.usuario || {};
-      if (u.password) return { sucesso: false, erro: 'Senhas agora são definidas no painel do Supabase (Authentication > Users). Deixe o campo em branco.' };
       const username = String(u.username || '').trim().toLowerCase();
       const dados = { nome: u.nome || username, role: u.role || 'TECNICO', ativo: u.ativo !== false };
-      const { data: ja } = await sb.from('usuarios').select('username').eq('username', username).maybeSingle();
-      const { error } = ja
-        ? await sb.from('usuarios').update(dados).eq('username', username)
-        : await sb.from('usuarios').insert({ username, ...dados, criado_por: currentUsername, criado_em: agoraBr() });
+      // cadastro de novos usuários removido: aqui só se edita quem já existe
+      const { error } = await sb.from('usuarios').update(dados).eq('username', username);
       if (error) return { sucesso: false, erro: error.message };
       if (userRole === 'ADMIN') await sb.rpc('vincular_usuario', { p_username: username, p_email: email(username) });
       return apiAnterior({ tipo: 'LISTAR_USUARIOS' });

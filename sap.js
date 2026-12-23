@@ -410,10 +410,11 @@
       }
     }
 
-    atualizarVisibilidadeBanner();
+    banner.style.display = 'flex';
+    setTimeout(atualizarVisibilidadeBanner, 150);
   }
 
-  // Captura clique no botão R$ e também esconde o banner ao trocar de aba
+  // Captura clique no botão R$ (sem piscar o molde anterior) e esconde o banner ao trocar de aba
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (btn && (btn.textContent || '').trim().toUpperCase() === 'R$') {
@@ -442,7 +443,10 @@
           descricao = item.descricao || '';
         }
 
-        setTimeout(() => mostrarBannerSavings(maquina, molde, codSap, descricao), 120);
+        mostrarBannerSavings(maquina, molde, codSap, descricao);
+        setTimeout(() => {
+          mostrarBannerSavings(maquina, molde, codSap, descricao);
+        }, 250);
         return;
       }
     }

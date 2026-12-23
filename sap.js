@@ -385,17 +385,68 @@
   obs.observe(document.body, { childList: true, subtree: true });
 
   // Banner no topo do Simulador de Savings ao clicar em R$
-  function mostrarBannerSavings(molde, sap, descricao) {
+  // Verifica se a aba SAVINGS está realmente visível na tela
+  function abaSavingsVisivel() {
+    const savInput = document.getElementById('savCicloAnt');
+    return !!(savInput && savInput.offsetParent !== null);
+  }
+
+  function atualizarVisibilidadeBanner() {
+    const banner = document.getElementById('sap-savings-banner');
+    if (!banner) return;
+    banner.style.display = abaSavingsVisivel() ? 'flex' : 'none';
+  }
+
+  // Painel de destaque exclusivo da aba SAVINGS
+  function mostrarBannerSavings(maquina, molde, sap, descricao) {
     let banner = document.getElementById('sap-savings-banner');
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'sap-savings-banner';
       banner.style.cssText =
-        'display:flex;flex-wrap:wrap;align-items:center;gap:12px;' +
-        'margin:0 0 12px 0;padding:10px 14px;border-radius:10px;' +
-        'background:#f0fdfa;border:1.5px solid #0f766e;color:#0f172a;' +
-        'font-size:12px;line-height:1.3;';
+        'display:flex;flex-wrap:wrap;align-items:stretch;gap:14px;' +
+        'margin:0 0 14px 0;padding:12px 18px;border-radius:12px;' +
+        'background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);' +
+        'color:#ffffff;box-shadow:0 6px 18px rgba(15,118,110,0.22);' +
+        'border:1px solid #0d9488;width:100%;box-sizing:border-box;';
     }
+
+    const bloco = (rotulo, valor, extra = '') =>
+      `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
+      `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
+      `<span style="font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;margin-top:2px;">${valor || '-'}</span>` +
+      `</div>`;
+
+    const sep = `<div style="width:1px;background:rgba(255,255,255,0.22);align-self:stretch;"></div>`;
+
+    banner.innerHTML =
+      bloco('MÁQUINA', maquina) +
+      sep +
+      bloco('MOLDE', molde) +
+      sep +
+      bloco('CÓDIGO SAP', sap) +
+      sep +
+      bloco('DESCRIÇÃO', descricao, 'flex:1;min-width:220px;');
+
+    // Insere dentro do próprio container da aba SAVINGS (logo acima de "SIMULADOR DE SAVINGS INDIVIDUAL")
+    const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
+      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
+
+    if (titulo) {
+      const containerLinha = titulo.closest('.card, section, div');
+      const containerAba = containerLinha ? containerLinha.parentElement : titulo.parentElement;
+      if (containerAba && banner.parentElement !== containerAba) {
+        containerAba.insertBefore(banner, containerLinha || titulo);
+      }
+    }
+
+    atualizarVisibilidadeBanner();
+  }
+
+  // Esconde o banner automaticamente ao trocar de aba
+  document.addEventListener('click', () => {
+    setTimeout(atualizarVisibilidadeBanner, 80);
+  }, true);
 
     banner.innerHTML =
       `<span><strong style="color:#0f766e;">MOLDE:</strong> ${molde || '-'}</span>` +

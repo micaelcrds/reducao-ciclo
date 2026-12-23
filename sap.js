@@ -162,6 +162,19 @@
     if (!mapaSap.size || decorando) return;
     decorando = true;
     try {
+      const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
+        ? activeRecords
+        : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
+
+      // Mapa rápido: codigoSap -> ciclo original do INJET
+      const mapaInjet = new Map();
+      for (const item of lista) {
+        const k = normSap(item.codigoSap || item.sap || '');
+        if (k && item._cicloInjet > 0 && !mapaInjet.has(k)) {
+          mapaInjet.set(k, Number(item._cicloInjet));
+        }
+      }
+
       const linhas = document.querySelectorAll('table tbody tr');
       linhas.forEach(tr => {
         if (tr.dataset.sapDone === '1') return;
@@ -175,14 +188,17 @@
         for (const td of tds) {
           const txt = (td.textContent || '').trim();
           if (!/^\d+[.,]\d{2}s$/.test(txt)) continue;
-          const valorTela = parseFloat(txt.replace(',', '.'));
-          if (!Number.isFinite(valorTela)) continue;
 
-          const diff = Math.abs(info.ciclo - valorTela);
+          // Usa o ciclo original do INJET salvo na memória (não o texto já trocado pelo SAP)
+          const cicloInjet = mapaInjet.has(cod)
+            ? mapaInjet.get(cod)
+            : parseFloat(txt.replace(',', '.'));
+
+          const diff = Math.abs(info.ciclo - cicloInjet);
           if (diff >= 0.05) {
             td.innerHTML =
               `<strong>${info.ciclo.toFixed(2)}s</strong><span class="badge-sap-div" title="Divergência entre SAP e INJET">SAP ≠ INJET</span>` +
-              `<span class="sap-sub-injet">INJET: ${valorTela.toFixed(2)}s</span>`;
+              `<span class="sap-sub-injet">INJET: ${cicloInjet.toFixed(2)}s</span>`;
           } else {
             td.innerHTML = `<strong>${info.ciclo.toFixed(2)}s</strong><span class="sap-sub-injet">SAP = INJET</span>`;
           }

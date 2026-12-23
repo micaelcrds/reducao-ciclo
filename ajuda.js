@@ -158,9 +158,12 @@
   }
 
   function injetarBotao() {
-    if (document.getElementById('btn-ajuda-header')) return;
+    const ja = document.getElementById('btn-ajuda-header');
+    if (ja && ja.offsetParent !== null) return;
+    if (ja) ja.remove();
+
     const btnSair = Array.from(document.querySelectorAll('button')).find(
-      b => b.textContent.trim().toUpperCase() === 'SAIR'
+      b => b.textContent.trim().toUpperCase() === 'SAIR' && b.offsetParent !== null
     );
     if (!btnSair || !btnSair.parentElement) return;
 

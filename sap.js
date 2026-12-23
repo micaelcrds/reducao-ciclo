@@ -529,4 +529,46 @@
 
     setTimeout(() => mostrarBannerSavings(maquina, molde, codSap, descricao), 120);
   }, true);
+
+  // Atualiza o banner ao trocar o produto/molde no select "CARREGAR:" do Savings
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('select');
+    if (!sel) return;
+
+    const container = sel.closest('div') || document;
+    const textoOpt = (sel.options[sel.selectedIndex]?.textContent || '').trim();
+    const matchMolde = textoOpt.match(/\b\d{3}\.\d{3}\b/);
+    const matchMaq = textoOpt.match(/\b\d{3,4}\/\d{2}\b/);
+
+    // Só age se for o select do Simulador de Savings (tem "CARREGAR" por perto ou formato MAQ | MOLDE)
+    const ehSelectSavings =
+      /CARREGAR/i.test(container.textContent || '') ||
+      /\d{2,4}\/\d{2}\s*\|\s*\d{3}\.\d{3}/.test(textoOpt);
+
+    if (!ehSelectSavings) return;
+    if (!matchMolde) return;
+
+    const molde = matchMolde[0];
+    let maquina = matchMaq ? matchMaq[0] : '';
+    let codSap = '';
+    let descricao = '';
+
+    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
+      ? activeRecords
+      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
+
+    const item = lista.find(r =>
+      r.moldeFormatado === molde && (!maquina || r.maquina === maquina)
+    ) || lista.find(r => r.moldeFormatado === molde);
+
+    if (item) {
+      maquina = item.maquina || maquina || '';
+      codSap = item.codigoSap || '';
+      descricao = item.descricao || '';
+    } else {
+      descricao = textoOpt.split('-').slice(1).join('-').trim();
+    }
+
+    mostrarBannerSavings(maquina, molde, codSap, descricao);
+  }, true);
 })();

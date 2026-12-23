@@ -1,9 +1,11 @@
-/* sap.js - Integra os ciclos oficiais do SAP no cálculo e exibe divergência vs INJET */
+/* sap.js - Integração SAP otimizada (sem flickering e sem travar troca de abas) */
 (function () {
   'use strict';
 
   const mapaSap = new Map();
   let carregado = false;
+  let timerDecorar = null;
+  let decorando = false;
 
   const normSap = v => String(v || '').trim().toUpperCase().replace(/\s+/g, '');
   const toNum = v => {
@@ -18,25 +20,30 @@
     style.textContent = `
       .btn-sap-header {
         background: #fff; color: #0f766e; border: 1.5px solid #0f766e;
-        border-radius: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700;
-        cursor: pointer; margin-right: 6px; letter-spacing: .3px;
+        border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 700;
+        cursor: pointer; letter-spacing: .2px; white-space: nowrap;
         transition: background .15s, color .15s;
       }
       .btn-sap-header:hover { background: #0f766e; color: #fff; }
       .badge-sap-div {
-        display: inline-block; margin-left: 4px; padding: 1px 5px;
+        display: inline-block; margin-left: 4px; padding: 1px 4px;
         border-radius: 4px; font-size: 9px; font-weight: 800;
         background: #fef3c7; color: #b45309; border: 1px solid #f59e0b;
-        vertical-align: middle; letter-spacing: .2px;
+        vertical-align: middle; white-space: nowrap;
       }
       .sap-sub-injet {
-        display: block; font-size: 10px; color: #64748b; margin-top: 1px;
+        display: block; font-size: 10px; color: #64748b; margin-top: 1px; white-space: nowrap;
+      }
+      .sap-header-wrap {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        max-width: 100% !important;
+        overflow: visible !important;
       }
     `;
     document.head.appendChild(style);
   }
 
-  // Carrega todos os ciclos salvos na tabela ciclos_sap em páginas de 1000
   async function carregarMapaSap() {
     if (typeof sb === 'undefined') return;
     mapaSap.clear();
@@ -60,7 +67,6 @@
     aplicarSapNaBase();
   }
 
-  // Substitui o ciclo usado nos cálculos pelo do SAP, guardando o original do INJET
   function aplicarSapNaBase() {
     if (!mapaSap.size) return;
     const listas = [
@@ -85,7 +91,6 @@
         item._cicloSap = info.ciclo;
         item._divSap = item._cicloInjet > 0 && Math.abs(info.ciclo - item._cicloInjet) >= 0.05;
 
-        // Atualiza o campo oficial usado no cálculo de eficiência e savings
         if ('cicloPadrao' in item) item.cicloPadrao = info.ciclo;
         if ('padrao' in item) item.padrao = info.ciclo;
         if ('ciclo_padrao' in item) item.ciclo_padrao = info.ciclo;
@@ -99,78 +104,72 @@
       }
     }
 
-    if (typeof calcularSavings === 'function') {
-      try { calcularSavings(); } catch (_) {}
-    }
-    if (typeof aplicarFiltros === 'function') {
-      try { aplicarFiltros(); } catch (_) {}
-    }
-    setTimeout(decorarTabelaSap, 150);
+    if (typeof calcularSavings === 'function') { try { calcularSavings(); } catch (_) {} }
+    if (typeof aplicarFiltros === 'function') { try { aplicarFiltros(); } catch (_) {} }
+    agendarDecoracao();
   }
 
-  // Mostra SAP e INJET lado a lado na tabela com o selo SAP ≠ INJET
+  function agendarDecoracao() {
+    if (!mapaSap.size || decorando) return;
+    clearTimeout(timerDecorar);
+    timerDecorar = setTimeout(decorarTabelaSap, 150);
+  }
+
   function decorarTabelaSap() {
-    if (!mapaSap.size) return;
-    const linhas = document.querySelectorAll('table tbody tr');
-    linhas.forEach(tr => {
-      const textoLinha = tr.innerText || '';
-      const matchSap = textoLinha.match(/\b\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}\b/);
-      if (!matchSap) return;
-      const cod = normSap(matchSap[0]);
-      const info = mapaSap.get(cod);
-      if (!info) return;
+    if (!mapaSap.size || decorando) return;
+    decorando = true;
+    try {
+      const linhas = document.querySelectorAll('table tbody tr');
+      linhas.forEach(tr => {
+        if (tr.dataset.sapDone === '1') return;
+        const matchSap = (tr.textContent || '').match(/\b\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}\b/);
+        if (!matchSap) { tr.dataset.sapDone = '1'; return; }
+        const cod = normSap(matchSap[0]);
+        const info = mapaSap.get(cod);
+        if (!info) { tr.dataset.sapDone = '1'; return; }
 
-      // Localiza a célula de PADRÃO (ex.: "60.15s")
-      const tds = Array.from(tr.querySelectorAll('td'));
-      for (const td of tds) {
-        if (td.dataset.sapDecorado === cod) break;
-        const txt = (td.textContent || '').trim();
-        if (!/^\d+[.,]\d{2}s$/.test(txt)) continue;
-        const valorTela = parseFloat(txt.replace(',', '.'));
-        if (!Number.isFinite(valorTela)) continue;
+        const tds = tr.querySelectorAll('td');
+        for (const td of tds) {
+          const txt = (td.textContent || '').trim();
+          if (!/^\d+[.,]\d{2}s$/.test(txt)) continue;
+          const valorTela = parseFloat(txt.replace(',', '.'));
+          if (!Number.isFinite(valorTela)) continue;
 
-        const diff = Math.abs(info.ciclo - valorTela);
-        td.dataset.sapDecorado = cod;
-        if (diff >= 0.05) {
-          td.innerHTML =
-            `<strong>${info.ciclo.toFixed(2)}s</strong><span class="badge-sap-div" title="Divergência entre SAP e INJET">SAP ≠ INJET</span>` +
-            `<span class="sap-sub-injet">INJET: ${valorTela.toFixed(2)}s</span>`;
-        } else {
-          td.innerHTML = `<strong>${info.ciclo.toFixed(2)}s</strong><span class="sap-sub-injet">SAP = INJET</span>`;
+          const diff = Math.abs(info.ciclo - valorTela);
+          if (diff >= 0.05) {
+            td.innerHTML =
+              `<strong>${info.ciclo.toFixed(2)}s</strong><span class="badge-sap-div" title="Divergência entre SAP e INJET">SAP ≠ INJET</span>` +
+              `<span class="sap-sub-injet">INJET: ${valorTela.toFixed(2)}s</span>`;
+          } else {
+            td.innerHTML = `<strong>${info.ciclo.toFixed(2)}s</strong><span class="sap-sub-injet">SAP = INJET</span>`;
+          }
+          break;
         }
-        break;
-      }
-    });
+        tr.dataset.sapDone = '1';
+      });
+    } finally {
+      decorando = false;
+    }
   }
 
-  // Lê o .xls do SAP (UTF-16 TSV) e sobe em lotes para o Supabase
   async function importarArquivoSap(file) {
     const buf = await file.arrayBuffer();
-    let texto = '';
     const view = new Uint8Array(buf);
-
-    if (view[0] === 0xFF && view[1] === 0xFE) {
-      texto = new TextDecoder('utf-16le').decode(buf);
-    } else if (view[0] === 0xFE && view[1] === 0xFF) {
-      texto = new TextDecoder('utf-16be').decode(buf);
-    } else {
-      texto = new TextDecoder('utf-8').decode(buf);
-    }
+    let texto = '';
+    if (view[0] === 0xFF && view[1] === 0xFE) texto = new TextDecoder('utf-16le').decode(buf);
+    else if (view[0] === 0xFE && view[1] === 0xFF) texto = new TextDecoder('utf-16be').decode(buf);
+    else texto = new TextDecoder('utf-8').decode(buf);
 
     const linhas = texto.split(/\r?\n/).filter(l => l.trim());
-    if (linhas.length < 2) {
-      alert('Arquivo SAP vazio ou em formato não reconhecido.');
-      return;
-    }
+    if (linhas.length < 2) return alert('Arquivo SAP vazio ou em formato não reconhecido.');
 
     const regs = [];
     for (let i = 1; i < linhas.length; i++) {
       const cols = linhas[i].split('\t');
       if (cols.length < 4) continue;
       const sap = normSap(cols[0]);
-      if (!sap) continue;
       const ciclo = toNum(cols[3]);
-      if (ciclo <= 0) continue;
+      if (!sap || ciclo <= 0) continue;
       regs.push({
         sap,
         descricao: (cols[1] || '').trim(),
@@ -179,14 +178,10 @@
         situacao: (cols[4] || '').trim()
       });
     }
-
-    if (!regs.length) {
-      alert('Nenhum registro válido com ciclo > 0 foi encontrado no arquivo.');
-      return;
-    }
+    if (!regs.length) return alert('Nenhum registro válido com ciclo > 0 foi encontrado.');
 
     const btn = document.getElementById('btn-sap-header');
-    if (btn) btn.textContent = `ENVIANDO (0/${regs.length})...`;
+    if (btn) btn.textContent = `ENVIANDO (0/${regs.length})`;
 
     const lote = 500;
     for (let i = 0; i < regs.length; i += lote) {
@@ -194,12 +189,10 @@
       const { error } = await sb.from('ciclos_sap').upsert(fatia, { onConflict: 'sap' });
       if (error) {
         if (btn) btn.textContent = 'IMPORTAR SAP';
-        alert('Erro ao salvar no Supabase: ' + error.message);
-        return;
+        return alert('Erro ao salvar no Supabase: ' + error.message);
       }
-      if (btn) btn.textContent = `ENVIANDO (${Math.min(i + lote, regs.length)}/${regs.length})...`;
+      if (btn) btn.textContent = `ENVIANDO (${Math.min(i + lote, regs.length)}/${regs.length})`;
     }
-
     if (btn) btn.textContent = 'IMPORTAR SAP';
     alert(`Sucesso! ${regs.length} ciclos do SAP foram atualizados.`);
     await carregarMapaSap();
@@ -214,6 +207,9 @@
       b => b.textContent.toUpperCase().includes('IMPORTAR .XLS') && b.offsetParent !== null
     );
     if (!btnImp || !btnImp.parentElement) return;
+
+    // Permite quebra de linha e evita corte dos botões no zoom
+    btnImp.parentElement.classList.add('sap-header-wrap');
 
     const input = document.createElement('input');
     input.type = 'file';
@@ -239,12 +235,20 @@
 
   injetarEstilos();
 
-  // Aguarda login/carregamento da base para injetar botão e cruzar os dados
-  const watcher = setInterval(() => {
+  // Inicialização única: para assim que logar e montar o botão
+  const initTimer = setInterval(() => {
     injetarBotaoSap();
     if (!carregado && typeof sb !== 'undefined' && typeof authToken !== 'undefined' && authToken) {
       carregarMapaSap();
     }
-    if (carregado) decorarTabelaSap();
-  }, 1000);
+    if (carregado && document.getElementById('btn-sap-header')) {
+      clearInterval(initTimer);
+    }
+  }, 600);
+
+  // Observa apenas mudanças reais na tabela (sem loop constante)
+  const obs = new MutationObserver(() => {
+    if (carregado && !decorando) agendarDecoracao();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
 })();

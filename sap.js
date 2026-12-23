@@ -1,4 +1,4 @@
-/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings sem flash) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings atômico) */
 (function () {
   'use strict';
 
@@ -8,8 +8,8 @@
   let timerDecorar = null;
   let decorando = false;
   let filtrarSoDiv = false;
-  let bannerTimer = null;
-  let ultimoBanner = null; // { maquina, molde, sap, descricao }
+  let ultimoBanner = null;
+  let rafBanner = null;
 
   const normSap = v => String(v || '').trim().toUpperCase().replace(/\s+/g, '');
   const toNum = v => {
@@ -43,6 +43,24 @@
         gap: 6px !important;
         max-width: 100% !important;
         overflow: visible !important;
+      }
+      #sap-savings-banner {
+        display: none;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 14px;
+        margin: 0 0 14px 0;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+        color: #ffffff;
+        box-shadow: 0 6px 18px rgba(15, 118, 110, 0.22);
+        border: 1px solid #0d9488;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      #sap-savings-banner.ativo {
+        display: flex !important;
       }
     `;
     document.head.appendChild(style);
@@ -140,7 +158,6 @@
         item._cicloSap = info.ciclo;
         item._divSap = item._cicloInjet > 0 && Math.abs(info.ciclo - item._cicloInjet) >= 0.05;
 
-        // Atualiza o ciclo oficial (SAP) e recalcula Delta, Eficiência e Savings
         item.cicloPadrao = info.ciclo;
 
         const lido = Number(item.cicloLido) || 0;
@@ -181,8 +198,6 @@
     decorando = true;
     try {
       const lista = obterActiveRecords();
-
-      // Mapa rápido: codigoSap -> ciclo original do INJET salvo na memória
       const mapaInjet = new Map();
       for (const item of lista) {
         const k = normSap(item.codigoSap || item.sap || '');
@@ -205,7 +220,6 @@
           const txt = (td.textContent || '').trim();
           if (!/^\d+[.,]\d{2}s$/.test(txt)) continue;
 
-          // Compara o SAP com o ciclo original do INJET (não o texto já sobrescrito)
           const cicloInjet = mapaInjet.has(cod)
             ? mapaInjet.get(cod)
             : parseFloat(txt.replace(',', '.'));
@@ -359,10 +373,14 @@
     btnImp.parentElement.insertBefore(btn, btnImp);
   }
 
-  // ===== Banner exclusivo da aba SAVINGS (sincronizado e sem flash na transição) =====
+  // ===== Banner exclusivo da aba SAVINGS (atualização atômica, sem flash) =====
   function abaSavingsVisivel() {
     const savInput = document.getElementById('savCicloAnt');
-    return !!(savInput && savInput.offsetParent !== null);
+    if (!savInput) return false;
+    const style = window.getComputedStyle(savInput);
+    if (style.display === 'none' || style.visibility === 'hidden') return false;
+    const rect = savInput.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
   }
 
   function garantirElementoBanner() {
@@ -370,12 +388,6 @@
     if (!banner) {
       banner = document.createElement('div');
       banner.id = 'sap-savings-banner';
-      banner.style.cssText =
-        'display:none;flex-wrap:wrap;align-items:stretch;gap:14px;' +
-        'margin:0 0 14px 0;padding:12px 18px;border-radius:12px;' +
-        'background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);' +
-        'color:#ffffff;box-shadow:0 6px 18px rgba(15,118,110,0.22);' +
-        'border:1px solid #0d9488;width:100%;box-sizing:border-box;';
     }
 
     const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
@@ -392,11 +404,7 @@
     return banner;
   }
 
-  function renderizarBannerSavings(dados) {
-    if (!dados) return;
-    ultimoBanner = dados;
-
-    const banner = garantirElementoBanner();
+  function preencherBanner(banner, dados) {
     const bloco = (rotulo, valor, extra = '') =>
       `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
       `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
@@ -413,34 +421,40 @@
       bloco('CÓDIGO SAP', dados.sap) +
       sep +
       bloco('DESCRIÇÃO', dados.descricao, 'flex:1;min-width:220px;');
-
-    banner.style.display = abaSavingsVisivel() ? 'flex' : 'none';
   }
 
-  function atualizarVisibilidadeBanner() {
-    const banner = document.getElementById('sap-savings-banner');
-    if (!banner) return;
-    if (abaSavingsVisivel() && ultimoBanner) {
-      banner.style.display = 'flex';
-    } else {
-      banner.style.display = 'none';
-    }
+  function sincronizarVisibilidadeBanner() {
+    if (rafBanner) cancelAnimationFrame(rafBanner);
+    rafBanner = requestAnimationFrame(() => {
+      const banner = document.getElementById('sap-savings-banner');
+      if (!banner) return;
+      if (abaSavingsVisivel() && ultimoBanner) {
+        banner.classList.add('ativo');
+      } else {
+        banner.classList.remove('ativo');
+      }
+    });
   }
 
-  function agendarRevalidacaoBanner() {
-    clearTimeout(bannerTimer);
-    bannerTimer = setTimeout(() => {
-      if (ultimoBanner) garantirElementoBanner();
-      atualizarVisibilidadeBanner();
-    }, 60);
+  function definirBannerSavings(dados) {
+    ultimoBanner = dados;
+    const banner = garantirElementoBanner();
+    preencherBanner(banner, dados);
+    sincronizarVisibilidadeBanner();
   }
 
-  // Captura clique no botão R$ e controla visibilidade ao trocar de aba
+  // Clique em botão R$: limpa conteúdo antigo na hora, grava o novo e só exibe quando SAVINGS estiver visível
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (btn && (btn.textContent || '').trim().toUpperCase() === 'R$') {
       const tr = btn.closest('tr');
       if (tr) {
+        const bannerExistente = document.getElementById('sap-savings-banner');
+        if (bannerExistente) {
+          bannerExistente.classList.remove('ativo');
+          bannerExistente.innerHTML = '';
+        }
+
         const textoLinha = tr.textContent || '';
         const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
         const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
@@ -464,22 +478,14 @@
           descricao = item.descricao || '';
         }
 
-        // Atualiza o conteúdo IMEDIATAMENTE (elimina flash do molde anterior)
-        renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
-
-        // Revalida após a transição de aba terminar
-        clearTimeout(bannerTimer);
-        setTimeout(() => {
-          renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
-        }, 120);
-        setTimeout(() => {
-          atualizarVisibilidadeBanner();
-        }, 300);
+        definirBannerSavings({ maquina, molde, sap: codSap, descricao });
+        setTimeout(sincronizarVisibilidadeBanner, 120);
+        setTimeout(sincronizarVisibilidadeBanner, 300);
         return;
       }
     }
 
-    agendarRevalidacaoBanner();
+    setTimeout(sincronizarVisibilidadeBanner, 50);
   }, true);
 
   // Atualiza o banner ao trocar o produto/molde no select "CARREGAR:" do Savings
@@ -516,7 +522,7 @@
       descricao = textoOpt.split('-').slice(1).join('-').trim();
     }
 
-    renderizarBannerSavings({ maquina, molde, sap: codSap, descricao });
+    definirBannerSavings({ maquina, molde, sap: codSap, descricao });
   }, true);
 
   // Inicialização
@@ -543,6 +549,7 @@
 
   const obs = new MutationObserver(() => {
     if (carregado && !decorando) agendarDecoracao();
+    sincronizarVisibilidadeBanner();
   });
   obs.observe(document.body, { childList: true, subtree: true });
 })();

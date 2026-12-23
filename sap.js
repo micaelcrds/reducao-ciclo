@@ -1,4 +1,4 @@
-/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos e filtro SAP ≠ INJET) */
+/* sap.js - Integração SAP otimizada (cache, cálculo oficial, selos, filtro SAP ≠ INJET e banner Savings) */
 (function () {
   'use strict';
 
@@ -110,6 +110,12 @@
     }
   }
 
+  function obterActiveRecords() {
+    if (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords)) return activeRecords;
+    if (Array.isArray(window.activeRecords)) return window.activeRecords;
+    return [];
+  }
+
   function aplicarSapNaBase() {
     if (!mapaSap.size) return;
     const listas = [
@@ -172,9 +178,7 @@
     if (!mapaSap.size || decorando) return;
     decorando = true;
     try {
-      const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
-        ? activeRecords
-        : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
+      const lista = obterActiveRecords();
 
       // Mapa rápido: codigoSap -> ciclo original do INJET salvo na memória
       const mapaInjet = new Map();
@@ -353,39 +357,7 @@
     btnImp.parentElement.insertBefore(btn, btnImp);
   }
 
-  injetarEstilos();
-
-  // Aguarda login, mapa SAP E carregamento real de activeRecords
-  const initTimer = setInterval(() => {
-    injetarBotaoSap();
-    injetarFiltroDivergencia();
-
-    if (!carregado && typeof sb !== 'undefined' && typeof authToken !== 'undefined' && authToken) {
-      carregarMapaSap();
-    }
-
-    const temDados =
-      (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords) && activeRecords.length > 0) ||
-      (Array.isArray(window.activeRecords) && window.activeRecords.length > 0);
-
-    if (carregado && temDados && !sapAplicado) {
-      sapAplicado = true;
-      aplicarSapNaBase();
-    }
-
-    if (carregado && sapAplicado && document.getElementById('btn-sap-header') && document.getElementById('btn-filtro-sap-div')) {
-      clearInterval(initTimer);
-    }
-  }, 400);
-
-  // Observa mudanças reais na tabela (sem loop constante)
-  const obs = new MutationObserver(() => {
-    if (carregado && !decorando) agendarDecoracao();
-  });
-  obs.observe(document.body, { childList: true, subtree: true });
-
-  // Banner no topo do Simulador de Savings ao clicar em R$
-  // Verifica se a aba SAVINGS está realmente visível na tela
+  // ===== Banner exclusivo da aba SAVINGS =====
   function abaSavingsVisivel() {
     const savInput = document.getElementById('savCicloAnt');
     return !!(savInput && savInput.offsetParent !== null);
@@ -397,7 +369,6 @@
     banner.style.display = abaSavingsVisivel() ? 'flex' : 'none';
   }
 
-  // Painel de destaque exclusivo da aba SAVINGS
   function mostrarBannerSavings(maquina, molde, sap, descricao) {
     let banner = document.getElementById('sap-savings-banner');
     if (!banner) {
@@ -428,7 +399,6 @@
       sep +
       bloco('DESCRIÇÃO', descricao, 'flex:1;min-width:220px;');
 
-    // Insere dentro do próprio container da aba SAVINGS (logo acima de "SIMULADOR DE SAVINGS INDIVIDUAL")
     const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
       .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
 
@@ -443,142 +413,41 @@
     atualizarVisibilidadeBanner();
   }
 
-  // Esconde o banner automaticamente ao trocar de aba
-  document.addEventListener('click', () => {
+  // Captura clique no botão R$ e também esconde o banner ao trocar de aba
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn && (btn.textContent || '').trim().toUpperCase() === 'R$') {
+      const tr = btn.closest('tr');
+      if (tr) {
+        const textoLinha = tr.textContent || '';
+        const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
+        const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
+        // Ignora datas (XX/12/2026) e busca apenas no formato de máquina (ex.: 1000/01)
+        const matchMaq = textoLinha.match(/\b\d{3,4}\/\d{2}(?!\/\d{4})\b/);
+
+        const codSap = matchSap ? normSap(matchSap[0]) : '';
+        let molde = matchMolde ? matchMolde[0] : '';
+        let maquina = matchMaq ? matchMaq[0] : '';
+        let descricao = '';
+
+        const lista = obterActiveRecords();
+        const item = lista.find(r =>
+          (codSap && normSap(r.codigoSap || '') === codSap) ||
+          (molde && r.moldeFormatado === molde)
+        );
+
+        if (item) {
+          maquina = item.maquina || maquina || '';
+          molde = item.moldeFormatado || molde;
+          descricao = item.descricao || '';
+        }
+
+        setTimeout(() => mostrarBannerSavings(maquina, molde, codSap, descricao), 120);
+        return;
+      }
+    }
+
     setTimeout(atualizarVisibilidadeBanner, 80);
-  }, true);
-
-    banner.innerHTML =
-      `<span><strong style="color:#0f766e;">MOLDE:</strong> ${molde || '-'}</span>` +
-      `<span><strong style="color:#0f766e;">CÓDIGO SAP:</strong> ${sap || '-'}</span>` +
-      `<span style="flex:1;min-width:200px;"><strong style="color:#0f766e;">DESCRIÇÃO:</strong> ${descricao || '-'}</span>`;
-
-    // Insere logo abaixo do cabeçalho "SIMULADOR DE SAVINGS INDIVIDUAL"
-    const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
-      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
-
-    if (titulo && titulo.parentElement) {
-      const alvo = titulo.closest('.flex, div') || titulo;
-      alvo.parentElement.insertBefore(banner, alvo.nextSibling);
-    } else {
-      const savInput = document.getElementById('savCicloAnt');
-      const card = savInput ? savInput.closest('div') : null;
-      if (card && card.parentElement) card.parentElement.insertBefore(banner, card);
-    }
-  }
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn || (btn.textContent || '').trim().toUpperCase() !== 'R$') return;
-
-    const tr = btn.closest('tr');
-    if (!tr) return;
-
-    const textoLinha = tr.textContent || '';
-    const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
-    const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
-
-    const codSap = matchSap ? normSap(matchSap[0]) : '';
-    let molde = matchMolde ? matchMolde[0] : '';
-    let descricao = '';
-
-    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
-      ? activeRecords
-      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
-
-    const item = lista.find(r =>
-      (codSap && normSap(r.codigoSap || '') === codSap) ||
-      (molde && r.moldeFormatado === molde)
-    );
-
-    if (item) {
-      molde = item.moldeFormatado || molde;
-      descricao = item.descricao || '';
-    }
-
-    setTimeout(() => mostrarBannerSavings(molde, codSap, descricao), 120);
-  }, true);
-  
-  // Painel de destaque no topo do Simulador de Savings ao clicar em R$
-  function mostrarBannerSavings(maquina, molde, sap, descricao) {
-    let banner = document.getElementById('sap-savings-banner');
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'sap-savings-banner';
-      banner.style.cssText =
-        'display:flex;flex-wrap:wrap;align-items:stretch;gap:14px;' +
-        'margin:0 0 14px 0;padding:12px 18px;border-radius:12px;' +
-        'background:linear-gradient(135deg,#0f766e 0%,#115e59 100%);' +
-        'color:#ffffff;box-shadow:0 6px 18px rgba(15,118,110,0.22);' +
-        'border:1px solid #0d9488;width:100%;box-sizing:border-box;';
-    }
-
-    const bloco = (rotulo, valor, extra = '') =>
-      `<div style="display:flex;flex-direction:column;justify-content:center;${extra}">` +
-      `<span style="font-size:10px;font-weight:700;letter-spacing:.8px;color:#99f6e4;text-transform:uppercase;">${rotulo}</span>` +
-      `<span style="font-size:16px;font-weight:800;color:#ffffff;line-height:1.25;margin-top:2px;">${valor || '-'}</span>` +
-      `</div>`;
-
-    const sep = `<div style="width:1px;background:rgba(255,255,255,0.22);align-self:stretch;"></div>`;
-
-    banner.innerHTML =
-      bloco('MÁQUINA', maquina) +
-      sep +
-      bloco('MOLDE', molde) +
-      sep +
-      bloco('CÓDIGO SAP', sap) +
-      sep +
-      bloco('DESCRIÇÃO', descricao, 'flex:1;min-width:220px;');
-
-    // Insere ACIMA da barra "SIMULADOR DE SAVINGS INDIVIDUAL"
-    const titulo = Array.from(document.querySelectorAll('div, h2, h3, span'))
-      .find(el => (el.textContent || '').trim().toUpperCase().startsWith('SIMULADOR DE SAVINGS INDIVIDUAL'));
-
-    if (titulo) {
-      const containerLinha = titulo.closest('.card, section, div');
-      const paiAlvo = (containerLinha && containerLinha.parentElement) ? containerLinha.parentElement : titulo.parentElement;
-      if (paiAlvo) paiAlvo.insertBefore(banner, containerLinha || titulo);
-    } else {
-      const savInput = document.getElementById('savCicloAnt');
-      const card = savInput ? savInput.closest('div') : null;
-      if (card && card.parentElement) card.parentElement.insertBefore(banner, card);
-    }
-  }
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (!btn || (btn.textContent || '').trim().toUpperCase() !== 'R$') return;
-
-    const tr = btn.closest('tr');
-    if (!tr) return;
-
-    const textoLinha = tr.textContent || '';
-    const matchSap = textoLinha.match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
-    const matchMolde = textoLinha.match(/\b\d{3}\.\d{3}\b/);
-    const codSap = matchSap ? normSap(matchSap[0]) : '';
-    let molde = matchMolde ? matchMolde[0] : '';
-
-    // Ignora datas (XX/12/2026) e busca apenas no formato de máquina (ex.: 1000/01)
-    const matchMaq = textoLinha.match(/\b\d{3,4}\/\d{2}(?!\/\d{4})\b/);
-    let maquina = matchMaq ? matchMaq[0] : '';
-    let descricao = '';
-
-    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
-      ? activeRecords
-      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
-
-    const item = lista.find(r =>
-      (codSap && normSap(r.codigoSap || '') === codSap) ||
-      (molde && r.moldeFormatado === molde)
-    );
-
-    if (item) {
-      maquina = item.maquina || maquina || '';
-      molde = item.moldeFormatado || molde;
-      descricao = item.descricao || '';
-    }
-
-    setTimeout(() => mostrarBannerSavings(maquina, molde, codSap, descricao), 120);
   }, true);
 
   // Atualiza o banner ao trocar o produto/molde no select "CARREGAR:" do Savings
@@ -591,23 +460,18 @@
     const matchMolde = textoOpt.match(/\b\d{3}\.\d{3}\b/);
     const matchMaq = textoOpt.match(/\b\d{3,4}\/\d{2}\b/);
 
-    // Só age se for o select do Simulador de Savings (tem "CARREGAR" por perto ou formato MAQ | MOLDE)
     const ehSelectSavings =
       /CARREGAR/i.test(container.textContent || '') ||
       /\d{2,4}\/\d{2}\s*\|\s*\d{3}\.\d{3}/.test(textoOpt);
 
-    if (!ehSelectSavings) return;
-    if (!matchMolde) return;
+    if (!ehSelectSavings || !matchMolde) return;
 
     const molde = matchMolde[0];
     let maquina = matchMaq ? matchMaq[0] : '';
     let codSap = '';
     let descricao = '';
 
-    const lista = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords))
-      ? activeRecords
-      : (Array.isArray(window.activeRecords) ? window.activeRecords : []);
-
+    const lista = obterActiveRecords();
     const item = lista.find(r =>
       r.moldeFormatado === molde && (!maquina || r.maquina === maquina)
     ) || lista.find(r => r.moldeFormatado === molde);
@@ -622,4 +486,31 @@
 
     mostrarBannerSavings(maquina, molde, codSap, descricao);
   }, true);
+
+  // Inicialização
+  injetarEstilos();
+
+  const initTimer = setInterval(() => {
+    injetarBotaoSap();
+    injetarFiltroDivergencia();
+
+    if (!carregado && typeof sb !== 'undefined' && typeof authToken !== 'undefined' && authToken) {
+      carregarMapaSap();
+    }
+
+    const temDados = obterActiveRecords().length > 0;
+    if (carregado && temDados && !sapAplicado) {
+      sapAplicado = true;
+      aplicarSapNaBase();
+    }
+
+    if (carregado && sapAplicado && document.getElementById('btn-sap-header') && document.getElementById('btn-filtro-sap-div')) {
+      clearInterval(initTimer);
+    }
+  }, 400);
+
+  const obs = new MutationObserver(() => {
+    if (carregado && !decorando) agendarDecoracao();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
 })();

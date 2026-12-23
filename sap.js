@@ -278,16 +278,25 @@
 
   injetarEstilos();
 
-  // Inicialização única: para assim que logar e montar o botão
+  let sapAplicado = false;
+
+  // Aguarda login, carregamento do mapa SAP E carregamento real de activeRecords
   const initTimer = setInterval(() => {
     injetarBotaoSap();
     if (!carregado && typeof sb !== 'undefined' && typeof authToken !== 'undefined' && authToken) {
       carregarMapaSap();
     }
-    if (carregado && document.getElementById('btn-sap-header')) {
+    const temDados = (typeof activeRecords !== 'undefined' && Array.isArray(activeRecords) && activeRecords.length > 0) ||
+                     (Array.isArray(window.activeRecords) && window.activeRecords.length > 0);
+
+    if (carregado && temDados && !sapAplicado) {
+      sapAplicado = true;
+      aplicarSapNaBase();
+    }
+    if (carregado && sapAplicado && document.getElementById('btn-sap-header')) {
       clearInterval(initTimer);
     }
-  }, 600);
+  }, 400);
 
   // Observa apenas mudanças reais na tabela (sem loop constante)
   const obs = new MutationObserver(() => {

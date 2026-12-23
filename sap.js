@@ -122,7 +122,7 @@
       const linhas = document.querySelectorAll('table tbody tr');
       linhas.forEach(tr => {
         if (tr.dataset.sapDone === '1') return;
-        const matchSap = (tr.textContent || '').match(/\b\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}\b/);
+        const matchSap = (tr.textContent || '').match(/\d{2}\.\d{3}\.\d{6}\.\d{2}-\d{2}/);
         if (!matchSap) { tr.dataset.sapDone = '1'; return; }
         const cod = normSap(matchSap[0]);
         const info = mapaSap.get(cod);
